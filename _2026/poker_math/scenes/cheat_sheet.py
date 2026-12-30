@@ -43,7 +43,7 @@ class CheatSheet(Scene):
             y = 1.75 - i * 0.68
             chance = Draw(outs, 4).chance
             self.add(pie(chance, 0.28).move_to([x, y, 0], aligned_edge=LEFT), words(name, 21).move_to([x + 0.75, y + 0.12, 0], aligned_edge=LEFT),
-                     note(f"{outs} outs, about 1 in {round(1 / chance)}", 18, BLUE).move_to([x + 0.75, y - 0.17, 0], aligned_edge=LEFT))
+                     note(f"{outs} outs: 1 in {round(1 / chance)} per card", 18, BLUE).move_to([x + 0.75, y - 0.17, 0], aligned_edge=LEFT))
         self.add(heading("What am I paying?", x, -0.35), note("your share of the final pot", 18).move_to([x, -0.72, 0], aligned_edge=LEFT))
         for i, (amount, name) in enumerate(((100, "they bet the pot"), (50, "they bet half"), (25, "they bet a quarter"))):
             y, unit = -1.22 - i * 0.62, 0.86 * amount / 100
@@ -61,7 +61,7 @@ class CheatSheet(Scene):
             r = card_row(row, 0.58, 0.04).move_to([at, 2.25, 0], aligned_edge=LEFT)
             self.add(r, note(name, 17).next_to(r, DOWN, buff=0.08))
         self.add(note("bet after each one. Best five of seven wins.", 16).move_to([x, 1.45, 0], aligned_edge=LEFT))
-        for i, (word, meaning) in enumerate((("fold", "give up this hand"), ("check", "no bet, your turn"), ("call", "match their bet"), ("bet", "put in the first chips"), ("raise", "make it more expensive"))):
+        for i, (word, meaning) in enumerate((("fold", "give up this hand"), ("check", "pass, if no one has bet"), ("call", "match their bet"), ("bet", "put in the first chips"), ("raise", "make it more expensive"))):
             y = 0.98 - i * 0.34
             self.add(line(word, 21, BLUE, x, y, bold), line(meaning, 20, CREAM, x + 0.95, y))
         self.add(heading("What could they have?", x, -1.0),
