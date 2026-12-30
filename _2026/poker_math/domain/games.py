@@ -1,8 +1,8 @@
-"""Two small games that carry the big ideas: balance, and the long run."""
+"""Small games that carry the big ideas: balance, stake size, and the long run."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import comb, log
+from math import log
 
 import numpy as np
 
@@ -40,19 +40,22 @@ class RiverGame:
     def bluffs_among_bets(self) -> float:
         return self.balanced_bluff / (1 + self.balanced_bluff)
 
+    def pressure(self, bluff: float, call: float) -> tuple[float, float]:
+        """Which way each player is pushed: toward whatever pays better against the other right now.
+
+        Habits change slowly near 0% and 100%, which keeps both frequencies inside the square.
+        """
+        pot, b = self.bet.pot, self.bet.amount
+        bluffing_pays = (1 - call) * pot - call * b
+        calling_pays = bluff * (pot + b) - b
+        return bluff * (1 - bluff) * bluffing_pays / (pot + b), call * (1 - call) * calling_pays / (pot + b)
+
 
 @dataclass(frozen=True)
 class BentCoin:
     """An even-money bet you win slightly more often than you lose."""
 
     chance: float = 0.55
-
-    def chance_ahead_after(self, flips: int) -> float:
-        p, q = self.chance, 1 - self.chance
-        if flips <= 200:
-            return sum(comb(flips, k) * p**k * q**(flips - k) for k in range(flips // 2 + 1, flips + 1))
-        from scipy.stats import binom
-        return float(binom.sf(flips // 2, flips, p))
 
     def growth(self, fraction: float) -> float:
         """Long-run growth per flip when staking `fraction` of the bankroll."""
@@ -73,9 +76,19 @@ class BentCoin:
         return lo
 
 
-def repeated_decision(bet: Bet, chance: float, times: int, players: int, seed: int) -> np.ndarray:
-    """Bankroll paths (players, times + 1) from making the same call again and again."""
+def careers(edge: float, players: int, checkpoints, seed: int) -> np.ndarray:
+    """Running results, (players, checkpoints), of people who win `edge` per hand on average.
+
+    One unit is the size of a typical swing in one hand. A strong winner makes about a
+    hundredth of a swing per hand, which is why skill takes so long to show.
+    """
+    steps = np.diff(np.asarray(checkpoints, dtype=float), prepend=0)
     rng = np.random.default_rng(seed)
-    wins = rng.random((players, times)) < chance
-    results = np.where(wins, bet.pot + bet.amount, -bet.amount)
-    return np.concatenate([np.zeros((players, 1)), results.cumsum(axis=1)], axis=1)
+    return (edge * steps + np.sqrt(steps) * rng.normal(size=(players, len(steps)))).cumsum(axis=1)
+
+
+def fortunes(coin: BentCoin, stake: float, players: int, flips: int, seed: int) -> np.ndarray:
+    """Bankrolls (players, flips + 1), starting at 1, betting a fixed share of what's left."""
+    rng = np.random.default_rng(seed)
+    steps = np.where(rng.random((players, flips)) < coin.chance, 1 + stake, 1 - stake)
+    return np.concatenate([np.ones((players, 1)), steps.cumprod(axis=1)], axis=1)

@@ -24,6 +24,10 @@ class Bet:
     def call_ev(self, chance: float) -> float:
         return chance * (self.pot + self.amount) - (1 - chance) * self.amount
 
+    def ledger(self, one_in: int) -> tuple[float, float]:
+        """(what one win pays, what the other `one_in` - 1 calls lose together)."""
+        return self.pot + self.amount, (one_in - 1) * self.amount
+
     # --- the player making the bet ------------------------------------------
     @property
     def bluff_break_even(self) -> float:

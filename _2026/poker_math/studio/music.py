@@ -1,281 +1,318 @@
-"""The score: an original spy-lounge theme, written and synthesised here.
+"""An original lo-fi score: electric piano, soft bass, dusty drums and a worn record.
 
-It borrows a mood (casino, tuxedo, trouble) and stock genre colours: tremolo guitar, a bass
-line that slides down in half steps, muted brass, vibraphone, brushed drums. The tune itself
-is new and quotes no existing song.
-
-Every chapter restarts the band. A one-bar riff lands with the chapter title, then the groove
-settles under the narration.
+The film tells the music three things: where chapters start, when the viewer is thinking, and
+when to bring in the beat. Everything else (chords, voicings, melody) is composed here.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 
 import numpy as np
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, oaconvolve, sosfilt, sosfiltfilt
 
 RATE = 48_000
-BEAT = 60 / 96
-BAR = 4 * BEAT  # 2.5 s: exactly as long as a chapter title stays on screen
-TITLE_LANDS = 0.75  # seconds into a chapter
+BPM = 74
+BEAT = 60 / BPM
+BAR = 4 * BEAT
+SWING = 0.17  # how late every second eighth-note lands, in eighths
+
+_rng = np.random.default_rng(1928)
 
 # --------------------------------------------------------------------------- #
-# The composition. Pitches are MIDI numbers in E minor.
+# Harmony
 # --------------------------------------------------------------------------- #
-# (bass, chord): the bass falls E, D#, D, C# under a chord that hardly moves
-VERSE = ((40, (55, 59, 64, 66)), (39, (55, 59, 63, 66)), (38, (55, 59, 62, 66)), (37, (55, 58, 61, 64)),
-         (36, (55, 59, 64, 67)), (45, (54, 57, 60, 64)), (42, (54, 57, 60, 64)), (47, (54, 57, 63, 67)))
-BRIDGE = ((45, (55, 59, 60, 64)), (43, (55, 59, 60, 64)), (42, (54, 57, 60, 64)), (47, (54, 57, 63, 66)),
-          (40, (55, 59, 62, 66)), (36, (55, 59, 62, 64)), (45, (54, 57, 60, 64)), (47, (54, 57, 63, 67)))
-
-# (beat, pitch, beats held)
-RIFF = ((0, 40, 0.7), (0.75, 40, 0.25), (1, 43, 0.5), (1.5, 46, 0.5), (2, 47, 1.0), (3, 50, 0.45), (3.5, 45, 0.5))
-MELODY = {  # bar of the phrase -> low guitar line
-    0: ((1.5, 59, 0.5), (2, 62, 1.8)), 1: ((0.5, 63, 1.0), (1.5, 59, 0.5), (2, 54, 2.0)),
-    2: ((1.5, 57, 0.5), (2, 59, 1.8)), 3: ((0.5, 58, 1.0), (1.5, 55, 2.4)),
-    4: ((1.0, 52, 0.5), (1.5, 55, 0.5), (2, 59, 1.8)), 5: ((0.5, 60, 1.0), (1.5, 57, 2.2)),
-    6: ((1.0, 54, 0.5), (1.5, 57, 0.5), (2, 60, 1.5)), 7: ((0, 59, 1.4), (1.5, 57, 0.5), (2, 59, 2.0)),
+#: Notes above the root, without the root: the bass has that.
+COLOURS = {
+    "maj9": (4, 7, 11, 14), "min9": (3, 7, 10, 14), "min11": (3, 10, 14, 17), "13": (4, 9, 10, 14), "b13": (4, 8, 10, 13),
+    "9sus": (5, 10, 14, 19), "6/9": (4, 7, 9, 14), "m7b5": (3, 6, 10, 17), "min7": (3, 7, 10, 17),
 }
 
 
-def _middle(root: int, chord: tuple[int, ...]) -> int:
-    """The chord note nearest a fifth above the bass, so the sliding bass never clashes."""
-    above = {root + (note - root) % 12 for note in chord}
-    return min(above - {root}, key=lambda note: abs(note - root - 7))
+@dataclass(frozen=True)
+class Chord:
+    root: int  # semitones above the key note
+    colour: str
+
+    def voiced(self, key: int, near: tuple[int, ...] | None) -> tuple[int, ...]:
+        """Close position around middle C, moving each finger as little as possible."""
+        classes = sorted({(key + self.root + i) % 12 for i in COLOURS[self.colour]})
+        shapes = []
+        for turn in range(len(classes)):
+            for floor in (48, 60):
+                notes, last = [], floor
+                for c in classes[turn:] + classes[:turn]:
+                    n = last + (c - last) % 12
+                    notes.append(n)
+                    last = n + 1
+                if 52 <= notes[0] and notes[-1] <= 74:
+                    shapes.append(tuple(notes))
+        target = near or (56, 60, 63, 67)
+        return min(shapes, key=lambda s: sum(abs(a - b) for a, b in zip(s, target)))
+
+    def bass(self, key: int) -> tuple[int, int]:
+        """Root, and the fifth that fits the chord."""
+        root = 34 + (key + self.root - 34) % 12
+        return root, root + (6 if self.colour == "m7b5" else 7) - (12 if root > 40 else 0)
+
+
+WARM = (Chord(2, "min9"), Chord(7, "13"), Chord(0, "maj9"), Chord(9, "min9"))
+DRIFT = (Chord(5, "maj9"), Chord(4, "min7"), Chord(2, "min11"), Chord(0, "maj9"))
+STROLL = (Chord(0, "maj9"), Chord(9, "min9"), Chord(2, "min9"), Chord(7, "9sus"))
+SHADY = (Chord(9, "min9"), Chord(5, "maj9"), Chord(11, "m7b5"), Chord(4, "b13"))
+HOME = (Chord(5, "maj9"), Chord(7, "9sus"), Chord(0, "6/9"), Chord(0, "maj9"))
 
 
 @dataclass(frozen=True)
 class Mood:
-    drums: int = 1       # 0 none, 1 brushes, 2 full kit
-    key: int = 0         # semitones from E minor
-    strings: bool = False
-    ticking: bool = False
+    chords: tuple[Chord, ...]
+    key: int = 3           # E flat, the most lo-fi of keys
+    drums: float = 1.0
+    pad: float = 0.0
+    melody: float = 0.6
 
 
 MOODS = {
-    "ColdOpen": Mood(drums=0, strings=True),
-    "Luck": Mood(drums=1),
-    "Rules": Mood(drums=1, key=3),
-    "Outs": Mood(drums=2),
-    "Price": Mood(drums=2, key=-2),
-    "Bluffing": Mood(drums=2, key=1),
-    "GameTheory": Mood(drums=1, key=1, strings=True),
-    "Ranges": Mood(drums=1, key=-2),
-    "Habits": Mood(drums=2, key=3),
-    "FiveSeconds": Mood(drums=1, ticking=True),
-    "LongRun": Mood(drums=0, strings=True),
+    "Hook": Mood(DRIFT, 3, pad=0.5),
+    "KindOfGame": Mood(WARM, 3, 0.9, pad=0.6),
+    "Stakes": Mood(STROLL, 1),
+    "Cards": Mood(WARM, 5),
+    "OneHand": Mood(STROLL, 3, 1.05),
+    "Luck": Mood(DRIFT, 0, 0.9, pad=0.6),
+    "Chance": Mood(WARM, 1),
+    "Price": Mood(STROLL, 5),
+    "Bluff": Mood(SHADY, 0, 1.0, pad=0.3),
+    "Balance": Mood(SHADY, 3, 0.9, pad=0.6),
+    "Reading": Mood(DRIFT, 5, 0.9, pad=0.3),
+    "Better": Mood(WARM, 3, 1.05),
+    "YourTurn": Mood(STROLL, 1, 1.0),
+    "Ending": Mood(HOME, 3, 0.0, pad=1.0, melody=0.8),
 }
 
 # --------------------------------------------------------------------------- #
-# The instruments
+# Instruments
 # --------------------------------------------------------------------------- #
-_rng = np.random.default_rng(7)
-_hz = lambda midi: 440 * 2 ** ((midi - 69) / 12)
-
 
 def _t(seconds: float) -> np.ndarray:
     return np.arange(int(seconds * RATE)) / RATE
 
 
-def _filter(x: np.ndarray, kind: str, hz, order: int = 2) -> np.ndarray:
-    return sosfilt(butter(order, hz, kind, fs=RATE, output="sos"), x, axis=0)
+def _hz(midi: float) -> float:
+    return 440 * 2 ** ((midi - 69) / 12)
 
 
-def _release(t: np.ndarray, held: float, tail: float) -> np.ndarray:
-    return np.exp(-np.maximum(0, t - held) / tail)
+def _pass(x: np.ndarray, kind: str, hz, order: int = 2) -> np.ndarray:
+    return sosfilt(butter(order, hz, kind, fs=RATE, output="sos"), x)
 
 
-@lru_cache(None)
-def guitar(midi: int, held: float, drive: float = 1.2) -> np.ndarray:
-    """A plucked string near the bridge, through tremolo and a warm amplifier."""
-    t, f, out = _t(held + 0.9), _hz(midi), 0
-    for k in range(1, 26):
-        fk = f * k * (1 + 0.00006 * k * k)
-        if fk > 7000:
-            break
-        pluck = np.sin(np.pi * k * 0.13) / k**0.85
-        out = out + pluck * np.exp(-t * (0.9 + 0.045 * k * k * (f / 110) ** 0.5)) * np.sin(2 * np.pi * fk * t + 0.3 * k)
-    out = np.tanh(drive * out / np.abs(out).max()) / np.tanh(drive)
-    tremolo = 1 - 0.32 * (0.5 + 0.5 * np.sin(2 * np.pi * 5.2 * t)) * np.clip(t / 0.15, 0, 1)
-    return out * tremolo * np.minimum(1, t / 0.002) * _release(t, held, 0.12)
+def _held(t: np.ndarray, held: float, tail: float = 0.12) -> np.ndarray:
+    """Let go of a note without a click."""
+    return np.clip((held + tail - t) / tail, 0, 1) ** 1.5
 
 
-@lru_cache(None)
+@lru_cache(maxsize=None)
+def rhodes(midi: int, held: float) -> np.ndarray:
+    """Two-operator FM: a round tone with a struck-metal edge that fades first."""
+    t, f = _t(held + 0.15), _hz(midi)
+    body = np.sin(2 * np.pi * f * t + (1.5 * np.exp(-t / 0.45) + 0.5) * np.sin(2 * np.pi * f * t))
+    tine = 0.22 * np.exp(-t / 0.11) * np.sin(2 * np.pi * min(f * 7, 6000) * t)
+    detuned = 0.35 * np.sin(2 * np.pi * f * 1.0025 * t)
+    return (body + detuned + tine) * np.minimum(1, t / 0.006) * np.exp(-t / 2.4) * _held(t, held)
+
+
+@lru_cache(maxsize=None)
 def bass(midi: int, held: float) -> np.ndarray:
-    t, f = _t(held + 0.25), _hz(midi)
-    body = sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * d) for k, a, d in ((1, 1, 1.3), (2, 0.55, 2.4), (3, 0.28, 4), (4, 0.12, 7)))
-    thump = 0.25 * np.sin(2 * np.pi * 2.02 * f * t) * np.exp(-t / 0.018)
-    return (body + thump) * np.minimum(1, t / 0.006) * _release(t, held, 0.06) * 0.6
+    t, f = _t(held + 0.12), _hz(midi)
+    tone = np.sin(2 * np.pi * f * t) + 0.35 * np.exp(-t / 0.25) * np.sin(4 * np.pi * f * t) + 0.1 * np.sin(6 * np.pi * f * t) * np.exp(-t / 0.1)
+    return np.tanh(1.3 * tone) * np.minimum(1, t / 0.012) * np.exp(-t / 1.6) * _held(t, held)
 
 
-@lru_cache(None)
-def vibes(midi: int, held: float) -> np.ndarray:
-    t, f = _t(held + 1.6), _hz(midi)
-    bar = np.sin(2 * np.pi * f * t) * np.exp(-t / 1.3) + 0.22 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t / 0.25)
-    return bar * (1 - 0.25 * (0.5 + 0.5 * np.sin(2 * np.pi * 4.6 * t))) * np.minimum(1, t / 0.003) * 0.6
+@lru_cache(maxsize=None)
+def pluck(midi: int, held: float) -> np.ndarray:
+    """Something between a kalimba and a muted guitar."""
+    t, f = _t(held + 0.6), _hz(midi)
+    tone = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.55) + 0.3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / 0.2) + 0.12 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t / 0.08)
+    return tone * np.minimum(1, t / 0.004) * _held(t, held + 0.4, 0.2)
 
 
-def _saws(midi: int, seconds: float, detune: tuple[float, ...]) -> np.ndarray:
-    t, f = _t(seconds), _hz(midi)
-    out = np.zeros_like(t)
-    for d in detune:
-        phase = _rng.uniform()
-        for k in range(1, int(5000 / f) + 1):
-            out += np.sin(2 * np.pi * k * (f * (1 + d) * t + phase)) / k
-    return out / len(detune)
+@lru_cache(maxsize=None)
+def pad(midi: int, held: float) -> np.ndarray:
+    t, f = _t(held + 1.2), _hz(midi)
+    voices = sum(np.sin(2 * np.pi * f * d * t + p) + 0.3 * np.sin(4 * np.pi * f * d * t + p) for d, p in ((0.997, 0), (1.0, 1.3), (1.0035, 2.6)))
+    return voices / 3 * np.clip(t / 0.9, 0, 1) * _held(t, held, 1.2)
 
 
-@lru_cache(None)
-def strings(midi: int, held: float) -> np.ndarray:
-    raw = _saws(midi, held + 0.8, (-0.0035, -0.001, 0.0015, 0.004))
-    t = _t(held + 0.8)[:len(raw)]
-    return _filter(raw, "lowpass", 1500) * np.clip(t / 0.7, 0, 1) ** 1.5 * _release(t, held, 0.3) * 0.5
-
-
-@lru_cache(None)
-def brass(midi: int, held: float) -> np.ndarray:
-    """Dark on the attack, brighter as the note blooms, then gone."""
-    raw = _saws(midi, held + 0.4, (-0.002, 0.002))
-    t = _t(held + 0.4)[:len(raw)]
-    bloom = np.clip(t / 0.07, 0, 1) * np.exp(-t / 0.35)
-    tone = _filter(raw, "lowpass", 650) + bloom * _filter(raw, "bandpass", [650, 2400])
-    return np.tanh(1.2 * tone) * np.clip(t / 0.03, 0, 1) * _release(t, held, 0.09) * 0.6
-
-
-@lru_cache(None)
-def drum(name: str) -> np.ndarray:
-    noise = lambda s: _rng.normal(0, 1, int(s * RATE))
+@lru_cache(maxsize=None)
+def drum(name: str, take: int = 0) -> np.ndarray:
+    rng = np.random.default_rng(100 + take)
     if name == "kick":
-        t = _t(0.35)
-        return np.sin(2 * np.pi * (48 * t + 3.2 * (1 - np.exp(-t / 0.03)))) * np.exp(-t / 0.12)
+        t = _t(0.32)
+        return (np.sin(2 * np.pi * (47 * t + 3.4 * (1 - np.exp(-t / 0.032)))) * np.exp(-t / 0.11) + _pass(rng.normal(0, 0.25, len(t)), "lowpass", 900) * np.exp(-t / 0.006)) * 0.9
     if name == "snare":
         t = _t(0.3)
-        return 0.45 * _filter(noise(0.3), "bandpass", [900, 5200]) * np.exp(-t / 0.075) + 0.35 * np.sin(2 * np.pi * 186 * t) * np.exp(-t / 0.05)
-    if name == "brush":
-        t = _t(0.28)
-        return 0.4 * _filter(noise(0.28), "bandpass", [1400, 5000]) * np.clip(t / 0.03, 0, 1) * np.exp(-t / 0.08)
+        rattle = _pass(rng.normal(0, 1, len(t)), "bandpass", [900, 4800]) * np.exp(-t / 0.075)
+        return 0.75 * rattle + 0.35 * np.sin(2 * np.pi * 185 * t) * np.exp(-t / 0.05)
     if name == "rim":
-        t = _t(0.08)
-        return 0.5 * (np.sin(2 * np.pi * 820 * t) + 0.5 * np.sin(2 * np.pi * 1730 * t)) * np.exp(-t / 0.012)
-    if name == "crash":
-        t = _t(2.4)
-        return 0.35 * _filter(noise(2.4), "highpass", 3200) * np.exp(-t / 0.7) * np.clip(t / 0.004, 0, 1)
-    t = _t(0.09)  # hat
-    return 0.3 * _filter(noise(0.09), "highpass", 6500) * np.exp(-t / 0.022)
+        t = _t(0.12)
+        return (np.sin(2 * np.pi * 820 * t) + 0.5 * np.sin(2 * np.pi * 1630 * t)) * np.exp(-t / 0.014) * 0.5
+    t = _t(0.28 if name == "open" else 0.09)
+    return _pass(rng.normal(0, 1, len(t)), "bandpass", [5200, 9500]) * np.exp(-t / (0.09 if name == "open" else 0.022)) * 0.55
 
 
 # --------------------------------------------------------------------------- #
 # The band
 # --------------------------------------------------------------------------- #
 
-class Band:
-    def __init__(self, seconds: float):
-        self.dry = np.zeros((int(seconds * RATE) + 1, 2), dtype=np.float32)
-        self.wet = np.zeros_like(self.dry)  # what gets sent to the room
-        self.rng = np.random.default_rng(21)
+@dataclass
+class Tape:
+    """Two stereo tracks: the band, and the drums, so the drums can step out alone."""
 
-    def play(self, sound: np.ndarray, at: float, gain: float, pan: float = 0.0, room: float = 0.25, loose: float = 0.006):
-        i = int(max(0, at + self.rng.uniform(-loose, loose)) * RATE)
-        sound = sound[:max(0, len(self.dry) - i)] * gain * self.rng.uniform(0.9, 1.0)
-        sides = np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)], dtype=np.float32)
-        end = min(480, len(sound))
-        sound[len(sound) - end:] *= np.linspace(1, 0, end)  # no click when a note is cut off
-        stereo = sound[:, None].astype(np.float32) * sides
-        self.dry[i:i + len(sound)] += stereo
-        self.wet[i:i + len(sound)] += stereo * room
+    seconds: float
+    band: np.ndarray = field(init=False)
+    drums: np.ndarray = field(init=False)
 
-    def riff(self, at: float, key: int, big: bool = False) -> None:
-        """The one-bar signature: guitar and bass together, then a brass answer."""
-        for beat, pitch, held in RIFF:
-            self.play(guitar(pitch + key, held * BEAT, 2.2), at + beat * BEAT, 0.24, -0.2, 0.35, 0.003)
-            self.play(guitar(pitch + 12 + key, held * BEAT, 1.6), at + beat * BEAT, 0.11, 0.25, 0.35, 0.003)
-            self.play(bass(pitch - 12 + key if pitch > 45 else pitch + key, held * BEAT), at + beat * BEAT, 0.27, 0, 0.05, 0.003)
-        for k, pitch in enumerate((52, 59, 62, 66)):
-            for beat, held in ((0, 0.45), (2, 1.5 if big else 0.9)):
-                self.play(brass(pitch + key, held * BEAT), at + beat * BEAT, 0.085, -0.4 + 0.27 * k, 0.4, 0.004)
-        self.play(drum("crash"), at, 0.12 if big else 0.07, 0.2, 0.3)
-        for beat in (0, 1.5, 2):
-            self.play(drum("kick"), at + beat * BEAT, 0.38, 0, 0.05, 0.002)
-        for beat in (1, 3, 3.5):
-            self.play(drum("snare"), at + beat * BEAT, 0.20, 0.05, 0.25, 0.002)
+    def __post_init__(self):
+        n = int((self.seconds + 6) * RATE)
+        self.band, self.drums = np.zeros((n, 2), np.float32), np.zeros((n, 2), np.float32)
 
-    def groove(self, at: float, drums: int, ticking: bool, fill: bool) -> None:
-        swing = 0.08 * BEAT
-        for eighth in range(8):
-            self.play(drum("hat"), at + eighth * BEAT / 2 + (swing if eighth % 2 else 0), (0.20 if eighth % 2 else 0.12) * (0.7 if drums < 2 else 1), 0.35, 0.1)
-        if ticking:
-            for s in range(4):
-                self.play(drum("rim"), at + s * BEAT, 0.16, -0.4, 0.5, 0.001)
-        if drums == 1:
-            for beat in (1, 3):
-                self.play(drum("brush"), at + beat * BEAT, 0.34, 0.05, 0.3)
-            self.play(drum("kick"), at, 0.26, 0, 0.05)
-        elif drums == 2:
-            for beat in (0, 1.5, 2.5):
-                self.play(drum("kick"), at + beat * BEAT, 0.40 if beat == 0 else 0.28, 0, 0.05)
-            for beat in (1, 3) + ((3.5, 3.75) if fill else ()):
-                self.play(drum("snare" if beat != 3.75 else "brush"), at + beat * BEAT, 0.22, 0.05, 0.3)
-
-    def bar(self, at: float, bar: int, phrase: int, mood: Mood) -> None:
-        root, chord = (BRIDGE if phrase % 4 == 3 else VERSE)[bar]
-        key = mood.key
-        fifth = _middle(root, chord)
-        for beat, pitch, held in ((0, root, 1.3), (1.5, root, 0.5), (2, fifth, 0.9), (3, root + 12, 0.45), (3.5, fifth, 0.45)):
-            if mood.drums or beat in (0, 2):
-                self.play(bass(pitch + key, held * BEAT), at + beat * BEAT, 0.32 if beat == 0 else 0.24, 0, 0.05)
-        # tremolo guitar: a rising, unhurried arpeggio
-        for step, note in enumerate((0, 1, 2, 3, 2, 1)):
-            if phrase % 4 != 2 or step < 3:
-                self.play(guitar(chord[note] + key, 1.6 * BEAT), at + (0.5 * step + (0.5 if step > 3 else 0)) * BEAT, 0.13, -0.35, 0.5)
-        if phrase % 4 in (1, 2) or (phrase % 4 == 0 and phrase > 0 and bar >= 4):
-            for beat, pitch, held in MELODY[bar]:
-                self.play(guitar(pitch + key, held * BEAT, 1.8), at + beat * BEAT, 0.22, 0.2, 0.55)
-        elif bar % 2:
-            for k, note in enumerate((3, 1)):
-                self.play(vibes(chord[note] + 12 + key, BEAT), at + (2 + 0.75 * k) * BEAT, 0.13, 0.45, 0.6)
-        if mood.strings or phrase % 4 == 3:
-            for k, pitch in enumerate(chord[1:]):
-                self.play(strings(pitch + key, BAR), at, 0.055, -0.5 + 0.5 * k, 0.6)
-        if bar == 7 and mood.drums:
-            for k, pitch in enumerate(chord[:3]):
-                self.play(brass(pitch + key, 0.35 * BEAT), at + 3.5 * BEAT, 0.08, -0.3 + 0.3 * k, 0.5)
-
-    def section(self, start: float, end: float, mood: Mood) -> None:
-        """Play whole bars and let the last one ring into whatever comes next."""
-        bars = int((end - start) / BAR + 0.35)
-        for n in range(bars):
-            at = start + n * BAR
-            self.bar(at, n % 8, n // 8, mood)
-            if mood.drums and n < bars - 1:
-                self.groove(at, mood.drums, mood.ticking, n % 8 == 7)
-
-    def record(self) -> np.ndarray:
-        room = _rng.normal(0, 1, (int(1.9 * RATE), 2)) * np.exp(-_t(1.9) / 0.42)[:, None]
-        room = _filter(room, "bandpass", [220, 4200])
-        room /= np.sqrt((room**2).sum(axis=0))
-        wet = np.stack([fftconvolve(self.wet[:, c], room[:, c])[:len(self.wet)] for c in range(2)], axis=1)
-        out = _filter(_filter(self.dry + wet, "highpass", 35), "lowpass", 9000)
-        return np.tanh(out * 1.1)
+    def put(self, track: np.ndarray, sound: np.ndarray, at: float, gain: float, pan: float = 0.0, loose: float = 0.007) -> None:
+        i = max(0, int((at + _rng.normal(0, loose)) * RATE))
+        sound = sound[:len(track) - i]
+        gain *= _rng.uniform(0.9, 1.08)
+        track[i:i + len(sound), 0] += sound * gain * np.cos((pan + 1) * np.pi / 4)
+        track[i:i + len(sound), 1] += sound * gain * np.sin((pan + 1) * np.pi / 4)
 
 
-def score(chapters: list[tuple[str, float]], total: float, title: float, climb: float, finale: float) -> np.ndarray:
-    """The whole film's music. `chapters` are (name, start); the other times are story beats:
-    the film's title, the moment the long-run line climbs, and the closing page."""
-    band = Band(total)
-    ends = [start for _, start in chapters[1:]] + [total]
+def _eighth(k: float) -> float:
+    """Seconds into the bar of the k-th eighth note, swung."""
+    whole = int(k)
+    late = SWING if whole % 2 else 0
+    return (k + late) * BEAT / 2
+
+
+KICKS = ((0, 3, 5), (0, 5), (0, 3, 6.5), (0, 2.5, 5))
+
+
+def _keys(tape: Tape, at: float, notes: tuple[int, ...], bar: int) -> None:
+    """A strummed chord, and a softer answer later in the bar."""
+    for i, n in enumerate(notes):
+        tape.put(tape.band, rhodes(n, BAR * 0.92), at + 0.018 * i, 0.105, pan=-0.35 + 0.23 * i)
+    if bar % 2:
+        for i, n in enumerate(notes[1:]):
+            tape.put(tape.band, rhodes(n, BEAT * 0.8), at + _eighth(5) + 0.012 * i, 0.055, pan=-0.2 + 0.2 * i)
+
+
+def _bassline(tape: Tape, at: float, chord: Chord, following: Chord, key: int, bar: int) -> None:
+    root, fifth = chord.bass(key)
+    tape.put(tape.band, bass(root, BEAT * 1.6), at, 0.19)
+    tape.put(tape.band, bass(fifth if bar % 2 else root, BEAT * 0.8), at + _eighth(5), 0.135)
+    if bar % 4 == 3:  # lean into the next chord from a half step below
+        tape.put(tape.band, bass(following.bass(key)[0] - 1, BEAT * 0.35), at + _eighth(7), 0.095)
+
+
+def _beat(tape: Tape, at: float, bar: int, gain: float) -> None:
+    for k in KICKS[(bar * 7 + bar // 4) % len(KICKS)]:
+        tape.put(tape.drums, drum("kick"), at + _eighth(k), 0.34 * gain, loose=0.004)
+    for beat in (2, 6):
+        tape.put(tape.drums, drum("snare", bar % 3), at + _eighth(beat) + 0.014, 0.40 * gain, pan=0.05, loose=0.004)
+    for k in range(8):
+        if k == 7 and bar % 4 == 3:
+            tape.put(tape.drums, drum("open"), at + _eighth(k), 0.12 * gain, pan=0.3)
+        elif k % 2 == 0 or (k * 5 + bar) % 3:
+            tape.put(tape.drums, drum("hat", k % 4), at + _eighth(k), (0.19 if k % 2 else 0.12) * gain, pan=0.3)
+    if bar % 8 == 7:
+        tape.put(tape.drums, drum("rim"), at + _eighth(4.5), 0.22 * gain, pan=-0.3)
+
+
+def _tune(tape: Tape, at: float, chord: Chord, key: int, state: dict, gain: float) -> None:
+    """Two or three notes that move by step and rest on a note of the chord."""
+    scale = [n for n in range(67, 87) if (n - key) % 12 in (0, 2, 4, 7, 9)]
+    goal = [n for n in range(67, 87) if (n - key - chord.root) % 12 in {i % 12 for i in COLOURS[chord.colour]} and (n - key) % 12 in (0, 2, 4, 7, 9)]
+    here = state.get("note", 74)
+    rhythm = [(1, 3), (2, 3, 5), (3, 5), (1, 2, 5)][int(_rng.integers(4))]
+    for i, k in enumerate(rhythm):
+        pool = goal if i == len(rhythm) - 1 else scale
+        near = sorted(pool, key=lambda n: abs(n - here - (2 if _rng.random() < 0.5 else -2)))
+        here = near[0] if near[0] != here or len(near) < 2 else near[1]
+        tape.put(tape.band, pluck(here, BEAT * (1.4 if i == len(rhythm) - 1 else 0.5)), at + _eighth(k), 0.12 * gain, pan=0.25)
+    state["note"] = here
+
+
+def _play(tape: Tape, start: float, end: float, mood: Mood, beat_from: float) -> None:
+    """One chapter: a soft first bar under the title, then the groove."""
+    bars = max(1, int(np.ceil((end - start) / BAR)))
+    voicing, state = None, {}
+    for bar in range(bars):
+        at = start + bar * BAR
+        if at + 0.4 * BAR > end:  # not enough of the chapter left for another bar
+            break
+        chord, following = mood.chords[bar % 4], mood.chords[(bar + 1) % 4]
+        voicing = chord.voiced(mood.key, voicing)
+        _keys(tape, at, voicing, bar)
+        if mood.pad:
+            for n in voicing[:3]:
+                tape.put(tape.band, pad(n, BAR), at, 0.03 * mood.pad)
+        if bar >= 1:
+            _bassline(tape, at, chord, following, mood.key, bar)
+            if mood.drums and at >= beat_from - 0.3 * BAR and at + BAR <= end + 0.4 * BAR:
+                _beat(tape, at, bar, mood.drums)
+        if mood.melody and bar % 8 in (2, 3, 6):
+            _tune(tape, at, chord, mood.key, state, mood.melody)
+
+
+# --------------------------------------------------------------------------- #
+# The record it's pressed on
+# --------------------------------------------------------------------------- #
+
+def _wobble(x: np.ndarray) -> np.ndarray:
+    """A tape machine that needs a service: pitch drifts by about a fiftieth of a semitone."""
+    n = np.arange(len(x), dtype=np.float64)
+    t = n / RATE
+    drift = 0.00052 * np.sin(2 * np.pi * 0.43 * t) + 0.00028 * np.sin(2 * np.pi * 0.71 * t + 1) + 0.000018 * np.sin(2 * np.pi * 5.6 * t)
+    where = n + drift * RATE
+    return np.stack([np.interp(where, n, x[:, c]) for c in range(2)], axis=1).astype(np.float32)
+
+
+def _dust(n: int) -> np.ndarray:
+    """Surface noise and the odd crackle."""
+    hiss = _pass(_rng.normal(0, 1, n), "bandpass", [600, 5200]) * 0.0016
+    pops = np.zeros(n)
+    at = _rng.integers(0, n, int(n / RATE * 7))
+    pops[at] = _rng.exponential(0.035, len(at)) * _rng.choice([-1, 1], len(at))
+    crackle = _pass(pops, "bandpass", [900, 5500])
+    both = (hiss + crackle).astype(np.float32)
+    return np.stack([both, np.roll(both, 23)], axis=1)
+
+
+def _room(x: np.ndarray, wet: float) -> np.ndarray:
+    t = _t(1.3)
+    tail = np.stack([_pass(_rng.normal(0, 1, len(t)), "lowpass", 2600) for _ in range(2)], axis=1) * np.exp(-t / 0.28)[:, None]
+    tail /= np.sqrt((tail ** 2).sum(axis=0))
+    return x + wet * oaconvolve(x, tail.astype(np.float32), axes=0)[:len(x)]
+
+
+def _windows(n: int, spans, fade: float = 0.35) -> np.ndarray:
+    """1 inside the given (start, end) spans, 0 outside, with soft edges."""
+    t, out = np.arange(n) / RATE, np.zeros(n)
+    for a, b in spans:
+        i, j = max(0, int((a - fade) * RATE)), min(n, int((b + fade) * RATE))
+        out[i:j] = np.maximum(out[i:j], np.clip(np.minimum((t[i:j] - a + fade) / fade, (b + fade * 0.3 - t[i:j]) / (fade * 0.3)), 0, 1))
+    return out
+
+
+def score(chapters: list[tuple[str, float]], total: float, thinking: list[tuple[float, float]], beat_from: float) -> np.ndarray:
+    """chapters: (name, start). thinking: (start, end) of every pause for thought. Returns stereo audio."""
+    tape = Tape(total)
+    ends = [s for _, s in chapters[1:]] + [total]
     for (name, start), end in zip(chapters, ends):
-        mood = MOODS[name]
-        if name == "ColdOpen":
-            band.section(start + 0.4, title, mood)
-            band.riff(title, mood.key, big=True)
-        elif name == "LongRun":
-            full = Mood(drums=2, strings=True)
-            band.section(start + 0.4, climb, mood)
-            band.section(climb, finale, full)
-            band.riff(finale, 0, big=True)
-            band.section(finale + BAR, total - 1.5, full)
-        else:
-            band.riff(start + TITLE_LANDS, mood.key)
-            band.section(start + TITLE_LANDS + BAR, end, mood)
-    return band.record()
+        _play(tape, start, end, MOODS[name], beat_from)
+
+    n = int(total * RATE) + 1
+    band, drums = _room(tape.band[:n], 0.32), _room(tape.drums[:n], 0.10)
+    # While the viewer thinks, the drums leave and the band sounds like it's next door.
+    away = _windows(n, thinking)[:, None].astype(np.float32)
+    next_door = sosfiltfilt(butter(2, 700, "lowpass", fs=RATE, output="sos"), band, axis=0).astype(np.float32)
+    mixed = band * (1 - away) + 1.15 * next_door * away + drums * (1 - away)
+    mixed = np.tanh(1.25 * mixed) / 1.25
+    mixed = _wobble(_pass(mixed.T, "lowpass", 6800).T)
+    return mixed + _dust(n)

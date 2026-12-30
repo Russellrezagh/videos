@@ -5,6 +5,7 @@
     python build.py voice           record and align the narration
     python build.py scenes [Name …] render scenes (all of them by default)
     python build.py film            mix the sound and join the scenes
+    python build.py sheet           draw the one-page summary
 
 Each step reuses what is already in build/, so after editing one scene run
 `scenes ThatScene` and then `film`.
@@ -27,18 +28,21 @@ from script import BEATS, CHAPTERS
 from studio.paths import ASSETS, BUILD, ROOT, SOUND, TIMELINE
 
 SCENES = {  # in running order
-    "ColdOpen": "opening", "Luck": "opening", "Rules": "rules", "Outs": "outs", "Price": "price",
-    "Bluffing": "bluffing", "GameTheory": "bluffing", "Ranges": "ranges",
-    "Habits": "play", "FiveSeconds": "play", "LongRun": "play",
+    "Hook": "opening", "KindOfGame": "opening", "Stakes": "opening", "Cards": "rules", "OneHand": "rules",
+    "Luck": "odds", "Chance": "odds", "Price": "odds", "Bluff": "minds", "Balance": "minds", "Reading": "minds",
+    "Better": "practice", "YourTurn": "practice", "Ending": "practice",
 }
-FILM = BUILD / "the_price_of_a_hand.mp4"
+TITLE = "What is poker, really?"
+FILM = BUILD / "what_is_poker.mp4"
+SHEET = BUILD / "poker_on_one_page.png"
 FPS = 30
 
 NPM = "https://registry.npmjs.org"
 VOICE_MODEL = (f"{NPM}/kokoro-q8-shards/-/kokoro-q8-shards-1.0.0.tgz",
                "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478")
 VOICE_STYLES = f"{NPM}/kokoro-js/-/kokoro-js-1.2.1.tgz"
-FONTS = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500"
+SERIF_FONT = f"{NPM}/computer-modern/-/computer-modern-0.1.3.tgz"
+HAND_FONT = "https://fonts.googleapis.com/css2?family=Kalam:wght@400;700"
 
 
 # --------------------------------------------------------------------------- #
@@ -57,8 +61,11 @@ def assets() -> None:
 
     (ASSETS / "fonts").mkdir(parents=True, exist_ok=True)
     if not any((ASSETS / "fonts").glob("*.ttf")):
-        for url in re.findall(r"url\((https://[^)]+\.ttf)\)", fetch(FONTS).decode()):
+        for url in re.findall(r"url\((https://[^)]+\.ttf)\)", fetch(HAND_FONT).decode()):
             (ASSETS / "fonts" / url.rsplit("/", 1)[1]).write_bytes(fetch(url))
+        for name, data in members(SERIF_FONT).items():
+            if re.search(r"/cmu-serif-[57]00-\w+\.ttf$", name):
+                (ASSETS / "fonts" / Path(name).name).write_bytes(data)
     if not (ASSETS / "kokoro-q8.onnx").exists():
         url, sha = VOICE_MODEL
         files = members(url)
@@ -159,7 +166,7 @@ def film() -> None:
     FILM.with_suffix(".srt").write_text(subtitles(starts))
     ends = [s for _, s in starts[1:]] + [t]
     titles = {c.scene: c.title for c in CHAPTERS}
-    (BUILD / "chapters.txt").write_text(";FFMETADATA1\ntitle=The Price of a Hand\n" + "".join(
+    (BUILD / "chapters.txt").write_text(f";FFMETADATA1\ntitle={TITLE}\n" + "".join(
         f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(a * 1000)}\nEND={round(b * 1000)}\ntitle={titles[scene]}\n"
         for (scene, a), b in zip(starts, ends)))
     subprocess.run([
@@ -174,9 +181,17 @@ def film() -> None:
     print(f"  {FILM.relative_to(ROOT)}  {t / 60:.1f} min, {FILM.stat().st_size / 1e6:.0f} MB")
 
 
+def sheet() -> None:
+    subprocess.run([sys.executable, "-m", "manim", "render", "-s", "-v", "WARNING", "--progress_bar", "none", "-r", "3840,2160",
+                    "--media_dir", str(BUILD / "sheet"), "scenes/cheat_sheet.py", "CheatSheet"],
+                   cwd=ROOT, env=os.environ | {"PYTHONPATH": str(ROOT)}, check=True)
+    newest = max((BUILD / "sheet" / "images").rglob("*.png"), key=lambda p: p.stat().st_mtime)
+    SHEET.write_bytes(newest.read_bytes())
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", nargs="?", default="all", choices=["all", "assets", "voice", "scenes", "film"])
+    parser.add_argument("step", nargs="?", default="all", choices=["all", "assets", "voice", "scenes", "film", "sheet"])
     parser.add_argument("names", nargs="*", help="scenes to render")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2, help="scenes rendered at once")
     args = parser.parse_args()
@@ -191,3 +206,5 @@ if __name__ == "__main__":
         scenes(args.names or list(SCENES), args.jobs)
     if args.step in ("all", "film"):
         film()
+    if args.step in ("all", "sheet"):
+        sheet()

@@ -15,11 +15,11 @@ import soundfile as sf
 
 from .paths import ASSETS, VOICE
 
-SPEAKER, SPEED, RATE = "am_michael", 0.98, 24_000
+SPEAKER, SPEED, RATE = "am_michael", 0.95, 24_000
 
 # Words missing from the aligner's dictionary, replaced by sound-alikes.
 ALIGN_AS = {
-    "hold'em": "hold them", "gutshot": "gut shot", "semi-bluff": "semi bluff", "bluffing": "bluffing",
+    "red's": "reds", "hold'em": "hold them", "gutshot": "gut shot", "semi-bluff": "semi bluff", "bluffing": "bluffing",
     "bayesian": "bay easy in", "neumann": "new man", "outvoted": "out voted", "rarer": "rare",
     "overpaying": "over paying", "mathematicians": "mathematicians", "royal": "royal",
 }
@@ -43,18 +43,33 @@ def load(beat) -> Recording:
     return Recording(VOICE / f"{beat.id}.wav", meta["duration"], meta["marks"])
 
 
-def record_all(beats) -> None:
-    from kokoro_onnx import Kokoro
+def record_all(beats, jobs: int = 3) -> None:
+    from concurrent.futures import ProcessPoolExecutor
 
     VOICE.mkdir(parents=True, exist_ok=True)
     stale = [b for b in beats if not _is_fresh(b)]
-    if not stale:
-        return
-    speaker = Kokoro(str(ASSETS / "kokoro-q8.onnx"), str(ASSETS / "voices.npz"))
-    for beat in stale:
+    shares = [stale[i::jobs] for i in range(jobs) if stale[i::jobs]]
+    problems = []
+    with ProcessPoolExecutor(jobs) as pool:
+        for found in pool.map(_record, shares):
+            problems += found
+    if problems:
+        raise SystemExit("\n".join(problems))
+
+
+def _record(beats) -> list[str]:
+    """Record some beats; returns what went wrong, so one bad line doesn't stop the rest."""
+    from kokoro_onnx import Kokoro
+
+    speaker, problems = Kokoro(str(ASSETS / "kokoro-q8.onnx"), str(ASSETS / "voices.npz")), []
+    for beat in beats:
         audio, _ = speaker.create(beat.text, voice=SPEAKER, speed=SPEED, lang="en-us")
         audio = _trim(np.asarray(audio, dtype=np.float32))
-        starts = _word_starts(beat, audio)
+        try:
+            starts = _word_starts(beat, audio)
+        except RuntimeError as problem:
+            problems.append(str(problem))
+            continue
         sf.write(VOICE / f"{beat.id}.wav", audio, RATE)
         (VOICE / f"{beat.id}.json").write_text(json.dumps({
             "signature": _signature(beat),
@@ -62,6 +77,7 @@ def record_all(beats) -> None:
             "marks": {name: starts[i] for name, i in beat.marks.items()},
         }, indent=1))
         print(f"  {beat.id:10s} {len(audio) / RATE:5.1f}s", flush=True)
+    return problems
 
 
 def _is_fresh(beat) -> bool:
@@ -102,10 +118,15 @@ def _word_starts(beat, audio: np.ndarray) -> list[float]:
     decoder.process_raw(pcm, full_utt=True)
     decoder.end_utt()
     segments = [s for s in decoder.seg() or [] if not s.word.startswith(("<", "["))]
-    if len(segments) != len(spoken):
-        raise RuntimeError(f"{beat.id}: could not align narration; got {[s.word for s in segments]}")
+    times = [s.start_frame / 100 for s in segments]
+    heard = [re.sub(r"\(\d+\)$", "", s.word) for s in segments]
+    missing = len(spoken) - len(heard)
+    if heard != spoken[:len(heard)] or missing > 2:
+        raise RuntimeError(f"{beat.id}: could not align narration; got {heard}")
+    end = len(audio) / RATE  # a short last word can get swallowed; place it by hand
+    times += [end - 0.22 * (missing - k) for k in range(missing)]
     starts: list[float] = [None] * len(words)
-    for segment, i in zip(segments, owner):
+    for at, i in zip(times, owner):
         if starts[i] is None:
-            starts[i] = segment.start_frame / 100
+            starts[i] = at
     return starts

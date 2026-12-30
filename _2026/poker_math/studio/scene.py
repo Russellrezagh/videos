@@ -1,4 +1,4 @@
-"""Scenes that are timed by the narration instead of by hand."""
+"""Scenes that are timed by the narration, and that stop to let the viewer think."""
 from __future__ import annotations
 
 import json
@@ -6,18 +6,18 @@ from contextlib import contextmanager
 
 import numpy as np
 from manim import (
-    DOWN, LEFT, ORIGIN, RIGHT, UP, FadeIn, FadeOut, Group, LaggedStart, MovingCameraScene, ThreeDScene, VGroup,
+    DOWN, LEFT, ORIGIN, RIGHT, UP, Create, FadeIn, FadeOut, LaggedStart, Line, MovingCameraScene, Transform, VGroup,
     config, rate_functions as rf,
 )
 
-from domain.cards import Suit
 from script import BEATS, CHAPTERS
 
 from . import voice
-from .mobjects import suit_shape
+from .mobjects import QuestionSlip
 from .paths import TIMELINE
-from .theme import IVORY, MUTED, NIGHT, PRICE, felt_background, lines, serif, words
+from .theme import BLACK, FAINT, bold
 
+config.background_color = BLACK
 TITLES = {c.scene: c.title for c in CHAPTERS}
 
 
@@ -44,13 +44,9 @@ class Spoken:
         return self.start + self.recording.duration - self.scene.now
 
 
-class Narrated:
-    """Mixin: narration, sound cues, chapter openings, and a timeline for the sound mix."""
-
+class NarratedScene(MovingCameraScene):
     def setup(self):
         super().setup()
-        self.camera.background_image = felt_background()
-        self.camera.init_background()
         self.events: list[dict] = []
 
     @property
@@ -62,7 +58,7 @@ class Narrated:
             self.wait(seconds)
 
     @contextmanager
-    def say(self, beat_id: str, gap: float = 0.35):
+    def say(self, beat_id: str, gap: float = 0.45):
         spoken = Spoken(self, BEATS[beat_id], self.now)
         self.events.append({"kind": "voice", "id": beat_id, "t": self.now})
         yield spoken
@@ -74,70 +70,65 @@ class Narrated:
     def sfx(self, name: str, gain: float = 1.0, delay: float = 0.0) -> None:
         self.events.append({"kind": "sfx", "id": name, "t": self.now + delay, "gain": gain})
 
-    def deal(self, *mobs, start=None, lag: float = 0.12, run_time: float | None = None, **kwargs) -> None:
-        """Cards slide in from off-table, one flick each."""
-        start = start if start is not None else UP * 5 + RIGHT * 6
-        n = len(mobs)
-        run_time = run_time or 0.55 + lag * (n - 1)
-        for i in range(n):
-            self.sfx("card", 0.8, delay=lag * i + 0.12)
-        self.play(LaggedStart(*[
-            FadeIn(m, shift=(m.get_center() - start) * 0.35, rate_func=rf.ease_out_cubic) for m in mobs
-        ], lag_ratio=lag / 0.55 if n > 1 else 0), run_time=run_time, **kwargs)
+    # --- questions: pose one, give the viewer time, then clear it away -----------
+    def pose(self, *rows: str, at=None, size: float = 40, run_time: float = 0.55) -> QuestionSlip:
+        slip = QuestionSlip(*rows, size=size)
+        slip.move_to(at if at is not None else UP * 3)
+        side = np.sign(slip.get_center()[1]) or 1
+        self.sfx("paper", 0.8)
+        self.play(FadeIn(slip, shift=DOWN * 1.2 * side, rate_func=rf.ease_out_back), run_time=run_time)
+        self.slip = slip
+        return slip
 
-    def clear_table(self, run_time: float = 0.5, keep=()) -> None:
-        gone = [m for m in self.mobjects if m not in keep and m is not getattr(self.camera, "frame", None)]
+    def think(self, seconds: float = 5.0, *meanwhile) -> None:
+        """Silence, with a pencil line running out. The music knows about these too."""
+        self.events.append({"kind": "think", "t": self.now, "duration": seconds})
+        line, left = self.slip.timer, self.slip.timer.get_start()
+        spent = Line(left, left + RIGHT * 0.01, color=line.get_color(), stroke_width=6).set_z_index(20)
+        self.play(Transform(line, spent, rate_func=rf.linear, run_time=seconds), *meanwhile)
+        self.sfx("reveal", 0.7)
+        side = np.sign(self.slip.get_center()[1]) or 1
+        self.play(FadeOut(self.slip, shift=UP * 1.0 * side), run_time=0.35)
+
+    # --- staging -------------------------------------------------------------------
+    def chapter(self) -> None:
+        """The chapter's question, on its own for a moment."""
+        title = bold(TITLES[type(self).__name__], 60)
+        rule = Line(LEFT, RIGHT, color=FAINT, stroke_width=3).set_width(title.width).next_to(title, DOWN, buff=0.3)
+        self.sfx("page", 0.7)
+        self.play(FadeIn(title, shift=UP * 0.15), Create(rule), run_time=0.8)
+        self.wait(1.1)
+        self.play(FadeOut(VGroup(title, rule)), run_time=0.5)
+
+    def deal(self, *mobs, start=None, lag: float = 0.12, run_time: float | None = None) -> None:
+        """Cards slide in from the dealer, one flick each."""
+        start = start if start is not None else UP * 4 + RIGHT * 3
+        n = len(mobs)
+        for i in range(n):
+            self.sfx("card", 0.8, delay=lag * i + 0.1)
+        self.play(LaggedStart(*[FadeIn(m, shift=(m.get_center() - start) * 0.3, rate_func=rf.ease_out_cubic) for m in mobs],
+                              lag_ratio=lag / 0.5 if n > 1 else 0), run_time=run_time or 0.5 + lag * (n - 1))
+
+    def slide_chips(self, stack: VGroup, target, run_time: float = 0.6, gain: float = 0.8, **kwargs) -> None:
+        """Chips slide across the felt, a few at a time."""
+        self.sfx("chips", gain, delay=run_time * 0.55)
+        shift = np.asarray(target) - stack.get_center()
+        self.play(LaggedStart(*[c.animate.shift(shift) for c in stack], lag_ratio=0.25 / max(1, len(stack))), run_time=run_time, **kwargs)
+
+    def clear_all(self, run_time: float = 0.5, keep=()) -> None:
+        gone = [m for m in self.mobjects if m not in keep and m is not self.camera.frame]
         if gone:
             self.play(*[FadeOut(m) for m in gone], run_time=run_time)
 
-    def open_chapter(self, number: str, suit: Suit) -> None:
-        """A suit swells to fill the frame and carries the chapter's question."""
-        shape = suit_shape(suit, 0.05, color="#0A211A")
-        rows = _wrap(TITLES[type(self).__name__])
-        title = lines(*rows, size=74, make=serif, buff=0.3)
-        if title.width > 12:
-            title.scale_to_fit_width(12)
-        kicker = words(number, 28, PRICE, weight="BOLD").next_to(title, UP, buff=0.55)
-        card = VGroup(kicker, title).move_to(ORIGIN)
-        self.sfx("whoosh", 0.55)
-        self.play(shape.animate(rate_func=rf.ease_in_cubic).scale_to_fit_height(46), run_time=0.75)
-        self.play(FadeIn(kicker, shift=UP * 0.2), LaggedStart(*[FadeIn(r, shift=UP * 0.3) for r in title],
-                                                             lag_ratio=0.25), run_time=0.7)
-        self.wait(1.15)
-        self.play(FadeOut(card, shift=UP * 0.4), FadeOut(shape), run_time=0.55)
-
-    def tear_down(self):
-        super().tear_down()
-        TIMELINE.mkdir(parents=True, exist_ok=True)
-        name = type(self).__name__
-        (TIMELINE / f"{name}.json").write_text(json.dumps({"duration": self.now, "events": self.events}, indent=1))
-
-
-class NarratedScene(Narrated, MovingCameraScene):
-    def zoom(self, target, width: float | None = None, run_time: float = 1.2, **kwargs):
-        """The camera as narrator: push in on what is being talked about."""
-        frame = self.camera.frame
+    def zoom(self, target, width: float = 8, run_time: float = 1.2, **kwargs):
         point = target if isinstance(target, np.ndarray) else target.get_center()
-        width = width or max(target.width * 1.6, 5)
-        return frame.animate(run_time=run_time, rate_func=rf.ease_in_out_cubic, **kwargs).set(width=width).move_to(point)
+        return self.camera.frame.animate(run_time=run_time, rate_func=rf.ease_in_out_cubic, **kwargs).set(width=width).move_to(point)
 
     def pull_back(self, run_time: float = 1.2):
         return self.zoom(ORIGIN, config.frame_width, run_time)
 
-
-class NarratedScene3D(Narrated, ThreeDScene):
-    pass
-
-
-def _wrap(title: str, limit: int = 26) -> list[str]:
-    if ": " in title:
-        head, tail = title.split(": ")
-        title = tail[0].upper() + tail[1:]
-    rows, row = [], ""
-    for word in title.split():
-        if len(row) + len(word) + 1 > limit and row:
-            rows.append(row)
-            row = word
-        else:
-            row = f"{row} {word}".strip()
-    return rows + [row]
+    def tear_down(self):
+        super().tear_down()
+        TIMELINE.mkdir(parents=True, exist_ok=True)
+        (TIMELINE / f"{type(self).__name__}.json").write_text(
+            json.dumps({"duration": self.now, "events": self.events}, indent=1))

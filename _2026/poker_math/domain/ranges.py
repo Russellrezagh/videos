@@ -78,11 +78,6 @@ class Range:
                 hands.append(StartingHand.parse(name))
         return cls({h: 1.0 for h in hands})
 
-    def updated(self, likelihood: Mapping[StartingHand, float]) -> "Range":
-        """Bayes: new belief is proportional to old belief x chance they'd act this way."""
-        new = {h: w * likelihood.get(h, 0.0) for h, w in self.weights.items()}
-        return Range({h: w for h, w in new.items() if w > 0})
-
     def combo_count(self, dead: Iterable[Card] = ()) -> float:
         return sum(self.combos_of(h, dead) for h in self.weights)
 
