@@ -48,7 +48,7 @@ THREADS = int(os.environ.get("SOUND_THREADS", "2"))
 VOICE = {"bm_george": 0.6, "bm_fable": 0.4}
 SPEED = 0.95
 SENTENCE_GAP = 0.42            # silence between two sentences inside one Beat ("Same charge. Same mass.")
-MASTER = 3                     # bump to redo mastering (not synthesis) for every line
+MASTER = 4                     # bump to redo mastering (not synthesis) for every line
 
 # word -> phonemes, in the British misaki alphabet (see --phonemes)
 LEXICON: dict[str, str] = {
@@ -169,17 +169,25 @@ def caption_times(caption: list[str], spoken: list[list], end: float) -> list[li
 
 
 def master(y24: np.ndarray) -> np.ndarray:
-    """Close, warm, dry: the reel's narrator has no room around him at all."""
+    """Close, warm, dry: the reel's narrator has no room around him at all. Balance matched to his, octave by octave."""
     x = resample_poly(y24.astype(np.float64), 2, 1)
     x = dsp.hp(x, 70, 2)
-    x = dsp.shelf(x, 160, 1.2, high=False)             # chest
-    x = dsp.peak_eq(x, 330, -1.8, 0.9)                 # boxiness
-    x = dsp.peak_eq(x, 3100, 1.6, 0.8)                 # presence
+    x = dsp.shelf(x, 170, -1.2, high=False)
+    x = dsp.peak_eq(x, 520, 2.4, 0.6)                  # body
+    x = dsp.peak_eq(x, 2900, -0.8, 0.9)
     x = deess(x)
+    x = dsp.shelf(x, 9500, 4.0)
+    x += air(x)
     x *= db(-20 - speech_level(x))
-    x = compress(x, threshold=-22, ratio=2.4)
+    x = compress(x, threshold=-22, ratio=2.0)
     x *= db(-18 - speech_level(x))
     return np.tanh(x * 1.15) / 1.15                    # a trace of tape
+
+
+def air(x, amount=0.5):
+    """The model stops at 12 kHz; a breath of generated harmonics above that keeps the voice from sounding like a phone."""
+    hi = dsp.bp(x, 4500, 9500, 2)
+    return amount * dsp.hp(np.abs(hi), 10500, 4)
 
 
 def speech_level(x) -> float:
@@ -202,7 +210,7 @@ def compress(x, threshold, ratio):
     return x * db_arr(-over * (1 - 1 / ratio))
 
 
-def deess(x, lo=5200, amount=0.55):
+def deess(x, lo=5400, amount=0.8):
     hi = dsp.hp(x, lo, 4)
     s, e = envelope(hi, 0.002, 0.04), envelope(x, 0.01, 0.15)
     excess = np.maximum(20 * np.log10(s / e) + 9, 0)
@@ -343,19 +351,21 @@ def check(film, voice, limit=0.06):
     ear = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=THREADS)
     memo_path = BUILD / "heard.json"
     memo = json.loads(memo_path.read_text()) if memo_path.exists() else {}
+    who = json.dumps([VOICE, SPEED], sort_keys=True)
     bad = []
     for bid, beat in film.beat_ids():
         p = voice[bid]["path"]
-        if p not in memo:
+        said = json.loads((ROOT / p).with_suffix(".json").read_text())["said"]
+        if (k := f"{who} {said}") not in memo:
             x, _ = sf.read(ROOT / p, dtype="float32")
             x = np.pad(resample_poly(x, 1, 3), (6400, 8000)).astype(np.float32)
             segs, _ = ear.transcribe(x, condition_on_previous_text=False, temperature=0.0, max_new_tokens=60)
-            memo[p] = " ".join(s.text.strip() for s in segs)
+            memo[k] = " ".join(s.text.strip() for s in segs)
             memo_path.write_text(json.dumps(memo, indent=0, ensure_ascii=False))
-        a, b = sound(read_marks(beat.spoken)[0]), sound(memo[p])
+        a, b = sound(read_marks(beat.spoken)[0]), sound(memo[k])
         d = 1 - difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
         if d > limit:
-            bad.append((d, bid, beat.spoken, memo[p]))
+            bad.append((d, bid, beat.spoken, memo[k]))
     print(f"\n{len(bad)} of {len(voice)} lines differ by ear (sound distance > {limit}):")
     for d, bid, said, heard in sorted(bad, reverse=True):
         print(f"  {d:.2f} {bid:16s} said  {said}\n{'':23s}heard {heard}")

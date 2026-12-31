@@ -62,7 +62,7 @@ def a2_swap(f):
     T, h = hop(f.t); tops = [(wx + ww / 2, wy - 66) for _, wx, wy, ww in words] + [(sx + 92, sy - 30)]
     with f.sheet(cam, z + .5):
         for i, (w, wx, wy, ww) in enumerate(words):
-            u = f.p(mv + i * .065 + .5, .4); lit = math.exp(-((f.t - T[i]) / .13) ** 2) if f.t < T[i] else math.exp(-(f.t - T[i]) / .5)
+            u = f.p(mv + i * .065 + .5, .4); lit = math.exp(-((f.t - T[i]) / .13) ** 2) if f.t < T[i] else math.exp(-(f.t - T[i]) / .25)
             f.text(w, wx, wy, 70, mixc(INK, BLUE, min(1, lit)), "cap", "l", p=u)
         slot(f, sx, sy, 185, 72, f.p(b1 - .5, .4))
         for i, (w, wx, wy, ww) in enumerate(words):                 # everything already written leans on the empty place
@@ -74,7 +74,7 @@ def a2_swap(f):
     bx, by = X(14), X(9); u = f.p(mv + .2, max(rd - mv - .3, .5), ease_io); melt = f.p(mv - .1, .5, smooth); q0 = (tops[0][0], tops[0][1])
     if f.t < rd: x, y, zz = lerp(bx, q0[0], u), lerp(by, q0[1], u), z + 22 + 260 * math.sin(math.pi * u)
     elif f.t < T[-1]: i = max(0, min(int(h) - 1, n - 1)); v = clamp((f.t - T[i]) / (T[i + 1] - T[i])); a, b = tops[i], tops[i + 1]; x, y, zz = lerp(a[0], b[0], v), lerp(a[1], b[1], v), z + 24 + (46 if abs(a[1] - b[1]) < 5 else 90) * 4 * v * (1 - v)
-    else: d = f.t - T[-1]; x, y = tops[-1]; y -= 150 * f.p(b2 - .25, .4); zz = z + 24 + 34 * abs(math.sin(d * 5.2)) * math.exp(-d * .5)
+    else: d = f.t - T[-1]; x, y = tops[-1]; dot = f.p(b2 - .3, .5, ease_io); x, y = lerp(x, sx + 60, dot), lerp(y, sy + 21, dot); zz = z + 24 + 34 * abs(math.sin(d * 5.2)) * math.exp(-d * .5) * (1 - dot) + 130 * math.sin(math.pi * dot)   # and becomes the dot of the question
     if melt < 1: stone(f, cam, bx, by, z, 28, "*", 1 - melt); a, b, _ = cam.pt(bx, by, 60); f.text("37", a, b + 14, 44 * cam.zoom ** .5, WHITE, "itb", a=(1 - melt) * (1 - ss(.1, .6, f.t)))
     if melt > 0: f.ball(cam, x, y, zz, 26 * clamp(melt * 2), BLUE, melt, shadow=.25)
     f.dof(330, 1400, 6, 5)
@@ -236,7 +236,9 @@ def a2_copy(f):
             a, R0, ph, kd, tw = r.uniform(0, 2 * math.pi), r.uniform(760, 1050), r.random(), int(r.integers(4)), r.normal() * 16; ts = b1 - .2 + max(lrn - b1 - .5, .5) * i / 120; u = (f.t - ts) / 1.2
             if 0 < u < 1: e = ease_in(u, 1.7); R = lerp(R0, 40, e); a2 = a + 1.1 * e; todo.append((R * math.cos(a2), R * .85 * math.sin(a2), 30 + 190 * math.sin(math.pi * u ** .8), lerp(1.15, .22, e), kd, tw + 60 * e, i, ss(0, .12, u)))
         for x, y, z, k, kd, tw, i, al in sorted(todo, key=lambda s: s[1]):
-            with f.card(cam, x, y, 150 * k, 200 * k, z, tw, a=al, shadow=.2, thick=3): f.c.scale(k, k); sheetlet(f, kd, i)
+            sy2 = cam.pt(x, y, z)[1]; al *= 1 - .9 * float(ss(1300, 1440, sy2))
+            if al < .02: continue
+            with f.fade(al), f.card(cam, x, y, 150 * k, 200 * k, z, tw, shadow=.2, thick=3): f.c.scale(k, k); sheetlet(f, kd, i)
     g = f.p(b1 - .1, max(lrn - b1, .6), ease_io); r0 = lerp(lerp(46, 112, g), 80, f.p(b2 - .2, .6, ease_io)); mvv = f.p(b1 - .2, .6, ease_io); line = clamp((w - .07) * 2) if w < .57 else clamp((w - .07) * 2 - 1); BY = lerp(20 if w < .57 else 130, 60, mvv)
     if f.t < b3 + .5:
         x = lerp(lerp(-400, 400, line), 0, mvv); bump = 1 + .03 * math.sin(f.t * 17) * (b1 < f.t < lrn)

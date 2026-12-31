@@ -117,9 +117,9 @@ def a7_line(f):
 
 @shot
 def a7_home(f):
-    pull, opn, b1, wd, up, b2, b3, st = f.cue("pulled"), f.cue("door"), f.at(1), f.cue("word"), f.cue("score"), f.at(2), f.at(3), f.cue("stamped"); t = f.t; X2, Y2 = 1700, 640; FX, FY = 1150, 5200
+    pull, opn, b1, wd, up, b2, b3, st = f.cue("pulled"), f.cue("door"), f.at(1), f.cue("word"), f.cue("score"), f.at(2), f.at(3), f.cue("stamped"); t = f.t; X2, Y2 = 1130, 640; FX, FY = 1150, 5200
     F = forest(8, 6, 250, 190, 13, 470); leaf = F.leaf_near(150); full = F.polyline(leaf); wx, wy = F.nodes[F.chain(leaf)[3]]; lx, ly = F.nodes[leaf]; end = b3 - .3
-    cam = f.cam((0, Cam(0, 60, 1.12, tilt=64, yaw=14, roll=1.5, cy=60)), (opn, Cam(20, 90, 1.22, tilt=62, yaw=4, cy=60)), (b1 - .15, Cam(60, 200, 1.12, tilt=60, yaw=-6, cy=40)), (b1 + .8, Cam(X2 + 30, Y2 - 520, .92, tilt=40, yaw=6, cy=0)), (wd, Cam(X2 + wx * .4, Y2 + wy + 160, 1.12, tilt=36, yaw=3, cy=0)), (b2 - .1, Cam(X2 + lx * .3, Y2 + ly + 420, .98, tilt=34, yaw=-3, cy=0)), (b2 + .9, Cam(860, -60, .45, tilt=44, yaw=-2, cy=-120)), (end, Cam(860, -60, .475, tilt=44, yaw=2, cy=-120)))
+    cam = f.cam((0, Cam(0, 60, 1.12, tilt=64, yaw=14, roll=1.5, cy=60)), (opn, Cam(20, 90, 1.22, tilt=62, yaw=4, cy=60)), (b1 - .15, Cam(60, 200, 1.12, tilt=60, yaw=-6, cy=40)), (b1 + .8, Cam(X2 + 30, Y2 - 520, .92, tilt=40, yaw=6, cy=0)), (wd, Cam(X2 + wx * .4, Y2 + wy + 160, 1.12, tilt=36, yaw=3, cy=0)), (b2 - .1, Cam(X2 + lx * .3, Y2 + ly + 420, .98, tilt=34, yaw=-3, cy=0)), (b2 + .9, Cam(592, 10, .55, tilt=44, yaw=-2, cy=-90)), (end, Cam(592, 10, .578, tilt=44, yaw=2, cy=-90)))
     if t < end + .3:
         drop = opn + .05; door = ss(0, 1, (t - drop) / .5); lp = ss(0, 1, (t - pull) / .25) * (1 - .5 * ss(0, 1, (t - pull - .4) / .5)); a = 1 - f.p(end, .3)
         with f.fade(a):

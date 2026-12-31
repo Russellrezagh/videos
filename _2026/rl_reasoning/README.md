@@ -27,6 +27,8 @@ KOKORO_DIR=/path/to/kokoro python sound/narrate.py  # the voice -> sound/build/v
 .venv/bin/python render.py times                    # when each shot starts, and the total length
 .venv/bin/python render.py sheet a5_wait            # look at a shot
 .venv/bin/python render.py film --jobs 4            # all pictures; only changed shots are redrawn
+python sound/mix.py                                 # voice + effects + score -> sound/build/mix.wav
+.venv/bin/python render.py mux                      # picture + sound -> render/stamped_in.mp4
 ```
 
 The voice is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Without `voice.json`, timing falls back to estimates, so the pictures can be worked on without it.

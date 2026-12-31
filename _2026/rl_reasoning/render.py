@@ -4,6 +4,7 @@ render.py still <shot>[@seconds|@word] [...] [--scale .5]   -> render/still_<sho
 render.py sheet <shot|act> [--n 8]                          -> render/sheet_<id>.png, n frames across the shot (an act: one row per shot)
 render.py clip <shot>                                       -> render/clip_<shot>.mp4 (half size)
 render.py film [--jobs 4] [--scale 1]                       -> render/film_silent.mp4 (incremental: one cached segment per shot)
+render.py mux                                           -> render/stamped_in.mp4 (picture + sound/build/mix.wav, refuses if lengths differ)
 render.py times                                             -> table of shot timings
 """
 import argparse, hashlib, inspect, os, subprocess, sys, time
@@ -63,6 +64,19 @@ def key(i, S):
     return h.hexdigest()[:12]
 
 
+def seconds(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout)
+
+
+def mux(video, audio, out, want):
+    """Join picture and sound for delivery. Refuses if either has drifted from the timeline, because then nothing would be in sync."""
+    v, a = seconds(video), seconds(audio)
+    if abs(v - want) > .1 or abs(a - want) > .1: raise SystemExit(f"lengths differ: timeline {want:.2f}, picture {v:.2f}, sound {a:.2f}. Render and mix again.")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
+                    "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-metadata", "title=Stamped In", str(out)], check=True)
+    print(out, f"{seconds(out):.2f} s, {out.stat().st_size / 1e6:.0f} MB")
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument("cmd"); p.add_argument("what", nargs="*"); p.add_argument("--scale", type=float); p.add_argument("--n", type=int, default=8); p.add_argument("--jobs", type=int, default=4)
     o = p.parse_args(); TL = timeline()
@@ -87,6 +101,8 @@ def main():
         (seg / "list.txt").write_text("".join(f"file '{q.name}'\n" for q in paths))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(seg / "list.txt"), "-c", "copy", str(OUT / f"film_silent_{S}.mp4")], check=True); print("done", OUT / f"film_silent_{S}.mp4")
 
+    elif o.cmd == "mux":
+        S = o.scale or 1.0; mux(OUT / f"film_silent_{S}.mp4", HERE / "sound/build/mix.wav", OUT / "stamped_in.mp4", TL.duration)
 
 if __name__ == "__main__":
     main()

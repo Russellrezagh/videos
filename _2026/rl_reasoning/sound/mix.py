@@ -34,7 +34,8 @@ from dsp import SR, add, db, limit, n  # noqa: E402
 
 BUILD = HERE / "build"
 TARGET_LUFS, CEILING_DBTP = -14.0, -1.3
-MUSIC_DB = 0.0                  # overall trim of the score
+MUSIC_DB = -1.5                 # overall trim of the score
+HUSH = (1.1, 0.55, 0.12)        # before every boom the score is gone: starts leaving, is gone, comes back (s before; s after)
 DUCK_MUSIC, DUCK_SFX = -8.0, -2.5
 
 
@@ -96,6 +97,19 @@ def duck(bus, curve, depth_db, rate=200):
 
 def db_arr(a):
     return 10 ** (np.asarray(a) / 20)
+
+
+def hush(bus, cues):
+    """Silence is what makes a landing land. The score leaves before each boom and returns inside it."""
+    out, gone, back = HUSH
+    for c in cues:
+        if c["sfx"] == "boom":
+            a, b, z = n(max(0, c["t"] - out)), n(max(0, c["t"] - gone)), n(c["t"])
+            bus[a:b] *= np.linspace(1, 0, b - a, dtype=np.float32)[:, None] ** 1.5
+            bus[b:z] = 0
+            e = min(z + n(back), len(bus))
+            bus[z:e] *= np.linspace(0, 1, e - z, dtype=np.float32)[:, None]
+    return bus
 
 
 def sfx_bus(cues, total):
@@ -198,10 +212,10 @@ def main():
 
     starts_ok = [(b, t) for b, t in starts if b in voice]
     v, curve = voice_bus(voice, starts, total), speech_curve(voice, starts_ok, total)
-    m = np.zeros((n(total), 2), np.float32) if a.no_music else duck(score.render(sections, total), curve, DUCK_MUSIC) * np.float32(db(MUSIC_DB))
+    m = np.zeros((n(total), 2), np.float32) if a.no_music else duck(hush(score.render(sections, total), cues), curve, DUCK_MUSIC) * np.float32(db(MUSIC_DB))
     e = duck(sfx_bus(cues, total), curve, DUCK_SFX)
     x, gain = master(v[:, None] + m + e)
-    x[-n(0.05):] *= np.linspace(1, 0, n(0.05), dtype=np.float32)[:, None]
+    x[-n(1.8):] *= np.cos(np.linspace(0, np.pi / 2, n(1.8), dtype=np.float32))[:, None] ** 2
 
     lo, hi = (n(a.range[0]), n(a.range[1])) if a.range else (0, len(x))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
@@ -213,6 +227,7 @@ def main():
         k = np.float32(db(gain))
         plot(Path(a.out).with_suffix(".png"), v[lo:hi] * k, m[lo:hi] * k, e[lo:hi] * k, x[lo:hi], curve, lo / SR)
     r = measure(a.out)
+    print(f"score plays {sum(z - q for q, z, m in sections if m != 'silence') / total:.0%} of the film" if not a.no_music else "no score")
     print(f"{a.out}: {(hi - lo) / SR:.1f}s, {len(cues)} cues, {len(sections)} music sections | "
           f"{r['I']:.1f} LUFS, LRA {r['LRA']:.1f}, true peak {r['TP']:.1f} dBTP")
 

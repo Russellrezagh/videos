@@ -13,17 +13,17 @@ import sys
 # Silence is part of the score: cold open, close-up explanations, and the breath before every big idea.
 MOODS = {
     "a0_wait": "silence", "a0_page": "wonder", "a0_question": "wonder",
-    "a1_box": "history", "a1_curve": "history", "a1_law": "night", "a1_turing": "history", "a1_samuel": "history",
-    "a1_credit": "silence", "a1_loop": "build", "a1_games": "build", "a1_move37": "wonder",
-    "a2_swap": "silence", "a2_odds": "wonder", "a2_tree": "wonder", "a2_copy": "reflect",
-    "a3_dials": "build", "a3_hill": "night", "a3_problem": "tension", "a3_trick": "build", "a3_walk": "reveal",
-    "a3_softmax": "silence", "a3_noise": "tension", "a3_baseline": "reflect",
-    "a4_poem": "reflect", "a4_backflip": "history", "a4_rm": "history", "a4_instruct": "build", "a4_ppo": "tension",
-    "a4_leash": "silence", "a4_boat": "build", "a4_sign": "tension", "a4_goodhart": "tension", "a4_dpo": "silence",
-    "a5_cot": "wonder", "a5_why": "wonder", "a5_check": "reflect", "a5_o1": "history", "a5_r1": "silence",
+    "a1_box": "history", "a1_curve": "history", "a1_law": "night", "a1_turing": "silence", "a1_samuel": "history",
+    "a1_credit": "silence", "a1_loop": "build", "a1_games": "build", "a1_move37": "silence",
+    "a2_swap": "silence", "a2_odds": "wonder", "a2_tree": "wonder", "a2_copy": "silence",
+    "a3_dials": "silence", "a3_hill": "night", "a3_problem": "tension", "a3_trick": "build", "a3_walk": "reveal",
+    "a3_softmax": "silence", "a3_noise": "silence", "a3_baseline": "reflect",
+    "a4_poem": "silence", "a4_backflip": "history", "a4_rm": "history", "a4_instruct": "build", "a4_ppo": "silence",
+    "a4_leash": "silence", "a4_boat": "build", "a4_sign": "silence", "a4_goodhart": "tension", "a4_dpo": "silence",
+    "a5_cot": "wonder", "a5_why": "wonder", "a5_check": "silence", "a5_o1": "history", "a5_r1": "silence",
     "a5_grpo": "build", "a5_zero": "build", "a5_count": "silence", "a5_wait": "night",
-    "a6_same": "silence", "a6_attend": "wonder", "a6_search": "reflect", "a6_factory": "build", "a6_dial": "build",
-    "a6_distill": "reflect",
+    "a6_same": "silence", "a6_attend": "wonder", "a6_search": "silence", "a6_factory": "build", "a6_dial": "build",
+    "a6_distill": "silence",
     "a7_now": "wonder", "a7_limits": "tension", "a7_line": "reveal", "a7_home": "end",
 }
 BY_WORLD = {"paper": "wonder", "night": "night", "archive": "history", "ochre": "history"}
@@ -376,6 +376,9 @@ def sections(timeline) -> list[tuple[float, float, str]]:
             out[-1] = (out[-1][0], end, mood)
         else:
             out.append((t.start, end, mood))
+    a, _, mood = out[-1]
+    spoken = max(b.end for t in timeline.shots for b in t.beats)
+    out[-1] = (a, max(a + 2.0, min(out[-1][1], spoken + 0.6)), mood)         # the last chord is struck with the last word, then rings
     return out
 
 

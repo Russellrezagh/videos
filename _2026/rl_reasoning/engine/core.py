@@ -471,7 +471,7 @@ def background(world, S):
     return out
 
 
-@lru_cache(64)
+@lru_cache(6)
 def load_image(path):
     im = skia.Image.open(str(path)); assert im, path
     return im.convert(alphaType=skia.kPremul_AlphaType) if im.alphaType() != skia.kPremul_AlphaType else im
@@ -480,7 +480,7 @@ def load_image(path):
 LIN = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 
 
-@lru_cache(64)
+@lru_cache(5)
 def mip_image(path):
     return load_image(path).withDefaultMipmaps()
 

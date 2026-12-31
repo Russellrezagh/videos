@@ -128,7 +128,7 @@ PG = r"\class{J}{\nabla_\theta J}\;\class{q}{=}\;\class{E}{\mathbb{E}}\,\class{E
 @shot
 def a3_trick(f):
     w = f.cue("Ronald"); r0 = f.cue("reward", 1); o0 = f.cue("odds", 2); t3, t4, t5, t6 = f.at(3), f.at(4), f.at(5), f.at(6); gr = f.cue("gradient.", 5)
-    cam = f.cam((0, Cam(0, -200, 1.1, tilt=15, roll=-4)), (f.at(1), Cam(0, -60, 1.04, tilt=11, roll=-2)), (t3 + .4, Cam(185, -10, 1.45, tilt=8, roll=1)), (t4 - .2, Cam(175, -10, 1.5, tilt=8, roll=.5)), (t4 + .6, Cam(70, -10, 1.32, tilt=7, roll=-1)), (t5 + .6, Cam(0, 0, 1.0, tilt=6, roll=-1.5)), (f.dur, Cam(0, 20, 1.06, tilt=5, roll=1)))
+    cam = f.cam((0, Cam(0, -200, 1.1, tilt=15, roll=-4)), (f.at(1), Cam(0, -60, 1.04, tilt=11, roll=-2)), (t3 - .3, Cam(0, -40, 1.1, tilt=10, roll=-.5)), (t3 + .5, Cam(185, -10, 1.45, tilt=8, roll=1)), (t4 - .2, Cam(175, -10, 1.5, tilt=8, roll=.5)), (t4 + .6, Cam(70, -10, 1.32, tilt=7, roll=-1)), (t5 + .6, Cam(0, 0, 1.0, tilt=6, roll=-1.5)), (f.dur, Cam(0, 20, 1.06, tilt=5, roll=1)))
     out = 1 - f.p(t3 - .35, .4, smooth); sz = 71
     with f.sheet(cam):
         h = 1 - .8 * f.p(t3, .5, smooth); f.text("Ronald J. Williams, 1992", 0, -430, 70, INK, p=f.p(w, .8), a=h); f.text("“Simple statistical gradient-following algorithms”", 0, -382, 28, ORANGE, "cap", p=f.p(w + .6, 1.0), a=h)
@@ -208,11 +208,11 @@ def a3_noise(f):
     ws = ["Double", "it", ",", "then", "add", "the", "two", ":", "408", "."]; sizes = 54; sp = 19; w = [text_w("cap", sizes, x) for x in ws]; x0 = 0; pos = []
     for x, ww in zip(ws, w): x0 += (sp if x not in ",.:" else 4); pos.append(x0); x0 += ww
     tot = x0; mid = lambda i: pos[i] + w[i] / 2 - tot / 2; cm = f.cue("comma."); br = f.cue("brilliant"); sh = f.at(3) - .15
-    cam = f.cam((0, Cam(-60, 0, 1.12, tilt=16, roll=-3)), (f.at(1) + .8, Cam(0, -20, .98, tilt=14, roll=-1)), (br, Cam(mid(4), -10, 1.25, tilt=12, roll=1)), (cm - .15, Cam(mid(2) + 10, -60, 3.3, tilt=9, roll=2)), (sh - .1, Cam(mid(2) + 10, -60, 3.5, tilt=9, roll=2)), (sh + .8, Cam(0, 1300, 1.0, tilt=10, roll=-1)), (f.dur, Cam(0, 1290, 1.12, tilt=8, roll=1.5)))
+    cam = f.cam((0, Cam(-60, 0, 1.12, tilt=16, roll=-3)), (f.at(1) + .8, Cam(0, -20, .98, tilt=14, roll=-1)), (br, Cam(mid(4), -10, 1.25, tilt=12, roll=1)), (cm - .15, Cam(mid(2) + 10, -76, 3.1, tilt=9, roll=2)), (sh - .1, Cam(mid(2) + 10, -78, 3.25, tilt=9, roll=2)), (sh + .8, Cam(0, 1300, 1.0, tilt=10, roll=-1)), (f.dur, Cam(0, 1290, 1.12, tilt=8, roll=1.5)))
     with f.sheet(cam):
         for i, x in enumerate(ws):
             f.text(x, pos[i] - tot / 2, 20, sizes, INK, "cap", "l", p=f.p(.0 + i * .06, .3)); p = f.p(f.at(1) + .35 + i * .07, .5); c = RED if (i == 2 and f.t > cm - .2) else ORANGE
-            f.arrow(mid(i), -90, mid(i), -90 - 120, c, 8, p, 24); f.math("+1", mid(i), -232, 46, c, p=p)
+            h = 66 * (x in ',.:'); f.arrow(mid(i), -90, mid(i), -210 - h, c, 8, p, 24); f.math("+1", mid(i) - 17 * (i + 1 < len(ws) and ws[i + 1] in ",.:"), -232 - h, 46, c, p=p)
         if f.t > sh - .5:
             f.dot(0, 1440, 20, INK); k = int((f.t - sh) * 5.5); r = np.random.default_rng(9)
             for j in range(26):
@@ -232,7 +232,7 @@ def a3_baseline(f):
     bl = f.p(f.cue("expected") - .4, .8, ease_io)
     with f.sheet(cam):
         f.ink(P_line(-420, Y(0), 420, Y(0)), INK, 4.5, f.p(.0, .6)); f.ink(P_line(-420, Y(0), -420, Y(1.08)), INK, 4.5, f.p(.0, .6)); f.text("score", -400, Y(1.1), 48, ORANGE, align="l", p=f.p(.1, .5)); f.text("answers", 420, Y(0) + 58, 48, INK, align="r", p=f.p(.2, .5))
-        yb = lerp(Y(0), Y(b), bl); f.ink(P_line(-420, yb, 430, yb), BLUE, 6, f.p(sub_ - .2, .7), 1, dash=(26, 16), wob=.4); f.text("what you expected", 330, yb + 54, 44, BLUE, align="r", p=f.p(sub_ + .7, .6), halo=1)
+        yb = lerp(Y(0), Y(b), bl); f.ink(P_line(-420, yb, 430, yb), BLUE, 6, f.p(sub_ - .2, .7), 1, dash=(26, 16), wob=.4); f.text("what you expected", -14, yb - 24, 39, BLUE, p=f.p(f.cue("expected") + .1, .6), halo=1)
         for i in range(n):
             y = Y(R[i]); p = f.p(.15 + i * .04, .35, overshoot); hot = R[i] > b; t0 = f.cue("Better", 1) if hot else f.cue("Worse,", 1); q = f.p(t0 + i * .03, .5); c = mixc(INK, ORANGE if hot else RED, q)
             if q > 0: f.ink(P_line(X[i], yb, X[i], y, 8), c, 7, q, wob=.2, seed=i); d = -1 if hot else 1; f.ink(P_poly([(X[i] - 15, y - d * 34), (X[i], y - d * 12), (X[i] + 15, y - d * 34)], 5), c, 7, ss(.6, 1, q), wob=.1)
