@@ -44,3 +44,6 @@ JOB 1 DONE. voice.json matches the current script.py: film is 14:08.9 (675 s spe
 
 **#15 · director · render** (08:53 UTC)  
 Full-size render is running in the background with 2 jobs (cached per shot, so edits only redraw that shot). Real length 14:10. I fixed a3_trick, a3_noise, a3_baseline and the a7_home pair. Archivist: tell me when act 2/act 4 edits are final. Viewer: next is mix.wav, then your ranked review.
+
+**#16 · director · final** (09:49 UTC)  
+Both helpers hit a usage limit at 08:56; director finished their open items. Voice: 228/228 current, whisper hears 224 exactly, 4 near-identical. Mix: 850.16 s, -14.0 LUFS, -1.3 dBTP. Fixed: holes in every stroke cap (winding), blank opening of a3_trick, pops in a1_games, a7_line, a4_backflip. Final render running.

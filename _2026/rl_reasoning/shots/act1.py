@@ -227,7 +227,7 @@ def board_tile(f, cam, x, y, z, kind, a=1.0, rot=0.0, s=300):
 @shot
 def a1_games(f):
     cam = f.cam((0, Cam(0, 250, .95, tilt=36, roll=-4, yaw=8, cy=-60)), (f.dur, Cam(0, 60, 1.02, tilt=32, roll=3, yaw=-6, cy=-60)))
-    rng = np.random.default_rng(4); dim = 1 - .88 * f.p(f.at(1) - .4, .8, smooth)
+    rng = np.random.default_rng(4); dim = (1 - .88 * f.p(f.at(1) - .4, .8, smooth)) * (1 - f.p(f.at(2) - .5, .45, smooth))
     if f.t < f.at(2):
         with f.fade(dim):                  # game after game after game
             for k in range(77):
@@ -238,7 +238,7 @@ def a1_games(f):
     for k, (nm, kind, yr, x, y, r) in enumerate((("Backgammon", "bg", "TD-Gammon, 1992", -235, -430, -5), ("Atari", "atari", "DQN, 2013", 220, -40, 4), ("Go", "go", "AlphaGo, 2016", -220, 350, -3))):
         t0 = f.at(k + 1) - .35; u = (f.t - t0) / .55
         if u <= 0: continue
-        e = ease_in(clamp(u), 2); z = 900 * (1 - e) + (26 * abs(math.sin((u - 1) * 7)) * math.exp(-(u - 1) * 5) if u > 1 else 0)
+        e = ease_in(clamp(u), 2); z = 1700 * (1 - e) + (26 * abs(math.sin((u - 1) * 7)) * math.exp(-(u - 1) * 5) if u > 1 else 0)
         board_tile(f, cam, x, y, z, kind, clamp(u * 3), r - 20 * (1 - e), 340)
         with f.sheet(cam):
             sx = 175 if x < 0 else -210; f.text(nm, sx, y - 10, (62, 84, 100)[k], BLUE, "it", "c", p=f.p(t0 + .3, .5)); f.text(yr, sx, y + 40, 30, ORANGE, "cap", "c", p=f.p(t0 + .5, .5)); f.pulse(x, y, t0 + .5, 160, 620, 1.1, BLUE, 16, .3)

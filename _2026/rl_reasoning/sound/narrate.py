@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import lfilter, resample_poly
+from scipy.signal import butter, lfilter, resample_poly
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -235,35 +235,46 @@ def trim(y24, words, before=0.03, after=0.09):
 # -------------------------------------------------------------------------------------------- film
 
 
+def find_cut(y24, end, start) -> float:
+    """
+    Where one word can be parted from the next: the quietest 30 ms between them. If they run together with no dip
+    ("Longer. Smoother."), part them where the hiss of an s begins or ends, so no consonant is left on the wrong side.
+    """
+    f, sr = 120, 24000
+    frames = lambda x: 20 * np.log10(np.sqrt((x[:len(x) // f * f].reshape(-1, f) ** 2).mean(1)) + 1e-6)
+    top = 20 * np.log10(np.abs(y24).max() + 1e-9)
+    level = np.convolve(frames(y24) - top, np.ones(6) / 6, "same")
+    a, z = int(end * sr / f), max(int(start * sr / f), int(end * sr / f) + 2)
+    k = a + int(level[a:z].argmin())
+    if level[k] > -31:
+        hiss = np.convolve(frames(lfilter(*butter(3, 4500 / (sr / 2), "high"), y24)) - top, np.ones(4) / 4, "same")
+        a, z = max(a - 14, 4), min(z + 8, len(hiss) - 5)
+        step = hiss[a + 4:z + 4] - hiss[a - 4:z - 4]
+        j = int(np.abs(step).argmax())
+        k = a + j + (-4 if step[j] > 0 else 4)
+    return (k + 0.5) * f / sr
+
+
 def breathe(y24, words, gaps):
-    """
-    Open the line up: make the silence before word i at least gaps[i] seconds.
-    The cut goes in the LAST dip before the new word starts. The deepest dip would often be the closed mouth inside a
-    final k or t, and cutting there leaves the click of "back" stranded on the far side of the pause.
-    """
+    """Open the line up: make the silence before word i at least gaps[i] seconds."""
     f, sr = 120, 24000
     r = 20 * np.log10(np.sqrt((y24[:len(y24) // f * f].reshape(-1, f) ** 2).mean(1)) / (np.abs(y24).max() + 1e-9) + 1e-6)
     out, moved, last, shift = [], [], 0, 0.0
     for i, (w, s, e) in enumerate(words):
         if i and i in gaps:
-            a, z = int((words[i - 1][2] - 0.03) * sr / f), min(int((s + 0.05) * sr / f), len(r) - 1)
-            d = r[a:z + 1]
-            floor = max(d.min() + 16, -34)
-            dips = [k for k in range(1, len(d) - 1) if d[k] <= d[k - 1] and d[k] <= d[k + 1] and d[k] < floor]
-            k = a + (dips[-1] if dips else int(d.argmin()))
-            lo = hi = k
+            t = find_cut(y24, words[i - 1][2], s)
+            lo = hi = min(int(t * sr / f), len(r) - 1)
             while lo > 0 and r[lo - 1] < -40:
                 lo -= 1
             while hi < len(r) - 1 and r[hi + 1] < -40:
                 hi += 1
             extra = gaps[i] - (hi - lo) * f / sr
             if extra > 0:
-                cut = k * f + f // 2
-                out += [dsp.fade(y24[last:cut], 0.0, 0.010), np.zeros(int(extra * sr), np.float32)]
+                cut = int(t * sr)
+                out += [dsp.fade(y24[last:cut], 0.006 if last else 0.0, 0.010), np.zeros(int(extra * sr), np.float32)]
                 last, shift = cut, shift + extra
         moved.append([w, s + shift, e + shift])
-    head = 0.008 if last else 0.0
-    out.append(dsp.fade(y24[last:], head, 0.0))
+    out.append(dsp.fade(y24[last:], 0.006 if last else 0.0, 0.0))
     return np.concatenate(out), moved
 
 

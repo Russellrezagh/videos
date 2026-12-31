@@ -601,7 +601,7 @@ class Frame:
         x, y, w = np.interp(s, full, q[:, 0]), np.interp(s, full, q[:, 1]), np.interp(s, full, ww) / 2
         tx, ty = np.gradient(x), np.gradient(y); m = np.hypot(tx, ty) + 1e-9; nx, ny = -ty / m * w, tx / m * w
         poly = np.r_[np.c_[x + nx, y + ny], np.c_[x - nx, y - ny][::-1]]
-        path = skpath(poly, True); path.addCircle(x[0], y[0], w[0]); path.addCircle(x[-1], y[-1], w[-1])
+        path = skpath(poly, True); cc = skia.PathDirection.kCCW; path.addCircle(x[0], y[0], w[0], cc); path.addCircle(x[-1], y[-1], w[-1], cc)      # same way round as poly, or the overlap cancels to a hole
         path.setFillType(skia.PathFillType.kWinding)
         self.c.drawPath(path, skia.Paint(AntiAlias=True, Color=rgba(col, alpha)))
 

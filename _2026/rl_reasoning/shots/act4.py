@@ -148,7 +148,7 @@ def a4_backflip(f):
             for i in range(12): f.fill([(-220 + i * 40, 116), (-200 + i * 40, 116), (-236 + i * 46, 182), (-262 + i * 46, 182)], (120, 126, 134), .5)
             f.ink(P_line(-200, 116, 200, 116), INK, 5, wob=.3)
             if pair == 0:
-                v = ((f.t - cards - .5) % 1.9) / 1.35; hopper(f, topple(clamp(v), 1 if s < 0 else -1), -120 if s < 0 else 62, 104, .74)
+                lp = (f.t - cards - .5) % 1.9; v = lp / 1.35; hopper(f, topple(clamp(v), 1 if s < 0 else -1), -120 if s < 0 else 62, 104, .74, ss(1.9, 1.74, lp) * (ss(0, .16, lp) if f.t > cards + 1 else 1))      # fades as the clip replays
             else:                                                 # quick-fire pairs, getting better as the answers add up
                 r = _rnd01(pair, s); good = clamp(count / 900) * .8 + .3 * r; v = .24 + .52 * (.3 + .5 * r); P = backflip(v, 170, -30, .35 + .65 * clamp(good)); hopper(f, P, 20, 104, .56)
             c.restore(); f.ink(P_rect(-200, -240, 200, 180), INK, 4, wob=.5, seed=s + 5)

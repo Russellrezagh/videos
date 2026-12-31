@@ -131,7 +131,7 @@ def a3_trick(f):
     cam = f.cam((0, Cam(0, -200, 1.1, tilt=15, roll=-4)), (f.at(1), Cam(0, -60, 1.04, tilt=11, roll=-2)), (t3 - .3, Cam(0, -40, 1.1, tilt=10, roll=-.5)), (t3 + .5, Cam(185, -10, 1.45, tilt=8, roll=1)), (t4 - .2, Cam(175, -10, 1.5, tilt=8, roll=.5)), (t4 + .6, Cam(70, -10, 1.32, tilt=7, roll=-1)), (t5 + .6, Cam(0, 0, 1.0, tilt=6, roll=-1.5)), (f.dur, Cam(0, 20, 1.06, tilt=5, roll=1)))
     out = 1 - f.p(t3 - .35, .4, smooth); sz = 71
     with f.sheet(cam):
-        h = 1 - .8 * f.p(t3, .5, smooth); f.text("Ronald J. Williams, 1992", 0, -430, 70, INK, p=f.p(w, .8), a=h); f.text("“Simple statistical gradient-following algorithms”", 0, -382, 28, ORANGE, "cap", p=f.p(w + .6, 1.0), a=h)
+        h = 1 - .8 * f.p(t3, .5, smooth); f.text("Ronald J. Williams, 1992", 0, -430, 70, INK, p=f.p(-.1, w + .9), a=h); f.text("“Simple statistical gradient-following algorithms”", 0, -382, 28, ORANGE, "cap", p=f.p(w + .6, 1.0), a=h)
         if out > 0:
             f.math(r"\nabla_\theta\,R\;\;?", -10, -90, 150, ORANGE, p=f.p(f.at(1) + .1, .6), a=out * (1 - .55 * f.p(o0 - .3, .4))); f.strike(-230, -130, 210, -146, f.p(r0 + .1, .35), 9, a=out); f.math(r"\nabla_\theta\log\pi_\theta", -10, 180, 150, BLUE, p=f.p(o0 - .35, .7), a=out)
         if f.t > t3 - .2:

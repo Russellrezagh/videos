@@ -108,7 +108,7 @@ def a7_line(f):
         f.pulse(0, Y - 60, fs + .5, 90, 1000, 1.6, ORANGE, 26)
     pos = [(-222, 230), (222, 230), (-222, 600), (222, 600)]; who = ["a cook with a fish", "the rules of a game", "people, and their taste", "an answer key"]
     for i in range(4):
-        on = f.p(cues[i] - .1, .4); hold = 1 if f.t > tr else (1 - .5 * (f.p(cues[i + 1] - .1, .4) if i < 3 else 0)); _tile(f, cam, i, *pos[i], on * hold, f.p(tl - .15 + i * .07, .5, overshoot))
+        on = f.p(cues[i] - .1, .4); hold = lerp(1 - .5 * (f.p(cues[i + 1] - .1, .4) if i < 3 else 0), 1, f.p(tr - .1, .5)); _tile(f, cam, i, *pos[i], on * hold, f.p(tl - .15 + i * .07, .5, overshoot))
         w = f.p(fi + .3 + i * .22, .5)
         if w > 0:
             with f.sheet(cam, 50): x, y = pos[i]; f.fill(P_rect(x - 196, y + 98, x + 196, y + 164, 4), (255, 250, 242), .96 * w); f.text(who[i].replace("a cook", "a man"), x, y + 144, 39, ORANGE, p=w)
