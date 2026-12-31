@@ -10,3 +10,4 @@ assets/fonts/
 engine/tex/node_modules/
 engine/tex/cache/
 assets/.pdf/
+.venv/

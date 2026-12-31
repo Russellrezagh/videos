@@ -54,7 +54,7 @@ def segment(args):
 def key(i, S):
     """Changes when anything the segment depends on changes: engine, its module, its neighbours, its timing."""
     TL = timeline(); h = hashlib.md5(str(S).encode()); reg = load_shots()
-    for f in ("engine/core.py", "film.py", "assets/manifest.json"):
+    for f in ("engine/core.py", "film.py", "assets/manifest.json", "assets/r1_curves.json", "shots/cast.py"):
         p = HERE / f; h.update(p.read_bytes() if p.exists() else b"")
     for k in (i - 1, i, i + 1):
         if 0 <= k < len(TL.shots):

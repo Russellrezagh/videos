@@ -2,6 +2,7 @@
 The voice.  Narration owns time (domain invariant 1), so this runs before anything is drawn.
 
     python sound/narrate.py              synthesise what changed, write sound/build/voice.json, print the running time
+    python sound/narrate.py --part 0/2 & python sound/narrate.py --part 1/2    fill the cache twice as fast, then run it plain
     python sound/narrate.py --check      also transcribe every beat with whisper and list lines that came out wrong
     python sound/narrate.py --say "..."  one-off line to sound/build/say.wav, with its phonemes
     python sound/narrate.py --phonemes   how every beat will be pronounced
@@ -47,7 +48,7 @@ THREADS = int(os.environ.get("SOUND_THREADS", "2"))
 VOICE = {"bm_george": 0.6, "bm_fable": 0.4}
 SPEED = 0.95
 SENTENCE_GAP = 0.42            # silence between two sentences inside one Beat ("Same charge. Same mass.")
-MASTER = 2                     # bump to redo mastering (not synthesis) for every line
+MASTER = 3                     # bump to redo mastering (not synthesis) for every line
 
 # word -> phonemes, in the British misaki alphabet (see --phonemes)
 LEXICON: dict[str, str] = {
@@ -57,7 +58,7 @@ LEXICON: dict[str, str] = {
 
 # caption -> how it is performed, with the marks described above. Ignored where the Beat has its own `say`.
 DELIVERY: dict[str, str] = {
-    "Wait, wait. Wait.": "{x0.86} Wait, {0.35} wait. {0.75} Wait.",
+    "Wait, wait. Wait.": "{x0.86} Wait. {0.35} Wait. {0.75} Wait.",
     "The policy.": "{x0.88} The policy.",
     "It was stamped in.": "{x0.86} It was stamped in.",
     "It has been stamped in.": "{x0.88} It has been stamped in.",
@@ -227,35 +228,53 @@ def trim(y24, words, before=0.03, after=0.09):
 
 
 def breathe(y24, words, gaps):
-    """Open the line up: make the silence before word i at least gaps[i] seconds, cutting at the quietest instant."""
+    """
+    Open the line up: make the silence before word i at least gaps[i] seconds.
+    The cut goes in the LAST dip before the new word starts. The deepest dip would often be the closed mouth inside a
+    final k or t, and cutting there leaves the click of "back" stranded on the far side of the pause.
+    """
     f, sr = 120, 24000
-    out, shift, last = [], 0.0, 0
-    words = [list(w) for w in words]
-    quiet = np.abs(y24).max() * db(-36)
-    for i, (_, s, e) in enumerate([tuple(w) for w in words]):
-        if i in gaps and i:
-            a, z = int((words[i - 1][2] - shift - 0.12) * sr), int((s + 0.12) * sr)
-            r = np.sqrt((y24[a:a + (z - a) // f * f].reshape(-1, f) ** 2).mean(1))
-            k = int(r.argmin())
+    r = 20 * np.log10(np.sqrt((y24[:len(y24) // f * f].reshape(-1, f) ** 2).mean(1)) / (np.abs(y24).max() + 1e-9) + 1e-6)
+    out, moved, last, shift = [], [], 0, 0.0
+    for i, (w, s, e) in enumerate(words):
+        if i and i in gaps:
+            a, z = int((words[i - 1][2] - 0.03) * sr / f), min(int((s + 0.05) * sr / f), len(r) - 1)
+            d = r[a:z + 1]
+            floor = max(d.min() + 16, -34)
+            dips = [k for k in range(1, len(d) - 1) if d[k] <= d[k - 1] and d[k] <= d[k + 1] and d[k] < floor]
+            k = a + (dips[-1] if dips else int(d.argmin()))
             lo = hi = k
-            while lo > 0 and r[lo - 1] < quiet:
+            while lo > 0 and r[lo - 1] < -40:
                 lo -= 1
-            while hi < len(r) - 1 and r[hi + 1] < quiet:
+            while hi < len(r) - 1 and r[hi + 1] < -40:
                 hi += 1
-            have, extra = (hi - lo) * f / sr, 0.0
-            if have < gaps[i]:
-                extra = gaps[i] - have
-                cut = a + k * f + f // 2
-                out += [dsp.fade(y24[last:cut], 0.0, 0.006), np.zeros(int(extra * sr), np.float32)]
-                last = cut
-            shift += extra
-        words[i][1], words[i][2] = s + shift, e + shift
-    out.append(dsp.fade(y24[last:], 0.006 if last else 0.0, 0.0))
-    return np.concatenate(out), words
+            extra = gaps[i] - (hi - lo) * f / sr
+            if extra > 0:
+                cut = k * f + f // 2
+                out += [dsp.fade(y24[last:cut], 0.0, 0.010), np.zeros(int(extra * sr), np.float32)]
+                last, shift = cut, shift + extra
+        moved.append([w, s + shift, e + shift])
+    head = 0.008 if last else 0.0
+    out.append(dsp.fade(y24[last:], head, 0.0))
+    return np.concatenate(out), moved
 
 
 def key(*parts) -> str:
     return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def fill(film, part, parts, voice=None, speed=SPEED):
+    """One of several parallel workers: only makes raw lines that are missing."""
+    voice, narrator = voice or VOICE, None
+    (BUILD / "raw").mkdir(parents=True, exist_ok=True)
+    for bid, beat in film.beat_ids()[part::parts]:
+        text, pace, _ = read_marks(beat.say or DELIVERY.get(beat.text, beat.text))
+        k0 = key(voice, speed, pace, apply_lexicon(text))
+        if not (BUILD / "raw" / f"{k0}.json").exists():
+            narrator = narrator or Narrator(voice, speed)
+            y, spoken = narrator.speak(text, pace)
+            sf.write(BUILD / "raw" / f"{k0}.wav", y, 24000, subtype="FLOAT")
+            (BUILD / "raw" / f"{k0}.json").write_text(json.dumps(spoken))
 
 
 def narrate(film, voice=None, speed=SPEED, quiet=False) -> dict:
@@ -347,6 +366,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--phonemes", action="store_true")
     ap.add_argument("--say")
+    ap.add_argument("--part", help="i/n: worker i of n, fills the cache only (then run once without it)")
     ap.add_argument("--speed", type=float, default=SPEED)
     a = ap.parse_args()
     if a.say:
@@ -362,6 +382,9 @@ def main():
         nar = Narrator(speed=a.speed)
         for bid, b in FILM.beat_ids():
             print(f"{bid:16s} {b.spoken}\n{'':16s} {nar.phonemes(b.spoken)}")
+        return
+    if a.part:
+        fill(FILM, *map(int, a.part.split("/")), speed=a.speed)
         return
     voice = narrate(FILM, speed=a.speed)
     report(FILM, voice)

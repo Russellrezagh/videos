@@ -226,10 +226,11 @@ def a4_rm(f):
 # ------------------------------------------------------------------ InstructGPT
 @shot
 def a4_instruct(f):
-    b1, b2, b3, b4, b5, b6 = (f.at(i) for i in range(1, 7)); SY, CY = 1560, 2760; ch = f.cue("ChatGPT.")
+    b1, b2, b3, b4, b5, b6 = (f.at(i) for i in range(1, 7)); SY, CY = 2140, 3340; ch = f.cue("ChatGPT.")
     px, py = f.page_xy("instructgpt", 850, 330, w=1000, y=-1300)
     cam = f.cam((0, Cam(px, py + 370, 1.0, tilt=30, roll=-5)), (b1 - .55, Cam(px, py + 330, 1.16, tilt=16, roll=-2)), (b1 + .15, Cam(0, -420, 1.12, tilt=12, roll=-1.5)), (b2 - .35, Cam(0, -420, 1.15, tilt=11, roll=-.5)), (b2 + .3, Cam(0, -270, 1.06, tilt=10, roll=.5)), (b3 - .35, Cam(0, -270, 1.08, tilt=9, roll=1)), (b3 + .3, Cam(0, 40, 1.02, tilt=8, roll=.5)), (b4 - .45, Cam(0, 40, 1.04, tilt=7, roll=1.5)), (b4 + .35, Cam(0, SY - 20, .98, roll=-1)), (b5 - .1, Cam(0, SY - 15, 1.03, roll=1)), (b5 + 1.0, Cam(0, CY - 90, 1.0, roll=1)), (f.dur, Cam(0, CY - 90, 1.13, roll=-1)))
-    if f.t < b1 + .2: f.page(cam, "instructgpt", 0, -1300, 1000, hl={"title": f.on("OpenAI", 1.6)}); hush(f, 1 - ss(b1 - .6, b1 - .2, f.t))
+    lv = f.p(b1 - .5, .65, ease_in)
+    if lv < 1: f.page(cam, "instructgpt", 0, -1300 - 2400 * lv, 1000, hl={"title": f.on("OpenAI", 1.6)}); hush(f, 1 - ss(b1 - .6, b1 - .2, f.t))
     if b1 - .6 < f.t < b4 + .5:
         for i, (nm, t0) in enumerate((("copy", b1), ("rank", b2), ("chase", b3))):
             u = f.p(t0 - .3, .6); y = -545 + i * 370
@@ -517,7 +518,7 @@ def a4_goodhart(f):
     f.page(cam, "gao_overopt", 0, -90, 1000, hl={"title": f.p(.2, 1.2)}); hush(f)
     u = f.p(b1 - .75, .7); x0, y0, w, h = -360, 180, 760, 440; X = lambda k: x0 + w * np.sqrt(np.asarray(k, float)) / math.sqrt(100); Y = lambda s: y0 - h * np.asarray(s, float) / 1.55
     if u > 0:
-        with f.card(cam, 0, -20 + 700 * (1 - u), 940, 720, 20 + 90 * (1 - u), .8, a=clamp(u * 3)):
+        with f.card(cam, 0, -20 + 1500 * (1 - u), 940, 720, 20 + 90 * (1 - u), .8, a=clamp(u * 3)):
             f.ink(P_line(x0, y0, x0 + w + 40, y0), INK, 5, f.p(b1 - .3, .5), wob=.5); f.ink(P_line(x0, y0, x0, y0 - h - 40), INK, 5, f.p(b1 - .3, .5), wob=.5); f.text("score", x0 - 12, y0 - h - 54, 44, INK, "it", "l", p=f.p(b1 - .1, .4)); f.text("how hard you push", x0 + w + 40, y0 + 54, 44, INK, "it", "r", p=f.p(b1, .5))
             g, p = np.array(GOLD), np.array(PROXY); prog = .40 * smooth((f.t - b1 - .1) / max(.5, turn - b1 - .2)) + .60 * smooth((f.t - turn + .2) / 2.2); pr = clamp((f.t - b1 - .1) / max(1, b2 - b1 + .4))
             pp = P_curve(np.c_[X(p[:, 0]), Y(p[:, 1])], 6); f.ink(pp, ORANGE, 9, ease_io(pr), wob=.4); gp = np.c_[X(g[:, 0]), Y(g[:, 1])]

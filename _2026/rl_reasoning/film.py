@@ -157,11 +157,11 @@ def whip(a, b, u, k, S):
     u = clamp(u); e = ease_io(u); horiz = k % 4 == 3; span = (W if horiz else H); d = -1 if k % 2 else 1
     v = 4 * min(u, 1 - u) ** 1.0; sig = 85 * v ** 1.6
     A, B = a.image(), b.image(); out = b if u > .5 else a
-    base = skia.Surface(out.w, out.h); c = base.getCanvas(); c.clear(0xFFF0F1EE if not out.dark else 0xFF101216)
-    fl = skia.ImageFilters.Blur(sig * S if horiz else .01, .01 if horiz else sig * S, skia.TileMode.kClamp) if sig > .6 else None
-    for im, off in ((A, -e * span * d), (B, (1 - e) * span * d)):
-        c.drawImage(im, off * S if horiz else 0, 0 if horiz else off * S, skia.SamplingOptions(), skia.Paint(ImageFilter=fl) if fl else None)
-    out.surface.getCanvas().save(); out.c.resetMatrix(); out.c.drawImage(base.makeImageSnapshot(), 0, 0); out.c.restore()
+    # join the two shots into one strip first, then blur along the motion, so there is no seam where they meet
+    strip = skia.Surface(out.w, out.h); c = strip.getCanvas()
+    for im, off in ((A, -e * span * d), (B, (1 - e) * span * d)): c.drawImage(im, off * S if horiz else 0, 0 if horiz else off * S)
+    fl = skia.ImageFilters.Blur(sig * S if horiz else 0, 0 if horiz else sig * S, skia.TileMode.kMirror) if sig > .6 else None
+    out.c.save(); out.c.resetMatrix(); out.c.drawImage(strip.makeImageSnapshot(), 0, 0, skia.SamplingOptions(), skia.Paint(ImageFilter=fl, BlendMode=skia.BlendMode.kSrc) if fl else None); out.c.restore()
     return out
 
 
