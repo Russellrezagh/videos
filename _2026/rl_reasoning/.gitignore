@@ -1,0 +1,12 @@
+__pycache__/
+assets/pages/
+assets/photos/
+sound/build/
+render/
+board/.lock
+*.wav
+*.mp4
+assets/fonts/
+engine/tex/node_modules/
+engine/tex/cache/
+assets/.pdf/

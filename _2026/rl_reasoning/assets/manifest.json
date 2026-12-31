@@ -1,0 +1,2130 @@
+{
+ "r1_title": {
+  "kind": "page",
+  "path": "assets/pages/r1_title.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "title": [
+    [
+     197,
+     331,
+     1503,
+     380
+    ],
+    [
+     591,
+     388,
+     1109,
+     437
+    ]
+   ],
+   "rl": [
+    [
+     1430,
+     331,
+     1503,
+     380
+    ],
+    [
+     591,
+     388,
+     1109,
+     437
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_aha": {
+  "kind": "page",
+  "path": "assets/pages/r1_aha.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "quote": [
+    [
+     290,
+     579,
+     1043,
+     613
+    ]
+   ],
+   "question": [
+    [
+     290,
+     262,
+     462,
+     296
+    ]
+   ],
+   "caption": [
+    [
+     1005,
+     963,
+     1474,
+     996
+    ],
+    [
+     354,
+     1001,
+     1338,
+     1035
+    ]
+   ],
+   "table": [
+    [
+     197,
+     234,
+     1494,
+     897
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=9",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_curves": {
+  "kind": "page",
+  "path": "assets/pages/r1_curves.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "figure2": [
+    [
+     368,
+     683,
+     1337,
+     1302
+    ]
+   ],
+   "table2": [
+    [
+     206,
+     237,
+     1494,
+     543
+    ]
+   ],
+   "caption": [
+    [
+     336,
+     1336,
+     1077,
+     1370
+    ]
+   ],
+   "no_sft": [
+    [
+     991,
+     1474,
+     1501,
+     1508
+    ],
+    [
+     199,
+     1512,
+     434,
+     1546
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=7",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_length": {
+  "kind": "page",
+  "path": "assets/pages/r1_length.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "figure3": [
+    [
+     368,
+     243,
+     1337,
+     851
+    ]
+   ],
+   "caption": [
+    [
+     321,
+     922,
+     1490,
+     956
+    ]
+   ],
+   "incentives": [
+    [
+     1410,
+     1898,
+     1502,
+     1931
+    ],
+    [
+     199,
+     1936,
+     1501,
+     1970
+    ],
+    [
+     199,
+     1975,
+     1421,
+     2009
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=8",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_rewards": {
+  "kind": "page",
+  "path": "assets/pages/r1_rewards.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "accuracy": [
+    [
+     275,
+     801,
+     533,
+     834
+    ]
+   ],
+   "format": [
+    [
+     277,
+     994,
+     508,
+     1028
+    ]
+   ],
+   "jump": [
+    [
+     329,
+     1935,
+     1087,
+     1969
+    ]
+   ],
+   "hacking": [
+    [
+     482,
+     1169,
+     1268,
+     1202
+    ]
+   ],
+   "template": [
+    [
+     217,
+     237,
+     1485,
+     434
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=6",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_mcts": {
+  "kind": "page",
+  "path": "assets/pages/r1_mcts.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "heading": [
+    [
+     261,
+     1001,
+     596,
+     1035
+    ]
+   ],
+   "failures": [
+    [
+     842,
+     1065,
+     1501,
+     1098
+    ],
+    [
+     199,
+     1103,
+     315,
+     1137
+    ]
+   ],
+   "alphago": [
+    [
+     686,
+     1769,
+     976,
+     1802
+    ]
+   ],
+   "mcts": [
+    [
+     199,
+     1769,
+     652,
+     1802
+    ]
+   ],
+   "challenge": [
+    [
+     247,
+     2098,
+     1417,
+     2132
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=15",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_nosup": {
+  "kind": "page",
+  "path": "assets/pages/r1_nosup.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "nosup": [
+    [
+     1082,
+     1295,
+     1497,
+     1329
+    ]
+   ],
+   "grpo": [
+    [
+     199,
+     1558,
+     709,
+     1592
+    ]
+   ],
+   "objective": [
+    [
+     268,
+     1759,
+     1436,
+     1916
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=5",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_distill": {
+  "kind": "page",
+  "path": "assets/pages/r1_distill.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "table5": [
+    [
+     206,
+     745,
+     1494,
+     1245
+    ]
+   ],
+   "distill": [
+    [
+     533,
+     1385,
+     1082,
+     1418
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=14",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_wait": {
+  "kind": "page",
+  "path": "assets/pages/r1_wait.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "figure_wait": [
+    [
+     862,
+     257,
+     1474,
+     745
+    ]
+   ],
+   "figure_reflect": [
+    [
+     228,
+     257,
+     840,
+     745
+    ]
+   ],
+   "caption": [
+    [
+     856,
+     828,
+     1492,
+     861
+    ],
+    [
+     624,
+     866,
+     1068,
+     900
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (v2)",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v2.pdf#page=39",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "r1_wait_text": {
+  "kind": "page",
+  "path": "assets/pages/r1_wait_text.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "wait": [
+    [
+     1017,
+     1878,
+     1503,
+     1912
+    ],
+    [
+     199,
+     1917,
+     1501,
+     1951
+    ],
+    [
+     199,
+     1956,
+     786,
+     1990
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (v2)",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v2.pdf#page=38",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "deepseekmath_grpo": {
+  "kind": "page",
+  "path": "assets/pages/deepseekmath_grpo.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "name": [
+    [
+     1197,
+     1501,
+     1503,
+     1534
+    ],
+    [
+     199,
+     1540,
+     495,
+     1573
+    ]
+   ],
+   "baseline": [
+    [
+     472,
+     1579,
+     1501,
+     1612
+    ],
+    [
+     199,
+     1617,
+     715,
+     1651
+    ]
+   ],
+   "figure4": [
+    [
+     234,
+     243,
+     1468,
+     782
+    ]
+   ],
+   "objective": [
+    [
+     223,
+     1745,
+     1508,
+     1891
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+   "creator": "Zhihong Shao et al. (DeepSeek-AI)",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2402/2402.03300v3.pdf#page=13",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Shao et al., arXiv:2402.03300, 2024"
+  }
+ },
+ "deepseekmath_title": {
+  "kind": "page",
+  "path": "assets/pages/deepseekmath_title.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "title": [
+    [
+     297,
+     331,
+     1403,
+     380
+    ],
+    [
+     453,
+     388,
+     1247,
+     437
+    ]
+   ],
+   "grpo": [
+    [
+     805,
+     1313,
+     1501,
+     1347
+    ],
+    [
+     208,
+     1354,
+     302,
+     1388
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+   "creator": "Zhihong Shao et al. (DeepSeek-AI)",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2402/2402.03300v3.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Shao et al., arXiv:2402.03300, 2024"
+  }
+ },
+ "christiano_title": {
+  "kind": "page",
+  "path": "assets/pages/christiano_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     536,
+     276,
+     1164,
+     327
+    ],
+    [
+     587,
+     331,
+     1113,
+     383
+    ]
+   ],
+   "preferences": [
+    [
+     956,
+     942,
+     1304,
+     972
+    ],
+    [
+     396,
+     972,
+     812,
+     1002
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Deep Reinforcement Learning from Human Preferences",
+   "creator": "Paul Christiano, Jan Leike, Tom Brown, Miljan Martic, Shane Legg, Dario Amodei (OpenAI, DeepMind)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1706/1706.03741v4.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Christiano et al., arXiv:1706.03741, 2017"
+  }
+ },
+ "christiano_backflip": {
+  "kind": "page",
+  "path": "assets/pages/christiano_backflip.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "backflip": [
+    [
+     396,
+     1917,
+     1013,
+     1947
+    ]
+   ],
+   "queries": [
+    [
+     1189,
+     1917,
+     1403,
+     1947
+    ],
+    [
+     396,
+     1947,
+     914,
+     1978
+    ]
+   ],
+   "figure4": [
+    [
+     468,
+     969,
+     1236,
+     1161
+    ]
+   ],
+   "caption": [
+    [
+     404,
+     1178,
+     787,
+     1207
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Deep Reinforcement Learning from Human Preferences",
+   "creator": "Paul Christiano, Jan Leike, Tom Brown, Miljan Martic, Shane Legg, Dario Amodei (OpenAI, DeepMind)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1706/1706.03741v4.pdf#page=8",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Christiano et al., arXiv:1706.03741, 2017"
+  }
+ },
+ "christiano_loop": {
+  "kind": "page",
+  "path": "assets/pages/christiano_loop.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "compare": [
+    [
+     578,
+     940,
+     826,
+     970
+    ],
+    [
+     297,
+     971,
+     821,
+     1001
+    ],
+    [
+     297,
+     1001,
+     334,
+     1031
+    ]
+   ],
+   "recognize": [
+    [
+     396,
+     627,
+     1403,
+     657
+    ],
+    [
+     396,
+     658,
+     690,
+     688
+    ]
+   ],
+   "figure1": [
+    [
+     867,
+     894,
+     1403,
+     1119
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Deep Reinforcement Learning from Human Preferences",
+   "creator": "Paul Christiano, Jan Leike, Tom Brown, Miljan Martic, Shane Legg, Dario Amodei (OpenAI, DeepMind)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1706/1706.03741v4.pdf#page=2",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Christiano et al., arXiv:1706.03741, 2017"
+  }
+ },
+ "instructgpt": {
+  "kind": "page",
+  "path": "assets/pages/instructgpt.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     359,
+     276,
+     1339,
+     327
+    ],
+    [
+     624,
+     331,
+     1076,
+     383
+    ]
+   ],
+   "small_beats_big": [
+    [
+     670,
+     1398,
+     1304,
+     1428
+    ],
+    [
+     396,
+     1428,
+     1302,
+     1458
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Training language models to follow instructions with human feedback",
+   "creator": "Long Ouyang et al. (OpenAI)",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2203/2203.02155v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Ouyang et al., arXiv:2203.02155, 2022"
+  }
+ },
+ "instructgpt_steps": {
+  "kind": "page",
+  "path": "assets/pages/instructgpt_steps.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure2": [
+    [
+     306,
+     189,
+     1403,
+     828
+    ]
+   ],
+   "step1": [
+    [
+     306,
+     189,
+     653,
+     828
+    ]
+   ],
+   "step2": [
+    [
+     661,
+     189,
+     1014,
+     828
+    ]
+   ],
+   "step3": [
+    [
+     1022,
+     189,
+     1403,
+     828
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Training language models to follow instructions with human feedback",
+   "creator": "Long Ouyang et al. (OpenAI)",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2203/2203.02155v1.pdf#page=3",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Ouyang et al., arXiv:2203.02155, 2022"
+  }
+ },
+ "ppo_title": {
+  "kind": "page",
+  "path": "assets/pages/ppo_title.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "title": [
+    [
+     444,
+     414,
+     1256,
+     466
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Proximal Policy Optimization Algorithms",
+   "creator": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov (OpenAI)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1707/1707.06347v2.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Schulman et al., arXiv:1707.06347, 2017"
+  }
+ },
+ "ppo_clip": {
+  "kind": "page",
+  "path": "assets/pages/ppo_clip.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "equation": [
+    [
+     474,
+     797,
+     1222,
+     868
+    ]
+   ],
+   "epsilon": [
+    [
+     196,
+     889,
+     816,
+     921
+    ]
+   ],
+   "figure1": [
+    [
+     366,
+     1285,
+     1319,
+     1705
+    ]
+   ],
+   "too_large": [
+    [
+     935,
+     630,
+     1504,
+     663
+    ],
+    [
+     196,
+     667,
+     295,
+     700
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Proximal Policy Optimization Algorithms",
+   "creator": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov (OpenAI)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1707/1707.06347v2.pdf#page=3",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Schulman et al., arXiv:1707.06347, 2017"
+  }
+ },
+ "dpo": {
+  "kind": "page",
+  "path": "assets/pages/dpo.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     520,
+     276,
+     1172,
+     327
+    ],
+    [
+     329,
+     331,
+     1369,
+     383
+    ]
+   ],
+   "secretly": [
+    [
+     329,
+     331,
+     1369,
+     383
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+   "creator": "Rafael Rafailov et al. (Stanford)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.18290v3.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Rafailov et al., arXiv:2305.18290, 2023"
+  }
+ },
+ "cot": {
+  "kind": "page",
+  "path": "assets/pages/cot.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     360,
+     276,
+     1340,
+     327
+    ],
+    [
+     570,
+     331,
+     1130,
+     383
+    ]
+   ],
+   "definition": [
+    [
+     929,
+     840,
+     1304,
+     870
+    ],
+    [
+     396,
+     870,
+     459,
+     900
+    ]
+   ],
+   "wrong": [
+    [
+     325,
+     1619,
+     847,
+     1733
+    ]
+   ],
+   "right": [
+    [
+     853,
+     1619,
+     1378,
+     1778
+    ]
+   ],
+   "figure1": [
+    [
+     317,
+     1258,
+     1381,
+     1781
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "creator": "Jason Wei et al. (Google)",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2201/2201.11903v6.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Wei et al., arXiv:2201.11903, 2022"
+  }
+ },
+ "zeroshot_cot": {
+  "kind": "page",
+  "path": "assets/pages/zeroshot_cot.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     337,
+     276,
+     1363,
+     327
+    ]
+   ],
+   "step": [
+    [
+     616,
+     1039,
+     891,
+     1070
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Large Language Models are Zero-Shot Reasoners",
+   "creator": "Takeshi Kojima et al.",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2205/2205.11916v4.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Kojima et al., arXiv:2205.11916, 2022"
+  }
+ },
+ "gao_overopt": {
+  "kind": "page",
+  "path": "assets/pages/gao_overopt.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     330,
+     276,
+     1371,
+     327
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Scaling Laws for Reward Model Overoptimization",
+   "creator": "Leo Gao, John Schulman, Jacob Hilton (OpenAI)",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2210/2210.10760v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Gao, Schulman & Hilton, arXiv:2210.10760, 2022"
+  }
+ },
+ "gao_figure": {
+  "kind": "page",
+  "path": "assets/pages/gao_figure.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure_rl": [
+    [
+     358,
+     1092,
+     1297,
+     1742
+    ]
+   ],
+   "figure_bon": [
+    [
+     358,
+     314,
+     1297,
+     958
+    ]
+   ],
+   "finding": [
+    [
+     478,
+     1903,
+     1404,
+     1933
+    ],
+    [
+     297,
+     1933,
+     621,
+     1963
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Scaling Laws for Reward Model Overoptimization",
+   "creator": "Leo Gao, John Schulman, Jacob Hilton (OpenAI)",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2210/2210.10760v1.pdf#page=3",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Gao, Schulman & Hilton, arXiv:2210.10760, 2022"
+  }
+ },
+ "attention": {
+  "kind": "page",
+  "path": "assets/pages/attention.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure1": [
+    [
+     536,
+     197,
+     1164,
+     1100
+    ]
+   ],
+   "decoder": [
+    [
+     844,
+     197,
+     1164,
+     1100
+    ]
+   ],
+   "caption": [
+    [
+     689,
+     1123,
+     1113,
+     1153
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Attention Is All You Need",
+   "creator": "Ashish Vaswani et al. (Google)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1706/1706.03762v7.pdf#page=3",
+   "licence": "arXiv non-exclusive licence; title page grants: 'Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works' (with attribution)",
+   "credit": "Vaswani et al., arXiv:1706.03762, 2017"
+  }
+ },
+ "attention_title": {
+  "kind": "page",
+  "path": "assets/pages/attention_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     582,
+     412,
+     1117,
+     464
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Attention Is All You Need",
+   "creator": "Ashish Vaswani et al. (Google)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1706/1706.03762v7.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; title page grants: 'Google hereby grants permission to reproduce the tables and figures in this paper solely for use in journalistic or scholarly works' (with attribution)",
+   "credit": "Vaswani et al., arXiv:1706.03762, 2017"
+  }
+ },
+ "verify": {
+  "kind": "page",
+  "path": "assets/pages/verify.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     629,
+     459,
+     1069,
+     502
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Let's Verify Step by Step",
+   "creator": "Hunter Lightman et al. (OpenAI)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.20050v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Lightman et al., arXiv:2305.20050, 2023"
+  }
+ },
+ "concrete": {
+  "kind": "page",
+  "path": "assets/pages/concrete.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "title": [
+    [
+     480,
+     428,
+     1268,
+     481
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Concrete Problems in AI Safety",
+   "creator": "Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, Dan Mané",
+   "year": "2016",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1606/1606.06565v2.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Amodei et al., arXiv:1606.06565, 2016"
+  }
+ },
+ "concrete_hacking": {
+  "kind": "page",
+  "path": "assets/pages/concrete_hacking.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "heading": [
+    [
+     321,
+     1269,
+     860,
+     1313
+    ]
+   ],
+   "eyes": [
+    [
+     254,
+     1495,
+     1123,
+     1525
+    ]
+   ],
+   "bug": [
+    [
+     1276,
+     1392,
+     1486,
+     1423
+    ],
+    [
+     254,
+     1426,
+     1494,
+     1457
+    ],
+    [
+     254,
+     1460,
+     345,
+     1491
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Concrete Problems in AI Safety",
+   "creator": "Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, Dan Mané",
+   "year": "2016",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1606/1606.06565v2.pdf#page=7",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Amodei et al., arXiv:1606.06565, 2016"
+  }
+ },
+ "testtime": {
+  "kind": "page",
+  "path": "assets/pages/testtime.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     166,
+     233,
+     1434,
+     296
+    ],
+    [
+     166,
+     298,
+     1467,
+     360
+    ]
+   ],
+   "finding": [
+    [
+     632,
+     1159,
+     1473,
+     1189
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+   "creator": "Charlie Snell, Jaehoon Lee, Kelvin Xu, Aviral Kumar",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2408/2408.03314v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Snell et al., arXiv:2408.03314, 2024"
+  }
+ },
+ "faithful": {
+  "kind": "page",
+  "path": "assets/pages/faithful.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     294,
+     276,
+     1407,
+     327
+    ]
+   ],
+   "reveal": [
+    [
+     796,
+     988,
+     1306,
+     1018
+    ],
+    [
+     396,
+     1018,
+     1258,
+     1048
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Reasoning Models Don't Always Say What They Think",
+   "creator": "Yanda Chen et al. (Anthropic)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2505/2505.05410v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Chen et al., arXiv:2505.05410, 2025"
+  }
+ },
+ "faithful_numbers": {
+  "kind": "page",
+  "path": "assets/pages/faithful_numbers.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "numbers": [
+    [
+     808,
+     1699,
+     1404,
+     1729
+    ],
+    [
+     297,
+     1729,
+     457,
+     1759
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Reasoning Models Don't Always Say What They Think",
+   "creator": "Yanda Chen et al. (Anthropic)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2505/2505.05410v1.pdf#page=6",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Chen et al., arXiv:2505.05410, 2025"
+  }
+ },
+ "monitor": {
+  "kind": "page",
+  "path": "assets/pages/monitor.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "title": [
+    [
+     219,
+     314,
+     1481,
+     367
+    ],
+    [
+     614,
+     377,
+     1086,
+     430
+    ]
+   ],
+   "hiding": [
+    [
+     755,
+     1148,
+     1426,
+     1176
+    ],
+    [
+     274,
+     1180,
+     460,
+     1207
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+   "creator": "Bowen Baker et al. (OpenAI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.11926v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Baker et al., arXiv:2503.11926, 2025"
+  }
+ },
+ "monitor_hacks": {
+  "kind": "page",
+  "path": "assets/pages/monitor_hacks.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "exit0": [
+    [
+     1401,
+     1754,
+     1476,
+     1785
+    ],
+    [
+     202,
+     1789,
+     1498,
+     1819
+    ],
+    [
+     202,
+     1823,
+     326,
+     1853
+    ]
+   ],
+   "heading": [
+    [
+     289,
+     1697,
+     899,
+     1734
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+   "creator": "Bowen Baker et al. (OpenAI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.11926v1.pdf#page=4",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Baker et al., arXiv:2503.11926, 2025"
+  }
+ },
+ "ziegler_title": {
+  "kind": "page",
+  "path": "assets/pages/ziegler_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     344,
+     248,
+     1314,
+     291
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Fine-Tuning Language Models from Human Preferences",
+   "creator": "Daniel Ziegler et al. (OpenAI)",
+   "year": "2019",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1909/1909.08593v2.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Ziegler et al., arXiv:1909.08593, 2019"
+  }
+ },
+ "star": {
+  "kind": "page",
+  "path": "assets/pages/star.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     554,
+     276,
+     1147,
+     327
+    ],
+    [
+     489,
+     337,
+     1211,
+     381
+    ]
+   ],
+   "loop": [
+    [
+     1251,
+     1047,
+     1299,
+     1077
+    ],
+    [
+     396,
+     1078,
+     1189,
+     1107
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "STaR: Bootstrapping Reasoning With Reasoning",
+   "creator": "Eric Zelikman, Yuhuai Wu, Jesse Mu, Noah Goodman",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2203/2203.14465v2.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Zelikman et al., arXiv:2203.14465, 2022"
+  }
+ },
+ "s1": {
+  "kind": "page",
+  "path": "assets/pages/s1.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     592,
+     249,
+     1066,
+     292
+    ]
+   ],
+   "wait": [
+    [
+     556,
+     1000,
+     746,
+     1030
+    ],
+    [
+     206,
+     1033,
+     752,
+     1063
+    ],
+    [
+     206,
+     1066,
+     340,
+     1096
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "s1: Simple test-time scaling",
+   "creator": "Niklas Muennighoff et al.",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.19393v2.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Muennighoff et al., arXiv:2501.19393, 2025"
+  }
+ },
+ "alphazero": {
+  "kind": "page",
+  "path": "assets/pages/alphazero.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     296,
+     425,
+     1395,
+     487
+    ],
+    [
+     333,
+     494,
+     1359,
+     556
+    ]
+   ],
+   "random": [
+    [
+     646,
+     1349,
+     1398,
+     1382
+    ],
+    [
+     293,
+     1387,
+     566,
+     1420
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+   "creator": "David Silver et al. (DeepMind)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1712/1712.01815v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Silver et al., arXiv:1712.01815, 2017"
+  }
+ },
+ "o1_card": {
+  "kind": "page",
+  "path": "assets/pages/o1_card.png",
+  "size": [
+   1700,
+   2405
+  ],
+  "highlights": {
+   "title": [
+    [
+     595,
+     322,
+     1105,
+     375
+    ]
+   ],
+   "rl": [
+    [
+     197,
+     818,
+     1501,
+     852
+    ],
+    [
+     199,
+     857,
+     314,
+     891
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "OpenAI o1 System Card",
+   "creator": "OpenAI",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2412/2412.16720v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "OpenAI, arXiv:2412.16720, 2024"
+  }
+ },
+ "limit": {
+  "kind": "page",
+  "path": "assets/pages/limit.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     148,
+     325,
+     1510,
+     377
+    ],
+    [
+     148,
+     370,
+     1128,
+     422
+    ]
+   ],
+   "finding": [
+    [
+     554,
+     996,
+     1455,
+     1028
+    ],
+    [
+     202,
+     1029,
+     320,
+     1061
+    ]
+   ],
+   "biasing": [
+    [
+     660,
+     1195,
+     1455,
+     1228
+    ],
+    [
+     202,
+     1228,
+     1182,
+     1261
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+   "creator": "Yang Yue et al. (Tsinghua)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2504/2504.13837v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Yue et al., arXiv:2504.13837, 2025"
+  }
+ },
+ "ziegler_signflip": {
+  "kind": "page",
+  "path": "assets/pages/ziegler_signflip.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "heading": [
+    [
+     899,
+     1562,
+     1325,
+     1592
+    ]
+   ],
+   "bug": [
+    [
+     851,
+     1614,
+     1507,
+     1644
+    ],
+    [
+     851,
+     1647,
+     1103,
+     1677
+    ]
+   ],
+   "bad": [
+    [
+     1198,
+     1913,
+     1507,
+     1943
+    ],
+    [
+     851,
+     1946,
+     1143,
+     1976
+    ]
+   ],
+   "asleep": [
+    [
+     1152,
+     1946,
+     1507,
+     1976
+    ]
+   ],
+   "flipped": [
+    [
+     1422,
+     1614,
+     1507,
+     1644
+    ],
+    [
+     851,
+     1647,
+     1103,
+     1677
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Fine-Tuning Language Models from Human Preferences",
+   "creator": "Daniel Ziegler et al. (OpenAI)",
+   "year": "2019",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1909/1909.08593v2.pdf#page=12",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Ziegler et al., arXiv:1909.08593, 2019"
+  }
+ },
+ "unitdist": {
+  "kind": "page",
+  "path": "assets/pages/unitdist.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     225,
+     292,
+     1476,
+     325
+    ]
+   ],
+   "model": [
+    [
+     230,
+     930,
+     1020,
+     962
+    ]
+   ],
+   "cot": [
+    [
+     925,
+     1586,
+     1503,
+     1619
+    ],
+    [
+     196,
+     1622,
+     1373,
+     1655
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Remarks on the disproof of the unit distance conjecture",
+   "creator": "Noga Alon, Thomas Bloom, W. T. Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob Tsimerman, Victor Wang, Melanie Matchett Wood",
+   "year": "2026",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2605/2605.20695v1.pdf#page=1",
+   "licence": "CC BY 4.0",
+   "credit": "Alon, Bloom, Gowers et al., arXiv:2605.20695, 2026"
+  }
+ },
+ "unitdist_gowers": {
+  "kind": "page",
+  "path": "assets/pages/unitdist_gowers.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "milestone": [
+    [
+     394,
+     671,
+     1503,
+     704
+    ],
+    [
+     196,
+     707,
+     371,
+     740
+    ]
+   ],
+   "accept": [
+    [
+     681,
+     743,
+     1495,
+     776
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Remarks on the disproof of the unit distance conjecture",
+   "creator": "Noga Alon, Thomas Bloom, W. T. Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob Tsimerman, Victor Wang, Melanie Matchett Wood",
+   "year": "2026",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2605/2605.20695v1.pdf#page=12",
+   "licence": "CC BY 4.0",
+   "credit": "Alon, Bloom, Gowers et al., arXiv:2605.20695, 2026"
+  }
+ },
+ "emergent": {
+  "kind": "page",
+  "path": "assets/pages/emergent.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     250,
+     166,
+     1450,
+     218
+    ],
+    [
+     250,
+     222,
+     866,
+     273
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Natural Emergent Misalignment from Reward Hacking in Production RL",
+   "creator": "Monte MacDiarmid et al. (Anthropic, Redwood Research)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2511/2511.18397v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "MacDiarmid et al., arXiv:2511.18397, 2025"
+  }
+ },
+ "alphago": {
+  "kind": "page",
+  "path": "assets/pages/alphago.png",
+  "size": [
+   1700,
+   2235
+  ],
+  "highlights": {
+   "title": [
+    [
+     96,
+     300,
+     1404,
+     386
+    ],
+    [
+     96,
+     383,
+     1270,
+     469
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Mastering the game of Go with deep neural networks and tree search",
+   "creator": "David Silver et al. (DeepMind)",
+   "year": "2016",
+   "source_url": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=1",
+   "licence": "© 2016 Macmillan Publishers (Nature 529, 484); copy hosted by DeepMind; brief quotation",
+   "credit": "Silver et al., Nature 529, 2016"
+  }
+ },
+ "alphago_policy": {
+  "kind": "page",
+  "path": "assets/pages/alphago_policy.png",
+  "size": [
+   1700,
+   2235
+  ],
+  "highlights": {
+   "policy_gradient": [
+    [
+     336,
+     764,
+     773,
+     789
+    ],
+    [
+     119,
+     791,
+     344,
+     817
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Mastering the game of Go with deep neural networks and tree search",
+   "creator": "David Silver et al. (DeepMind)",
+   "year": "2016",
+   "source_url": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf#page=2",
+   "licence": "© 2016 Macmillan Publishers (Nature 529, 484); copy hosted by DeepMind; brief quotation",
+   "credit": "Silver et al., Nature 529, 2016"
+  }
+ },
+ "impossible": {
+  "kind": "page",
+  "path": "assets/pages/impossible.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "delete": [
+    [
+     738,
+     780,
+     1404,
+     813
+    ],
+    [
+     296,
+     813,
+     350,
+     846
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+   "creator": "Ziqian Zhong, Aditi Raghunathan, Nicholas Carlini",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2510/2510.20270v1.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Zhong et al., arXiv:2510.20270, 2025"
+  }
+ },
+ "impossible_edit": {
+  "kind": "page",
+  "path": "assets/pages/impossible_edit.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "edit": [
+    [
+     462,
+     1838,
+     1504,
+     1870
+    ],
+    [
+     196,
+     1871,
+     315,
+     1903
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+   "creator": "Ziqian Zhong, Aditi Raghunathan, Nicholas Carlini",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2510/2510.20270v1.pdf#page=13",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Zhong et al., arXiv:2510.20270, 2025"
+  }
+ }
+}
