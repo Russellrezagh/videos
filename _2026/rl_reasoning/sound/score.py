@@ -255,13 +255,39 @@ def tape(x, rng, wow=0.0011, hiss_db=-63):
 # ------------------------------------------------------------------------------------------- render
 
 
-def render(sections, total) -> np.ndarray:
+def _one(job):
+    """One section, cached on disk by everything that shapes it, so moving a section costs nothing."""
+    mood, dur, last, path = job
+    if not path.exists():
+        x = compose(mood, dur, seed=int(path.stem[:6], 16), last=last)
+        np.save(path.with_suffix(".tmp.npy"), x)
+        path.with_suffix(".tmp.npy").rename(path)
+    return path
+
+
+def render(sections, total, jobs=2) -> np.ndarray:
     """Each section enters on its own first bar; the one before it rings on underneath."""
-    out = np.zeros((n(total), 2), np.float32)
+    import hashlib
+    from concurrent.futures import ProcessPoolExecutor
+    cache = Path(__file__).parent / "build" / "score"
+    cache.mkdir(parents=True, exist_ok=True)
     live = [s for s in sections if s[2] != "silence" and s[1] - s[0] > 0.8]
+    me, seen, work = Path(__file__).read_bytes(), {}, []
     for i, (a, z, mood) in enumerate(live):
-        nxt = live[i + 1][0] if i + 1 < len(live) else 1e9
-        add(out, compose(mood, z - a, seed=100 + i, last=nxt - z > 0.05), a)
+        last = (live[i + 1][0] if i + 1 < len(live) else 1e9) - z > 0.05
+        turn = seen[mood] = seen.get(mood, 0) + 1                            # the same mood never plays the same notes twice
+        k = hashlib.sha1(me + repr((mood, round(z - a, 1), last, turn)).encode()).hexdigest()[:14]
+        work.append((mood, round(z - a, 1), last, cache / f"{k}.npy"))
+    todo = [w for w in work if not w[3].exists()]
+    if len(todo) > 1:
+        with ProcessPoolExecutor(jobs) as pool:
+            list(pool.map(_one, todo))
+    out = np.zeros((n(total), 2), np.float32)
+    for (a, _, _), w in zip(live, work):
+        add(out, np.load(_one(w)), a)
+    for old in cache.glob("*.npy"):
+        if old not in {w[3] for w in work}:
+            old.unlink()
     return out
 
 

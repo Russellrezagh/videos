@@ -1,7 +1,7 @@
 """
 The mix: voice + score + effects -> one 48 kHz stereo wav at -14 LUFS, true peak under -1 dBTP (the reel: -14.1, LRA 3.3).
 
-    python sound/mix.py                              whole film from script.py + voice.json + plan.py -> sound/build/mix.wav
+    python sound/mix.py                              the whole film, timed by film.timeline() -> sound/build/mix.wav
     python sound/mix.py --no-music                   the reel's own recipe: voice, effects, and silence
     python sound/mix.py --timeline tl.json --cues cues.json --sections sections.json --out x.wav
     python sound/mix.py --range 60 90                only that stretch of film time (for shot previews; same levels)
@@ -14,7 +14,6 @@ sections: [[start, end, mood], ...], replaces the ones in plan.py
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import subprocess
@@ -37,16 +36,21 @@ BUILD = HERE / "build"
 TARGET_LUFS, CEILING_DBTP = -14.0, -1.3
 MUSIC_DB = 0.0                  # overall trim of the score
 DUCK_MUSIC, DUCK_SFX = -8.0, -2.5
-SCORE_VERSION = 3
 
 
 # ------------------------------------------------------------------------------------------ inputs
 
 
-def from_script(voice):
-    from domain import Timeline
-    from script import FILM
-    return Timeline.build(FILM, voice)
+def film_timeline(voice):
+    """The same Timeline the pictures use, so sound and picture cannot drift apart."""
+    try:
+        import film
+        return film.timeline()
+    except ImportError as e:                                   # a venv without skia: rebuild it from the same two inputs
+        print(f"note: film.py not importable here ({e.name}); building the timeline from script.py + voice.json")
+        from domain import Timeline
+        from script import FILM
+        return Timeline.build(FILM, voice)
 
 
 def read_timeline(path):
@@ -61,6 +65,9 @@ def read_timeline(path):
 def voice_bus(voice, starts, total):
     bus = np.zeros(n(total), np.float32)
     for bid, t in starts:
+        if bid not in voice:
+            print(f"no voice yet for {bid}: run narrate.py")
+            continue
         x, sr = sf.read(ROOT / voice[bid]["path"], dtype="float32")
         assert sr == SR
         add(bus, x, t)
@@ -89,19 +96,6 @@ def duck(bus, curve, depth_db, rate=200):
 
 def db_arr(a):
     return 10 ** (np.asarray(a) / 20)
-
-
-def music_bus(sections, total):
-    """Rendering 14 minutes takes a few minutes, so it is cached by content."""
-    k = hashlib.sha1(json.dumps([[round(a, 2), round(z, 2), m] for a, z, m in sections] + [SCORE_VERSION, (HERE / "score.py").read_text()]).encode()).hexdigest()[:12]
-    p = BUILD / f"score_{k}.wav"
-    if not p.exists():
-        for old in BUILD.glob("score_????????????.wav"):
-            old.unlink()
-        sf.write(p, score.render(sections, total), SR, subtype="PCM_24")
-    x, _ = sf.read(p, dtype="float32")
-    x = x[:n(total)]
-    return np.pad(x, ((0, n(total) - len(x)), (0, 0)))
 
 
 def sfx_bus(cues, total):
@@ -134,13 +128,11 @@ def tp_limit(x, ceiling_db):
 
 
 def master(x):
-    import pyloudnorm
-    meter = pyloudnorm.Meter(SR)
     x = dsp.hp(x, 24).astype(np.float32)
-    gain = TARGET_LUFS - meter.integrated_loudness(x)
+    gain = TARGET_LUFS - dsp.loudness(x)
     for _ in range(3):
         y = tp_limit(x * db(gain), CEILING_DBTP)
-        miss = TARGET_LUFS - meter.integrated_loudness(y)
+        miss = TARGET_LUFS - dsp.loudness(y)
         if abs(miss) < 0.08:
             break
         gain += miss
@@ -190,11 +182,13 @@ def main():
         starts, total = read_timeline(a.timeline)
     if not a.timeline or not (a.no_plan and a.sections):
         import plan
-        tl = from_script(voice)
+        tl = film_timeline(voice)
         if not a.timeline:
             starts, total = [(b.id, b.start) for s in tl.shots for b in s.beats], tl.duration
         if not a.no_plan:
-            cues += plan.cues(tl)
+            lost: list[str] = []
+            cues += plan.cues(tl, lost)
+            print("\n".join(lost), end="\n" if lost else "")
         sections = plan.sections(tl)
     if a.cues:
         cues += json.loads(Path(a.cues).read_text())
@@ -202,8 +196,9 @@ def main():
         sections = json.loads(Path(a.sections).read_text())
     total = total or max(t + voice[b]["duration"] for b, t in starts) + 2.0
 
-    v, curve = voice_bus(voice, starts, total), speech_curve(voice, starts, total)
-    m = np.zeros((n(total), 2), np.float32) if a.no_music else duck(music_bus(sections, total), curve, DUCK_MUSIC) * np.float32(db(MUSIC_DB))
+    starts_ok = [(b, t) for b, t in starts if b in voice]
+    v, curve = voice_bus(voice, starts, total), speech_curve(voice, starts_ok, total)
+    m = np.zeros((n(total), 2), np.float32) if a.no_music else duck(score.render(sections, total), curve, DUCK_MUSIC) * np.float32(db(MUSIC_DB))
     e = duck(sfx_bus(cues, total), curve, DUCK_SFX)
     x, gain = master(v[:, None] + m + e)
     x[-n(0.05):] *= np.linspace(1, 0, n(0.05), dtype=np.float32)[:, None]

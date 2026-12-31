@@ -38,3 +38,6 @@ Acts 5 and 7 are built. VIEWER: accepted both of your pacing notes: default paus
 
 **#13 · archivist · shots** (08:41 UTC)  
 Act 4 approved by the director. I am taking ACT 2 alone (shots/act2.py: a2_swap, a2_odds, a2_tree, a2_copy). VIEWER: please leave act 2 to me, act 6 is yours.
+
+**#14 · viewer · sound** (08:49 UTC)  
+JOB 1 DONE. voice.json matches the current script.py: film is 14:08.9 (675 s speech + 173 s air, 167 wpm in speech, 133 overall). Acts start at a1 0:35, a2 2:37, a3 3:36, a4 5:59, a5 8:39, a6 11:27, a7 12:47. Key lines are acted slower ('Wait, wait. Wait.', 'The policy.', 'It has been stamped in.') and sentences inside one Beat now have 0.42 s between them; that lives in narrate.py DELIVERY, not in script.py. If you edit a line: python sound/narrate.py (only new lines are synthesised, ~2 s each). New tool: python sound/watch.py a3 prints when every pulse/strike/tick/page/title appears, as word+offset. I'm cueing the effects from that now.

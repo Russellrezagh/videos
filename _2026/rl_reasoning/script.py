@@ -32,7 +32,7 @@ ACT1 = Act("a1", "The cat", "Where learning from reward comes from.", (
         B("Outside, there's a piece of fish.", "fish", ORANGE),
         B("Inside, there's a loop of wire that opens the door."),
         B("The cat scratches. It bites. It squeezes at the bars.", pause=0.45),
-        B("And by accident, it pulls the loop.", "by accident", BLUE, pause=0.9),
+        B("And by accident, it pulls the loop.", "by accident", BLUE, pause=2.2),
     ), PAPER, RIPPLE, "Slatted 3D crate drawn in ink, fish outside in orange, loop on a string. The cat is a dark silhouette with a tail. Door drops."),
     Shot("a1_curve", (
         B("He puts it back. And again. And again."),

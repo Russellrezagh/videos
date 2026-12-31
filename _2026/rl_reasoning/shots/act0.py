@@ -23,7 +23,7 @@ def a0_wait(f):
 def a0_page(f):
     k = "r1_aha"; hl = f.p(.55, 1.5, ease_io)
     x, y = f.page_xy(k, 840, 575, w=1000); X2, Y2 = f.page_xy(k, 840, 640, w=1000)
-    cam = f.cam((-.3, Cam(x, y + 190, 1.05, tilt=34, roll=-7, yaw=5)), (f.at(1), Cam(x - 20, y + 120, 1.5, tilt=20, roll=-4, yaw=2)), (f.dur + .3, Cam(X2 + 10, Y2 + 90, 1.66, tilt=12, roll=-2)))
+    qx, qy = f.page_xy(k, 672, 596, w=1000); cam = f.cam((-.3, Cam(x, y + 190, 1.05, tilt=34, roll=-7, yaw=5)), (f.at(1), Cam(qx + 40, qy + 70, 1.7, tilt=20, roll=-4, yaw=2)), (f.dur + .3, Cam(qx + 4, qy + 40, 2.12, tilt=11, roll=-1.5)))
     f.page(cam, k, 0, 0, 1000, hl={"quote": hl}, tint=(250, 244, 226))
     f.dof(620, 1250, 9, 9, 380)
 

@@ -16,7 +16,8 @@ M = json.loads((HERE / "manifest.json").read_text())
 def crop(key, name):
     x0, y0, x1, y1 = (int(v) for v in M[key]["highlights"][name][0])
     p = Path(M[key]["path"]); p = p if p.exists() else HERE.parent / p
-    return np.asarray(Image.open(p).convert("RGB").crop((x0, y0, x1, y1)).resize((3 * (x1 - x0), 3 * (y1 - y0)), 1)).astype(int)
+    im = Image.open(p).convert("RGB"); k = im.width / M[key]["size"][0]                     # pixels per page unit
+    return np.asarray(im.crop(tuple(round(v * k) for v in (x0, y0, x1, y1))).resize((3 * (x1 - x0), 3 * (y1 - y0)), 1)).astype(int)
 
 
 def lines(im, axis):

@@ -26,6 +26,7 @@ import pymupdf  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 WIDTH = 1700
+SHARP = 1.6        # stored pixels per page unit: sizes and highlights stay in WIDTH units, close-ups stay crisp
 MIRROR = "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf"
 QUOTE = "arXiv non-exclusive licence; brief quotation"
 GOOGLE = ("arXiv non-exclusive licence; title page grants: 'Google hereby grants permission to reproduce the tables "
@@ -227,7 +228,7 @@ def build_page(key, cache):
     p = P[pid]
     page = pymupdf.open(fetch(p, cache))[index]
     s = WIDTH / page.rect.width
-    pix = page.get_pixmap(matrix=pymupdf.Matrix(s, s), alpha=False)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(s * SHARP, s * SHARP), alpha=False)
     out = HERE / "pages" / f"{key}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     pix.save(out)
@@ -236,7 +237,7 @@ def build_page(key, cache):
         boxes = [w[1]] if isinstance(w, tuple) else find_phrase(page, w)
         hl[name] = [[round(v * s) for v in b] for b in boxes]
     return {
-        "kind": "page", "path": str(out.relative_to(ROOT)), "size": [pix.width, pix.height], "highlights": hl,
+        "kind": "page", "path": str(out.relative_to(ROOT)), "size": [WIDTH, round(page.rect.height * s)], "highlights": hl,
         "provenance": {"title": p["title"], "creator": p["creator"], "year": p["year"],
                        "source_url": f"{p['url']}#page={index + 1}",
                        "licence": p["licence"], "credit": p["credit"]},

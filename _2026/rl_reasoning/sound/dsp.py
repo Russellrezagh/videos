@@ -159,3 +159,18 @@ def limit(x, ceiling, look=0.004, release=0.15):
     level = np.abs(x).max(1) if x.ndim == 2 else np.abs(x)
     g = gain_curve(level, ceiling, look, release)
     return (x * (g[:, None] if x.ndim == 2 else g)).astype(np.float32)
+
+
+def loudness(x, gate=True):
+    """Integrated loudness in LUFS, ITU-R BS.1770-4 (48 kHz K-weighting, 400 ms blocks, -70 absolute and -10 relative gates)."""
+    y = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585], x, axis=0)
+    y = lfilter([1.0, -2.0, 1.0], [1, -1.99004745483398, 0.99007225036621], y, axis=0)
+    hop = n(0.1)
+    e = (y[:len(y) // hop * hop] ** 2).reshape(-1, hop, y.shape[1] if y.ndim == 2 else 1).mean(1).sum(1)
+    z = np.convolve(e, np.ones(4) / 4, "valid")
+    lk = -0.691 + 10 * np.log10(z + 1e-12)
+    if not gate:
+        return lk
+    z = z[lk > -70]
+    rel = -0.691 + 10 * np.log10(z.mean()) - 10
+    return float(-0.691 + 10 * np.log10(z[-0.691 + 10 * np.log10(z) > rel].mean()))

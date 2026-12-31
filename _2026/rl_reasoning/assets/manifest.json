@@ -4,7 +4,7 @@
   "path": "assets/pages/r1_title.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "title": [
@@ -50,7 +50,7 @@
   "path": "assets/pages/r1_aha.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "quote": [
@@ -106,7 +106,7 @@
   "path": "assets/pages/r1_curves.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "figure2": [
@@ -162,7 +162,7 @@
   "path": "assets/pages/r1_length.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "figure3": [
@@ -216,7 +216,7 @@
   "path": "assets/pages/r1_rewards.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "accuracy": [
@@ -274,7 +274,7 @@
   "path": "assets/pages/r1_mcts.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "heading": [
@@ -338,7 +338,7 @@
   "path": "assets/pages/r1_nosup.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "nosup": [
@@ -380,7 +380,7 @@
   "path": "assets/pages/r1_distill.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "table5": [
@@ -414,7 +414,7 @@
   "path": "assets/pages/r1_wait.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "figure_wait": [
@@ -462,7 +462,7 @@
   "path": "assets/pages/r1_wait_text.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "wait": [
@@ -500,7 +500,7 @@
   "path": "assets/pages/deepseekmath_grpo.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "name": [
@@ -562,7 +562,7 @@
   "path": "assets/pages/deepseekmath_title.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "title": [
@@ -866,7 +866,7 @@
   "path": "assets/pages/ppo_title.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "title": [
@@ -892,7 +892,7 @@
   "path": "assets/pages/ppo_clip.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "equation": [
@@ -1260,7 +1260,7 @@
   "path": "assets/pages/concrete.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "title": [
@@ -1286,7 +1286,7 @@
   "path": "assets/pages/concrete_hacking.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "heading": [
@@ -1452,7 +1452,7 @@
   "path": "assets/pages/monitor.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "title": [
@@ -1498,7 +1498,7 @@
   "path": "assets/pages/monitor_hacks.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "exit0": [
@@ -1708,7 +1708,7 @@
   "path": "assets/pages/o1_card.png",
   "size": [
    1700,
-   2405
+   2404
   ],
   "highlights": {
    "title": [
@@ -2004,7 +2004,7 @@
   "path": "assets/pages/alphago.png",
   "size": [
    1700,
-   2235
+   2234
   ],
   "highlights": {
    "title": [
@@ -2036,7 +2036,7 @@
   "path": "assets/pages/alphago_policy.png",
   "size": [
    1700,
-   2235
+   2234
   ],
   "highlights": {
    "policy_gradient": [
