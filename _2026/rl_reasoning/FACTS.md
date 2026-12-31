@@ -44,7 +44,7 @@ Watch in the pictures:
 - **a5_zero and a5_count use different versions of the paper.** 71 is from v1 (January 2025). The "wait" graph is from v2, where the same model ends at 77.9. Credit each page with its version.
 - **a5_count graph**: it is not a clean take-off. About 880 near step 8,200, about 1,500 near 8,600, back to about 100 near 9,000, then up to about 1,000. Draw it jagged. (Values read off the plot.)
 - **a4_goodhart graph**: the "real quality" curve is a larger reward model standing in for people. Say so in small type.
-- **a1_curve**: the 24 times are not checked at the source. Credit "after Thorndike, 1898".
+- **a1_curve**: the 24 times are printed on page 15 of the 1898 monograph and match the film exactly. The page is shown above the curve.
 
 Checked and fine as written: a0_page.2–3, a1_turing, a1_credit, a1_games, a1_move37, all of a2, a3_dials, a3_hill, a3_problem, a3_trick, a3_softmax (−0.5, −0.3, +0.8 is right), a4_rm, a4_instruct, a4_ppo, a4_leash, a4_sign, a4_dpo, a5_cot, a5_why, a5_check, a5_o1, a5_r1, a5_grpo, a5_wait, a6 (except above), a7_limits, a7_line. "A million times over" (a3_walk.5) is real: 10,400 steps × 512 answers = 5.3 million.
 
@@ -65,9 +65,9 @@ Do not say this model was trained the way R1 was. The paper calls it only "an in
 ## B. The 18 items
 
 ### 1. Thorndike's cats
-- **CONFIRMED [search]** "Animal Intelligence", 1898. Hungry cat, food outside in sight, door opened by a loop, lever or latch. Fish as the food: several secondary sources, not seen in Thorndike's own words.
-- **UNCERTAIN [search]** Cat 12, box A, the full list of 24 times. Secondary sources agree on 160 s first and about 6 or 7 s by the 24th. They differ on the minimum (5 s or 6 s). No source shows the whole list.
-- **CONFIRMED [search]** "Stamped in" and "stamped out" are attributed to Thorndike. The full 1898 sentence was not found, so do not show it as a quotation.
+- **CONFIRMED [source]** [1898 monograph](https://archive.org/details/animalintelligen00thoruoft). Cats in "practically utter hunger"; box A opened by a wire loop hanging in front; "they escaped and got the fish outside"; the cat "tries to squeeze through any opening; it claws and bites at the bars or wire" (page 13).
+- **CONFIRMED [source]** Cat 12, box A, page 15: 160, 30, 90, 60, 15, 28, 20, 30, 22, 11, 15, 20, 12, 10, 14, 10, 8, 8, 5, 10, 8, 6, 6, 7 seconds. The minimum is 5.
+- **CONFIRMED [source]** Page 13: "gradually all the other non-successful impulses will be stamped out and the particular impulse leading to the successful act will be stamped in by the resulting pleasure". Shown as a clipping. He also says the slope of the curve "shows the absence of reasoning", which is our "no flash of insight".
 - **WRONG** that he named the law of effect in 1898. The term is from *The Elements of Psychology* (1905), and the full statement from the 1911 book.
 - Safe line: "160 seconds the first time. About seven by the twenty-fourth."
 
@@ -156,6 +156,5 @@ Do not say this model was trained the way R1 was. The paper calls it only "an in
 
 ## C. Not checked, because the source is blocked
 
-- Thorndike's 24 times, "stamped in" and "fish", in the 1898 text.
 - The boat's score against people, on openai.com.
 - Turing 1948, Samuel 1959 and Williams 1992 were not opened. Their quotes come from search results.

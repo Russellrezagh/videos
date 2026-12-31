@@ -69,6 +69,8 @@ P = {
     "alphago": paper("alphago_nature", "Mastering the game of Go with deep neural networks and tree search", "David Silver et al. (DeepMind)", "2016",
                      "\u00a9 2016 Macmillan Publishers (Nature 529, 484); copy hosted by DeepMind; brief quotation",
                      url="https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf", credit="Silver et al., Nature 529, 2016"),
+    "thorndike": paper("animalintelligen00thoruoft", "Animal Intelligence: an experimental study of the associative processes in animals", "Edward L. Thorndike", "1898", "public domain; scan by the Internet Archive",
+                       url="https://archive.org/download/animalintelligen00thoruoft/animalintelligen00thoruoft.pdf", credit="Edward L. Thorndike, Animal Intelligence, 1898"),
     "limit": paper("2504.13837v1", "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?", "Yang Yue et al. (Tsinghua)", "2025", who="Yue et al."),
 }
 
@@ -80,6 +82,10 @@ def rect(*r):
 
 # key: (paper, zero-based page index, {highlight name: phrase | [phrase, ...] | rect})
 PAGES = {
+    # the scan's text layer is machine-read and wrong in places ("I5", "Z2"), so these are rectangles
+    "thorndike_box": ("thorndike", 15, {"drawing": rect(68, 212, 238, 350)}),
+    "thorndike_stamped": ("thorndike", 20, {"stamped": rect(33, 336.5, 69.5, 344.5)}),
+    "thorndike_times": ("thorndike", 22, {"times1": rect(19, 378, 258, 386.2), "times2": rect(19, 387.8, 169.5, 396.2)}),
     "r1_title": ("r1", 0, {"title": P["r1"]["title"], "rl": "via Reinforcement Learning"}),
     "r1_aha": ("r1", 8, {"quote": "Wait, wait. Wait. That's an aha moment I can flag here.",
                          "question": "Question: If",

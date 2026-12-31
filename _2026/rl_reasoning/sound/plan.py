@@ -52,6 +52,8 @@ a0_question.0 wait           pop         0
 a0_question.2 cat.-0.3       hit         0
 
 # --- act 1
+a1_box.0    ^+1.95           paper      -2
+a1_box.0    ^+2.10           ink        -2   dur=1.2
 a1_box.1    fish.            chime      -8   note=76
 a1_box.2    loop             pencil     -3   dur=0.5
 a1_box.3    scratches.       pencil      4   dur=0.55
@@ -59,11 +61,13 @@ a1_box.3    bites.           pencil      1   dur=0.28
 a1_box.3    squeezes         pencil     -1   dur=0.7
 a1_box.4    loop.+0.25       clunk       2
 a1_box.4    loop.+0.55       chime      -1
+a1_curve.0  ^+0.38           paper      -4
 a1_curve.0  back.            clunk      -6
 a1_curve.0  again.#1         clunk      -8
 a1_curve.0  again.#2         clunk     -10
 a1_curve.1  Bit              ink        -1   dur=2.0
 a1_curve.2  insight          strike      0
+a1_curve.4  ^+0.42           paper      -2
 a1_curve.4  stamped+0.15     hit         1
 a1_curve.4  stamped+0.2      pulse      -4   dur=0.8
 a1_law.1    Try              ripple      1

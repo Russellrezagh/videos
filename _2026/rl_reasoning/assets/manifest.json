@@ -2126,5 +2126,91 @@
    "licence": "arXiv non-exclusive licence; brief quotation",
    "credit": "Zhong et al., arXiv:2510.20270, 2025"
   }
+ },
+ "thorndike_box": {
+  "kind": "page",
+  "path": "assets/pages/thorndike_box.png",
+  "size": [
+   1700,
+   2804
+  ],
+  "highlights": {
+   "drawing": [
+    [
+     396,
+     1235,
+     1386,
+     2038
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Animal Intelligence: an experimental study of the associative processes in animals",
+   "creator": "Edward L. Thorndike",
+   "year": "1898",
+   "source_url": "https://archive.org/download/animalintelligen00thoruoft/animalintelligen00thoruoft.pdf#page=16",
+   "licence": "public domain; scan by the Internet Archive",
+   "credit": "Edward L. Thorndike, Animal Intelligence, 1898"
+  }
+ },
+ "thorndike_stamped": {
+  "kind": "page",
+  "path": "assets/pages/thorndike_stamped.png",
+  "size": [
+   1700,
+   2720
+  ],
+  "highlights": {
+   "stamped": [
+    [
+     192,
+     1955,
+     404,
+     2002
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Animal Intelligence: an experimental study of the associative processes in animals",
+   "creator": "Edward L. Thorndike",
+   "year": "1898",
+   "source_url": "https://archive.org/download/animalintelligen00thoruoft/animalintelligen00thoruoft.pdf#page=21",
+   "licence": "public domain; scan by the Internet Archive",
+   "credit": "Edward L. Thorndike, Animal Intelligence, 1898"
+  }
+ },
+ "thorndike_times": {
+  "kind": "page",
+  "path": "assets/pages/thorndike_times.png",
+  "size": [
+   1700,
+   2720
+  ],
+  "highlights": {
+   "times1": [
+    [
+     110,
+     2196,
+     1499,
+     2244
+    ]
+   ],
+   "times2": [
+    [
+     110,
+     2253,
+     985,
+     2302
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Animal Intelligence: an experimental study of the associative processes in animals",
+   "creator": "Edward L. Thorndike",
+   "year": "1898",
+   "source_url": "https://archive.org/download/animalintelligen00thoruoft/animalintelligen00thoruoft.pdf#page=23",
+   "licence": "public domain; scan by the Internet Archive",
+   "credit": "Edward L. Thorndike, Animal Intelligence, 1898"
+  }
  }
 }

@@ -1,15 +1,29 @@
 from shots.cast import *
 
 # Thorndike's cat 12 in box A: seconds to escape, trial by trial (Animal Intelligence)
+PAGE_PT = 292.6                                         # width of a page of the 1898 monograph, in PDF points
 CAT12 = [160, 30, 90, 60, 15, 28, 20, 30, 22, 11, 15, 20, 12, 10, 14, 10, 8, 8, 5, 10, 8, 6, 6, 7]
+
+
+def clipping(f, cam, key, box, x, y, w, rot=0.0, z=0.0, hl=None, a=1.0):
+    """A piece cut out of a real page. box is in PDF points; hl = {highlight name: progress}, as in f.page."""
+    m = f.manifest[key]; u = m["size"][0] / PAGE_PT; x0, y0, x1, y1 = (v * u for v in box); k = w / (x1 - x0); h = (y1 - y0) * k; img = mip_image(ROOT / m["path"]); q = img.width() / m["size"][0]
+    if a <= 0: return
+    with f.card(cam, x, y, w, h, z, rot, (255, 255, 255), a, .35) as c:
+        pt = skia.Paint(AntiAlias=True); pt.setAlphaf(clamp(a)); c.drawImageRect(img, skia.Rect(x0 * q, y0 * q, x1 * q, y1 * q), skia.Rect(-w / 2, -h / 2, w / 2, h / 2), LIN, pt)
+        for name, p in (hl or {}).items():
+            for bx0, by0, bx1, by1 in m["highlights"][name]:
+                if clamp(p) > 0: X0, X1, Y0, Y1 = (bx0 - x0) * k - w / 2 - 5, (bx1 - x0) * k - w / 2 + 5, (by0 - y0) * k - h / 2 - 3, (by1 - y0) * k - h / 2 + 3; c.drawPath(skpath(np.array([(X0, Y0 + 1), (lerp(X0, X1, clamp(p)), Y0), (lerp(X0, X1, clamp(p)), Y1), (X0 + 1, Y1 - 1)]), True), skia.Paint(AntiAlias=True, Color=rgba((255, 158, 40), .72 * a), BlendMode=skia.BlendMode.kMultiply))
+    f.credit(m["provenance"]["credit"])
 
 
 @shot
 def a1_box(f):
+    old = f.t < 3.0                                     # first his own drawing, then ours
     pull = f.cue("loop.", 4) - .1; drop = pull + .35; fx, fy = 330, 470; look = f.at(1) - .2
     A, Bc, C, E = Cam(0, 40, 1.0, tilt=64, roll=-1.5, yaw=-16, cy=130), Cam(200, 330, 1.2, tilt=60, roll=1.5, yaw=-10, cy=90), Cam(70, 60, 1.62, tilt=66, yaw=-5, cy=330), Cam(20, 240, 1.08, tilt=60, yaw=-14, roll=-1, cy=130)
     cam = f.cam((-.5, A), (look, replace(A, zoom=1.08, yaw=-12)), (look + 1.1, Bc), (f.at(2) - .1, replace(Bc, zoom=1.17)), (f.at(2) + 1.2, C), (f.at(3), replace(C, zoom=1.42, yaw=-9)), (f.at(3) + 1.2, replace(A, zoom=1.3, yaw=-14, cy=190)), (pull - .3, replace(A, zoom=1.5, yaw=-11, cy=250)), (pull + 1.2, E), (f.dur, replace(E, zoom=1.03, yaw=-17)))
-    p = f.p(.1, 2.0, clamp); door = ss(0, 1, (f.t - drop) / .55); door = door + .05 * math.sin((f.t - drop - .55) * 22) * math.exp(-max(0, f.t - drop - .55) * 6) * (f.t > drop + .55)
+    p = f.p(2.0, 1.5, clamp); door = ss(0, 1, (f.t - drop) / .55); door = door + .05 * math.sin((f.t - drop - .55) * 22) * math.exp(-max(0, f.t - drop - .55) * 6) * (f.t > drop + .55)
     lp = ss(0, 1, (f.t - pull) / .25) * (1 - .5 * ss(0, 1, (f.t - pull - .4) / .5))
     with f.sheet(cam):
         f.pulse(0, 190, drop + .3, 80, 1300, 1.8, ORANGE, 30, .5)
@@ -26,15 +40,18 @@ def a1_box(f):
         q = ss(s3 - .1, s3 + .3, t) * (1 - ss(pull - .6, pull - .3, t)); x += q * (96 + 6 * math.sin(t * 9)); st = max(st, .5 * q)
     r = ss(pull - .5, pull - .05, t) * (1 - ss(drop + .3, drop + .7, t)); x = lerp(x, 34, r); st = max(st, r); paw = max(paw, r)
     go = ss(drop + .7, drop + 2.0, t); x = lerp(x, 40, go); y = go * 330
-    if t > .9:
-        with f.sheet(cam): f.fill(P_arc(x + 40, y + 24, 105, ry=36), (10, 12, 20), .2 * ss(.9, 1.4, t), 12)
+    if t > 2.7:
+        with f.sheet(cam): f.fill(P_arc(x + 40, y + 24, 105, ry=36), (10, 12, 20), .2 * ss(2.7, 3.2, t), 12)
         def draw():
-            with f.upright(cam, x, y + 10): cat(f, .92, paw, hd, st, tail=t * 3, a=ss(.9, 1.4, t), blink=(t % 3.1) < .1, flip=flip)
+            with f.upright(cam, x, y + 10): cat(f, .92, paw, hd, st, tail=t * 3, a=ss(2.7, 3.2, t), blink=(t % 3.1) < .1, flip=flip)
         if y < 190: draw()
     crate(f, cam, p=p, door=door, part="front", loop=lp)
-    if t > .9 and y >= 190: draw()
+    if t > 2.7 and y >= 190: draw()
+    if old:
+        u = ease_in(clamp((t - 1.95) / .75), 2); c1 = f.cam((0, Cam(0, 30, 1.0, tilt=20, roll=-4)), (2.0, Cam(0, 0, 1.1, tilt=11, roll=-1)), (3.0, Cam(0, 0, 1.12, tilt=11, roll=0)))
+        clipping(f, c1, "thorndike_box", (31, 156, 279, 352), 0, 40 - 1700 * u, 930, -1.5 + 9 * u, 6 + 260 * u)
     if f.t < look + .6:
-        with f.fade(1 - ss(look, look + .5, f.t)): f.text("New York, 1898", W / 2, 420, 84, INK, p=f.p(.5, 1.0))
+        with f.fade(1 - ss(look, look + .5, f.t)): f.text("New York, 1898", W / 2, 330, 84, INK, p=f.p(2.5, .9))
     a = f.p(f.at(2) + .5, .6) * (1 - ss(f.at(3) - .1, f.at(3) + .3, f.t))
     if a > 0:
         lx, ly, _ = cam.pt(110, -30, 150); f.text("the loop", lx + 150, ly - 40, 60, BLUE, "it", "l", p=a, halo=.8); f.arrow(lx + 140, ly - 52, lx + 60, ly - 10, BLUE, 4, a)
@@ -45,7 +62,7 @@ def a1_box(f):
 def a1_curve(f):
     x0, y0, w, h = -400, 330, 800, 760; fade_t = f.at(2) - .3; paths = f.at(3) - .4
     X = lambda i: x0 + 40 + (w - 60) * i / 23; Y = lambda s: y0 - h * s / 170
-    f.credit("sketch after Edward L. Thorndike, 1898")
+    f.credit("Edward L. Thorndike, Animal Intelligence, 1898: cat 12 in box A")
     cam = f.cam((0, Cam(-60, 30, 1.12, tilt=10, roll=-3)), (f.at(1), Cam(0, 40, 1.0, tilt=7, roll=-1.5)), (paths, Cam(20, 40, 1.03, tilt=6, roll=1)), (paths + 1.2, Cam(0, -1140, 1.0, tilt=16, roll=1.5)), (f.dur, Cam(0, -1150, 1.14, tilt=12, roll=-1)))
     with f.sheet(cam):
         f.ink(P_line(x0, y0, x0, y0 - h - 40), INK, 4.5, f.p(.1, .7)); f.ink(P_line(x0, y0, x0 + w + 10, y0), INK, 4.5, f.p(.2, .8))
@@ -72,7 +89,13 @@ def a1_curve(f):
                 else:
                     al = 1 - .82 * fadeout; f.ink(P, (120, 124, 132), 5 - 2.4 * fadeout, g, al, wob=.6, seed=i); f.text(nm, tx, ty - 26 - dyy, 46, INK, p=g, a=al)
             f.dot(0, -830, 18, INK, f.p(paths, .3)); f.pulse(420 / 3, -1590, st + .15, 20, 700, 1.6, ORANGE)
-    f.dof(420, 1400, 5, 5)
+    # his own numbers, marked as each one is plotted, then his own sentence, landing as it is spoken
+    if f.t < paths + 1.2:
+        d = ease_in(1 - f.p(.05, .45, clamp), 2); clipping(f, cam, "thorndike_times", (12, 357.2, 264, 398.5), 0, -640, 900, 1.2, 4 + 420 * d, {"times1": n / 14, "times2": (n - 14) / 10}, 1 - d)
+    b4 = f.at(4) + .15
+    if f.t > b4:
+        d = ease_in(1 - f.p(b4, .38, clamp), 2); clipping(f, cam, "thorndike_stamped", (14, 315, 268, 347), 0, -1830, 880, -1.6, 4 + 420 * d, {"stamped": f.p(st - .15, .45, clamp)}, 1 - d)
+    f.dof(200, 1400, 5, 5)
 
 
 @shot

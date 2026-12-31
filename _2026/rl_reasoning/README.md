@@ -36,4 +36,5 @@ The voice is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0
 ## What is real and what is drawn
 
 - Pages and highlights are scans of the real papers, credited on screen. The accuracy, answer-length and "wait" curves in act 5 are traced from DeepSeek's own figures by `assets/trace_curves.py`.
-- Drawn as illustrations, not data: Thorndike's learning curve (only its start and end are supported by sources), the o1 scaling plots, the landscapes, the probabilities for 17 × 24, and the point pattern in the unit-distance shot.
+- Thorndike's learning curve is his own data for cat 12 in box A, and the box, the times and the "stamped in" sentence are clippings from the 1898 monograph (public domain, Internet Archive).
+- Drawn as illustrations, not data: the o1 scaling plots, the landscapes, the probabilities for 17 × 24, and the point pattern in the unit-distance shot.

@@ -7,7 +7,7 @@ render.py film [--jobs 4] [--scale 1]                       -> render/film_silen
 render.py mux                                           -> render/stamped_in.mp4 (picture + sound/build/mix.wav, refuses if lengths differ)
 render.py times                                             -> table of shot timings
 """
-import argparse, hashlib, inspect, os, subprocess, sys, time
+import argparse, hashlib, inspect, json, os, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -55,8 +55,10 @@ def segment(args):
 def key(i, S):
     """Changes when anything the segment depends on changes: engine, its module, its neighbours, its timing."""
     TL = timeline(); h = hashlib.md5(str(S).encode()); reg = load_shots()
-    for f in ("engine/core.py", "film.py", "assets/manifest.json", "assets/r1_curves.json", "shots/cast.py"):
+    for f in ("engine/core.py", "film.py", "assets/r1_curves.json", "shots/cast.py"):
         p = HERE / f; h.update(p.read_bytes() if p.exists() else b"")
+    near = "".join(inspect.getsource(sys.modules[reg[TL.shots[k].shot.id].__module__]) for k in (i - 1, i, i + 1) if 0 <= k < len(TL.shots) and TL.shots[k].shot.id in reg)
+    pages = json.loads((HERE / "assets/manifest.json").read_text()); h.update(json.dumps({k: v for k, v in pages.items() if k in near}, sort_keys=True).encode())   # only the scans these shots name
     for k in (i - 1, i, i + 1):
         if 0 <= k < len(TL.shots):
             s = TL.shots[k]; fn = reg.get(s.shot.id); h.update(repr((s.shot, [(b.start - TL.shots[i].start, b.words) for b in s.beats], s.duration, round(s.start * FPS))).encode())
