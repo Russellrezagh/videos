@@ -35,6 +35,7 @@ def save(arr, path):
 def when(spec):
     sid, _, w = spec.partition("@"); s = find(sid)
     if not w: return (s.start + s.end) / 2
+    if w.endswith('%'): return s.start + s.duration * float(w[:-1]) / 100
     try: return s.start + float(w)
     except ValueError: return s.start + s.cue(w) + .35
 
@@ -59,6 +60,7 @@ def key(i, S):
         p = HERE / f; h.update(p.read_bytes() if p.exists() else b"")
     near = "".join(inspect.getsource(sys.modules[reg[TL.shots[k].shot.id].__module__]) for k in (i - 1, i, i + 1) if 0 <= k < len(TL.shots) and TL.shots[k].shot.id in reg)
     pages = json.loads((HERE / "assets/manifest.json").read_text()); h.update(json.dumps({k: v for k, v in pages.items() if k in near}, sort_keys=True).encode())   # only the scans these shots name
+    if "mathkit" in near: h.update((HERE / "shots/mathkit.py").read_bytes() + (HERE / "maths.py").read_bytes())
     for k in (i - 1, i, i + 1):
         if 0 <= k < len(TL.shots):
             s = TL.shots[k]; fn = reg.get(s.shot.id); h.update(repr((s.shot, [(b.start - TL.shots[i].start, b.words) for b in s.beats], s.duration, round(s.start * FPS))).encode())

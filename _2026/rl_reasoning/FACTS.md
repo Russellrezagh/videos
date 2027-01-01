@@ -158,3 +158,134 @@ Do not say this model was trained the way R1 was. The paper calls it only "an in
 
 - The boat's score against people, on openai.com.
 - Turing 1948, Samuel 1959 and Williams 1992 were not opened. Their quotes come from search results.
+
+---
+
+## E. Extended cut
+
+Read on 1 January 2027, in the PDFs. "p" is the PDF page. Nothing on your list was flatly wrong. One line of the draft script is (E10), and seven points need careful wording, so they come first.
+
+### E0. Say these carefully
+
+| Topic | Safe wording | Why |
+|---|---|---|
+| RLVR | Tulu 3 **gave it the name** | "a novel method we call Reinforcement Learning with Verifiable Rewards (RLVR)" (2411.15124 v1 p1, stamped 22 Nov 2024). The idea is older: the paper itself relates it to STaR and TRICE (v5 p50). I found no earlier use of the name, which is not proof. |
+| R1 cold start | "a few thousand examples" | The paper never gives an exact count, only "thousands" (v1 p9, v2 p6). |
+| Clip range | "0.2 is the usual value" | R1's first RL stage used a GRPO clip ratio of **10**, not 0.2 (2501.12948 v2 p7). DAPO raised only the upper side, to 0.28. |
+| GSPO and Qwen3 | "helped the later Qwen3 models" | "we have successfully applied GSPO to the RL training of the latest Qwen3 models" (p5, July 2025). The first Qwen3, April 2025, "employed GRPO" (2505.09388 p10). |
+| DeepSeekMath-V2 gold | "gold-level, by DeepSeek's own experts" | The proofs were not graded by the olympiad (p8). |
+| Hiding thoughts | "it still cheats, and now it hides it" | The penalised agent cheats *less* than the baseline. Do not say the penalty made it cheat more. |
+| PPO's full loss | "often written with a value term and an entropy bonus" | The robot runs in the paper used neither a shared network nor an entropy bonus (1707.06347 p6). |
+
+### E1. Foundations of the maths
+
+- **Bradley and Terry, 1952: CONFIRMED [PDF, as a reference].** "Rank analysis of incomplete block designs: I. the method of paired comparisons", Biometrika 39(3/4), 324–345 (DPO's reference 5, 2305.18290 p11). The 1952 paper itself was not opened. Zermelo had the same model in the 1920s [search: Wikipedia, encyclopediaofmath.org].
+- **PPO clip: CONFIRMED [PDF]** 1707.06347 v2 p3. L = E[min(r·A, clip(r, 1−ε, 1+ε)·A)], "where epsilon is a hyperparameter, say, ε = 0.2". The min makes it "a lower bound (i.e., a pessimistic bound)". In their table, no clipping scores −0.39 and ε = 0.2 is best at 0.82.
+- **PPO full loss: CONFIRMED [PDF]** p5, eq. 9. E[L_clip − c1·(V − V_target)² + c2·S]. It is *maximised*, hence the signs.
+- **TRPO: CONFIRMED [PDF]** 1502.05477 v5 p3, eq. 9. η(new) ≥ L(new) − C·max KL(old, new), with C = 4εγ/(1−γ)². Here ε is the largest advantage, **not** PPO's ε. Improving the bound is "guaranteed to generate a monotonically improving sequence of policies". With that C "the step sizes would be very small", so in practice they cap KL at δ (eq. 11).
+- **GAE: CONFIRMED [PDF]** 1506.02438 v6 p5, eq. 16. A = Σ (γλ)^l · δ(t+l), with δ(t) = r(t) + γV(s(t+1)) − V(s(t)).
+  - λ = 0: just δ(t). Low variance, but biased unless V is right.
+  - λ = 1: all later rewards minus V(s(t)). No bias from V, but "it has high variance due to the sum of terms".
+  - In between it "makes a compromise between bias and variance". Their best λ was 0.92 to 0.99 (p9).
+
+### E2. Gao's law
+
+- **CONFIRMED [PDF]** 2210.10760 p2. d = sqrt(KL(π ‖ π_init)).
+  - **Reinforcement learning: R(d) = d(α − β log d).** This is the form you gave me.
+  - **Best-of-n: R(d) = d(α − β d).**
+- The peak follows by calculus (mine, not quoted): log d = α/β − 1 for RL, and d = α/(2β) for best-of-n.
+- Footnote: the RL form "likely does not hold near the origin, as it has infinite slope there". Do not zoom in on d = 0.
+- A KL penalty "does not correspond to a measurable improvement in the gold RM score–KL_RL frontier". In their set-up it acts like stopping early.
+
+### E3. DPO
+
+- **CONFIRMED [PDF]** 2305.18290 v3 p4.
+  - Eq. 4: π*(y|x) = π_ref(y|x)·exp(r/β) / Z(x). Eq. 5, turned round: r = β log(π*/π_ref) + β log Z(x).
+  - Z depends on the question only, and Bradley-Terry uses only a difference of rewards, so "the partition function cancels".
+  - Eq. 7: loss = −E log σ(β log π(win)/π_ref(win) − β log π(lose)/π_ref(lose)).
+  - "Your Language Model is Secretly a Reward Model" is the subtitle (p1).
+
+### E4. Step-by-step judges
+
+- **Let's Verify: CONFIRMED [PDF]** 2305.20050 v1. "800K step-level labels across 75K solutions to 12K problems" (p4). Best-of-1860: process **78.2**, outcome **72.4**, majority **69.6** (p7).
+  - It is "a representative subset of the MATH test set" (p2), and the two training sets are "not directly comparable" (p7).
+  - No RL: "We do not attempt to improve the generator with reinforcement learning" (p3). The judge only picks the best answer.
+- **Math-Shepherd: CONFIRMED [PDF]** 2312.08935 v3 p4–6. A 'completer' finishes the problem N times from a step (N = 8 in the runs, 3 in the figure). Hard label: 1 if any try is right. Soft label: the share that are right (2 of 3 in the figure).
+- **Why R1 dropped process judges: CONFIRMED [PDF]** v1 p15. Three reasons: "it is challenging to explicitly define a fine-grain step in general reasoning"; "determining whether the current intermediate step is correct is a challenging task"; "once a model-based PRM is introduced, it inevitably leads to reward hacking". It adds that this "does not imply that these approaches are incapable".
+
+### E5. Judges that write, and judges of judges
+
+- **Generative Verifiers: CONFIRMED [PDF]** 2408.15240 v3. Ask a model "Is the answer correct (Yes/No)?" and use the probability of "Yes" as the score (p5). The other version writes out its check first, then averages several. GSM8K 73% → 93.4% with best-of-N (p1, p3).
+- **Rubrics as Rewards: CONFIRMED [PDF], right source.** 2507.17746 v2. Each prompt has its own checklist. Reward = weighted share of items met (p3). Up to 31% better on HealthBench, in relative terms (p1).
+- **DeepSeekMath-V2: CONFIRMED [PDF]** 2511.22570 v1, 27 November 2025.
+  - Verifier: scores a proof 0, 0.5 or 1, and is paid for matching the experts' score (p3).
+  - The hole: it can be paid in full "while hallucinating non-existent issues" (p3).
+  - Meta-verifier: "assesses whether issues identified by the verifier indeed exist" (p3). Quality of the analyses went from 0.85 to 0.96 (p4).
+  - Generator: writes the proof and a review of it. Reward = 0.76 × proof + 0.24 × honesty of the review (p5). "Faithful acknowledgment of errors is rewarded over false claims of correctness."
+  - All three are trained with RL ("a dedicated meta-verifier using RL", p4). At the end one model both writes and checks (p8).
+  - Results (p8): IMO 2025, 5 of 6 problems; Putnam 2024, 118 of 120, where the best person scored 90.
+
+### E6. Repairs to GRPO
+
+- **DAPO: CONFIRMED [PDF]** 2503.14476 v2. Four fixes (p2): Clip-Higher, Dynamic Sampling, Token-Level Policy Gradient Loss, Overlong Reward Shaping.
+  - ε_low = **0.2**, ε_high = **0.28** (p8). Why: at 0.2, a word with probability 0.01 can only reach 0.012 (p4).
+  - Dynamic sampling: a group that is all right or all wrong has zero advantage, so it is replaced (p5).
+  - AIME 2024, adding one fix at a time: 30, 36, 38, 41, 42, **50**. R1-Zero's method on the same size of model: 47 (p9).
+- **Dr. GRPO: CONFIRMED [PDF]** 2503.20783 v2 p6. Dividing by length makes long wrong answers cheap, "causing the policy to prefer lengthier responses among incorrect ones". Dividing by std gives extra weight to questions that are too easy or too hard. The fix removes both divisions.
+- **GSPO: CONFIRMED [PDF]** 2507.18071 v2 p3, eq. 7. Ratio = (π(y|x)/π_old(y|x))^(1/length), the geometric mean of the word ratios. Whole answers are clipped, not words: "the unit of optimization objective should match the unit of reward". Its clip range is about 0.0003 to 0.0004 (p4).
+
+### E7. Pipeline, tools, hidden thoughts
+
+- **R1 pipeline: CONFIRMED [PDF]** v1 p9–11. Cold start (thousands) → RL with a language-consistency reward → rejection sampling, about 600k reasoning samples plus about 200k others, two epochs of fine-tuning on V3-Base → final RL for helpfulness and harmlessness.
+- **Search-R1: CONFIRMED [PDF]** 2503.09516 v5 p4. "we introduce loss masking for retrieved tokens, ensuring the policy gradient objective is computed only over LLM-generated tokens". With the mask 0.431 on average, without 0.343 (p9).
+- **Obfuscation: CONFIRMED [PDF]** 2503.11926 v1 p8. "However, the agent trained with CoT pressure still learns to hack at a significant rate, and even more worrying, the CoT monitor's recall falls to near zero, indicating that the agent has learned to hide its intent within its CoT." Their advice: pay a "monitorability tax" and do not optimise the thoughts directly (p1).
+
+### E8. What is newest in the methods
+
+- **DeepSeek-V4, April 2026: CONFIRMED [PDF]** 2606.19348 v1.
+  - Experts are trained one subject at a time with GRPO. Then the mixed RL stage "was entirely replaced by On-Policy Distillation" (p28): the student writes the answer, the experts say how they would have weighed each word. Loss = Σ w · KL(student ‖ expert) (p32).
+  - For hard-to-check tasks: "we dispense with these conventional scalar-based reward models" (p29–30). "the actor network natively functions as the GRM": the model is its own judge, and the judge is trained with RL too.
+- **DeepSeek-V3.2: CONFIRMED [PDF]** 2512.02556 p6. Rules for reasoning and agents; "a generative reward model where each prompt has its own rubrics" for the rest.
+- On-policy distillation is a busy topic in late 2026 [search, abstracts only], for example "Verifiable On-Policy Distillation" (2611.30325).
+
+### E9. Timeline of reasoning models
+
+Every date below has at least two sources, seen in **search results**, not opened. o1 and R1 are in section B.
+
+| Date | Model | Why it matters | Sources |
+|---|---|---|---|
+| 12 Sep 2024 | OpenAI o1 | The first of these models | section B |
+| 20 Jan 2025 | DeepSeek-R1 | The open recipe | section B |
+| 24 Feb 2025 | Claude 3.7 Sonnet | Quick or long thinking in one model | anthropic.com/news/claude-3-7-sonnet, techcrunch.com |
+| 25 Mar 2025 | Gemini 2.5 Pro | Google's thinking model | blog.google, techcrunch.com |
+| 16 Apr 2025 | o3 and o4-mini | Uses tools while it thinks | techcrunch.com, axios.com, siliconangle.com |
+| Apr 2025 | Qwen3 | Open, thinking on or off. 28 or 29 April, so give the month | techcrunch.com, press release |
+| 19 and 21 Jul 2025 | IMO gold, 35 of 42 | OpenAI (own graders), then Gemini Deep Think (**officially graded**) | deepmind.google, axios.com, simonwillison.net |
+| 7 Aug 2025 | GPT-5 | A router picks how long to think | techcrunch.com, constellationr.com |
+| 6 Nov 2025 | Kimi K2 Thinking | Open. 200 to 300 tool calls in a row | simonwillison.net, siliconangle.com, kimi.com |
+| 18 Nov 2025 | Gemini 3 Pro | Deep Think mode followed on 4 December | blog.google, 9to5google.com, infoq.com |
+| 1 Dec 2025 | DeepSeek-V3.2 | Thinks inside tool use | api-docs.deepseek.com, gigazine.net |
+| 24 Apr 2026 | DeepSeek-V4 (preview) | The model is its own judge | api-docs.deepseek.com, techcrunch.com, bloomberg.com |
+| 9 Jun 2026 | Claude Fable 5 | | platform.claude.com, techcrunch.com |
+| Mid-Jul 2026 | Kimi K3 | Open, 2.8 trillion parameters. Sources say 16 or 17 July | rthk.hk, thenextweb.com, dawn.com |
+| 24 Jul 2026 | Claude Opus 5 | | anthropic.com, axios.com, techcrunch.com |
+| 3 Sep 2026 | GPT-6 Astra | | axios.com, aljazeera.com |
+| 30 Sep 2026 | Gemini 4 Argon (unveiled) | **UNCERTAIN** release date, one site also gives another name | axios.com, khaleejtimes.com |
+
+- **Ten for the film:** o1, R1, Claude 3.7 Sonnet, o3, IMO gold, GPT-5, Kimi K2 Thinking, DeepSeek-V3.2, DeepSeek-V4, GPT-6 Astra.
+- Only the open models say how they were trained. Do not say which algorithm the closed ones used.
+- Leave out: perfect 2026 olympiad scores (company claims) and point releases with one weak source.
+
+### E10. Read against the draft script (1 January, before the shots)
+
+I read the new lines in script.py. The maths and the numbers agree with the papers, and `python maths.py` passes. These lines need a small change:
+
+| Shot | Line | Problem | Suggestion |
+|---|---|---|---|
+| a6_gspo | "used it to train their third generation" | **Wrong as written.** The first Qwen3 used GRPO (2505.09388 p10). GSPO came with the July 2025 updates | "and used it on their newest Qwen3 models." |
+| a5_rollout | "let the model finish the problem eight times" | A second model, the 'completer', does it (2312.08935 p6) | "let **a** model finish the problem eight times" |
+| a6_recipe | "Only good ones are kept, and it copies those" | They go back to the raw V3-Base and fine-tune that on about 800k samples (v1 p11) | "Only good ones are kept, and the raw model learns from those." |
+| a7_models | "reach gold medal scores at the maths Olympiad" | OpenAI did not enter. It sat the same problems, graded by its own judges | "reach gold medal scores on the maths Olympiad's problems" |
+| a4_rmmath | "The maths is from 1952" | Zermelo had it in the 1920s | Fine as shorthand. Stricter: "The maths was written up in 1952." |
+
+Checked and right as written: a5_prm (78 and 72), a5_rollout's "DeepSeek tried it, and left it out", a6_recipe's last round (preference rewards only in the last 400 of 1,700 steps, v2 p8), a6_cracks, a6_genver ("trains all three"), a7_hide.

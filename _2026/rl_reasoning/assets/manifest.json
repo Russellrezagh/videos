@@ -2212,5 +2212,1445 @@
    "licence": "public domain; scan by the Internet Archive",
    "credit": "Edward L. Thorndike, Animal Intelligence, 1898"
   }
+ },
+ "gao_law": {
+  "kind": "page",
+  "path": "assets/pages/gao_law.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "law_rl": [
+    [
+     661,
+     614,
+     1036,
+     669
+    ]
+   ],
+   "law_bon": [
+    [
+     672,
+     483,
+     1025,
+     536
+    ]
+   ],
+   "kl_penalty": [
+    [
+     396,
+     1351,
+     1237,
+     1380
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Scaling Laws for Reward Model Overoptimization",
+   "creator": "Leo Gao, John Schulman, Jacob Hilton (OpenAI)",
+   "year": "2022",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2210/2210.10760v1.pdf#page=2",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Gao, Schulman & Hilton, arXiv:2210.10760, 2022"
+  }
+ },
+ "trpo_bound": {
+  "kind": "page",
+  "path": "assets/pages/trpo_bound.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "theorem": [
+    [
+     258,
+     719,
+     703,
+     850
+    ]
+   ],
+   "bound": [
+    [
+     289,
+     1272,
+     669,
+     1392
+    ]
+   ],
+   "monotonic": [
+    [
+     679,
+     1561,
+     807,
+     1590
+    ],
+    [
+     151,
+     1592,
+     807,
+     1622
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Trust Region Policy Optimization",
+   "creator": "John Schulman, Sergey Levine, Philipp Moritz, Michael Jordan, Pieter Abbeel (Berkeley)",
+   "year": "2015",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1502/1502.05477v5.pdf#page=3",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Schulman et al., arXiv:1502.05477, 2015"
+  }
+ },
+ "trpo_title": {
+  "kind": "page",
+  "path": "assets/pages/trpo_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     539,
+     248,
+     1119,
+     291
+    ]
+   ],
+   "monotonic": [
+    [
+     314,
+     719,
+     743,
+     749
+    ],
+    [
+     206,
+     751,
+     268,
+     781
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Trust Region Policy Optimization",
+   "creator": "John Schulman, Sergey Levine, Philipp Moritz, Michael Jordan, Pieter Abbeel (Berkeley)",
+   "year": "2015",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1502/1502.05477v5.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Schulman et al., arXiv:1502.05477, 2015"
+  }
+ },
+ "ppo_full": {
+  "kind": "page",
+  "path": "assets/pages/ppo_full.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "objective": [
+    [
+     417,
+     534,
+     1251,
+     594
+    ]
+   ],
+   "gae": [
+    [
+     525,
+     1040,
+     1171,
+     1134
+    ]
+   ],
+   "algorithm": [
+    [
+     197,
+     1325,
+     1505,
+     1685
+    ]
+   ],
+   "entropy": [
+    [
+     1408,
+     382,
+     1504,
+     414
+    ],
+    [
+     196,
+     419,
+     876,
+     451
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Proximal Policy Optimization Algorithms",
+   "creator": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov (OpenAI)",
+   "year": "2017",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1707/1707.06347v2.pdf#page=5",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Schulman et al., arXiv:1707.06347, 2017"
+  }
+ },
+ "gae_title": {
+  "kind": "page",
+  "path": "assets/pages/gae_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     295,
+     222,
+     1405,
+     273
+    ],
+    [
+     295,
+     277,
+     1142,
+     329
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+   "creator": "John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, Pieter Abbeel (Berkeley)",
+   "year": "2015",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1506/1506.02438v6.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Schulman et al., arXiv:1506.02438, 2015"
+  }
+ },
+ "gae_formula": {
+  "kind": "page",
+  "path": "assets/pages/gae_formula.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "definition": [
+    [
+     383,
+     306,
+     1319,
+     675
+    ]
+   ],
+   "sum": [
+    [
+     508,
+     581,
+     703,
+     675
+    ]
+   ],
+   "lambda0": [
+    [
+     514,
+     897,
+     1192,
+     944
+    ]
+   ],
+   "lambda1": [
+    [
+     514,
+     944,
+     1142,
+     1033
+    ]
+   ],
+   "high_variance": [
+    [
+     958,
+     1052,
+     1403,
+     1082
+    ],
+    [
+     297,
+     1083,
+     365,
+     1113
+    ]
+   ],
+   "compromise": [
+    [
+     1062,
+     1113,
+     1403,
+     1143
+    ],
+    [
+     297,
+     1144,
+     495,
+     1174
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+   "creator": "John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, Pieter Abbeel (Berkeley)",
+   "year": "2015",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/1506/1506.02438v6.pdf#page=5",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Schulman et al., arXiv:1506.02438, 2015"
+  }
+ },
+ "dpo_secret": {
+  "kind": "page",
+  "path": "assets/pages/dpo_secret.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     520,
+     276,
+     1172,
+     327
+    ],
+    [
+     329,
+     331,
+     1369,
+     383
+    ]
+   ],
+   "secretly": [
+    [
+     329,
+     331,
+     1369,
+     383
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+   "creator": "Rafael Rafailov et al. (Stanford)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.18290v3.pdf#page=1",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Rafailov et al., arXiv:2305.18290, 2023"
+  }
+ },
+ "dpo_cancel": {
+  "kind": "page",
+  "path": "assets/pages/dpo_cancel.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "optimal": [
+    [
+     589,
+     981,
+     1119,
+     1064
+    ]
+   ],
+   "reward": [
+    [
+     617,
+     1286,
+     1086,
+     1369
+    ]
+   ],
+   "preference": [
+    [
+     494,
+     1569,
+     1203,
+     1672
+    ]
+   ],
+   "loss": [
+    [
+     364,
+     1853,
+     1322,
+     1942
+    ]
+   ],
+   "cancels": [
+    [
+     917,
+     1468,
+     1257,
+     1498
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+   "creator": "Rafael Rafailov et al. (Stanford)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.18290v3.pdf#page=4",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Rafailov et al., arXiv:2305.18290, 2023"
+  }
+ },
+ "prm_result": {
+  "kind": "page",
+  "path": "assets/pages/prm_result.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "table": [
+    [
+     469,
+     342,
+     1231,
+     417
+    ]
+   ],
+   "figure3": [
+    [
+     453,
+     431,
+     1231,
+     950
+    ]
+   ],
+   "finding": [
+    [
+     953,
+     1739,
+     1330,
+     1769
+    ],
+    [
+     368,
+     1773,
+     1330,
+     1803
+    ],
+    [
+     368,
+     1806,
+     481,
+     1836
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Let's Verify Step by Step",
+   "creator": "Hunter Lightman et al. (OpenAI)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.20050v1.pdf#page=7",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Lightman et al., arXiv:2305.20050, 2023"
+  }
+ },
+ "prm_labels": {
+  "kind": "page",
+  "path": "assets/pages/prm_labels.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "screen": [
+    [
+     361,
+     328,
+     1333,
+     733
+    ]
+   ],
+   "labels": [
+    [
+     413,
+     1847,
+     1273,
+     1876
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Let's Verify Step by Step",
+   "creator": "Hunter Lightman et al. (OpenAI)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.20050v1.pdf#page=4",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Lightman et al., arXiv:2305.20050, 2023"
+  }
+ },
+ "mathshepherd": {
+  "kind": "page",
+  "path": "assets/pages/mathshepherd.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure2": [
+    [
+     303,
+     233,
+     1392,
+     711
+    ]
+   ],
+   "rollouts": [
+    [
+     306,
+     383,
+     1392,
+     650
+    ]
+   ],
+   "hard": [
+    [
+     669,
+     1078,
+     1033,
+     1161
+    ]
+   ],
+   "soft": [
+    [
+     700,
+     1214,
+     1003,
+     1297
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations",
+   "creator": "Peiyi Wang et al. (Peking University, DeepSeek-AI)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2312/2312.08935v3.pdf#page=5",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Wang et al., arXiv:2312.08935, 2023"
+  }
+ },
+ "mathshepherd_title": {
+  "kind": "page",
+  "path": "assets/pages/mathshepherd_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     295,
+     221,
+     1405,
+     273
+    ],
+    [
+     295,
+     277,
+     1289,
+     329
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations",
+   "creator": "Peiyi Wang et al. (Peking University, DeepSeek-AI)",
+   "year": "2023",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2312/2312.08935v3.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Wang et al., arXiv:2312.08935, 2023"
+  }
+ },
+ "genverifier": {
+  "kind": "page",
+  "path": "assets/pages/genverifier.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     166,
+     233,
+     1295,
+     296
+    ],
+    [
+     166,
+     297,
+     774,
+     360
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Generative Verifiers: Reward Modeling as Next-Token Prediction",
+   "creator": "Lunjun Zhang et al. (Google DeepMind)",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2408/2408.15240v3.pdf#page=1",
+   "licence": "© 2025 Google DeepMind, all rights reserved; brief quotation with credit",
+   "credit": "Zhang et al., arXiv:2408.15240, 2024"
+  }
+ },
+ "genverifier_figure": {
+  "kind": "page",
+  "path": "assets/pages/genverifier_figure.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure3": [
+    [
+     217,
+     208,
+     1494,
+     639
+    ]
+   ],
+   "one_token": [
+    [
+     217,
+     208,
+     1494,
+     392
+    ]
+   ],
+   "thinks": [
+    [
+     217,
+     406,
+     1494,
+     639
+    ]
+   ],
+   "question": [
+    [
+     727,
+     245,
+     1049,
+     267
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Generative Verifiers: Reward Modeling as Next-Token Prediction",
+   "creator": "Lunjun Zhang et al. (Google DeepMind)",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2408/2408.15240v3.pdf#page=3",
+   "licence": "© 2025 Google DeepMind, all rights reserved; brief quotation with credit",
+   "credit": "Zhang et al., arXiv:2408.15240, 2024"
+  }
+ },
+ "tulu_rlvr": {
+  "kind": "page",
+  "path": "assets/pages/tulu_rlvr.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "rlvr": [
+    [
+     752,
+     1180,
+     1379,
+     1210
+    ],
+    [
+     320,
+     1210,
+     633,
+     1240
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Tülu 3: Pushing Frontiers in Open Language Model Post-Training",
+   "creator": "Nathan Lambert et al. (Allen Institute for AI)",
+   "year": "2024",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2411/2411.15124v1.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Lambert et al., arXiv:2411.15124, 2024"
+  }
+ },
+ "rubrics": {
+  "kind": "page",
+  "path": "assets/pages/rubrics.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "title": [
+    [
+     135,
+     241,
+     1314,
+     318
+    ],
+    [
+     135,
+     327,
+     1360,
+     403
+    ]
+   ],
+   "beyond": [
+    [
+     734,
+     1025,
+     1560,
+     1056
+    ],
+    [
+     140,
+     1060,
+     262,
+     1091
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains",
+   "creator": "Anisha Gunjal et al. (Scale AI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2507/2507.17746v2.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Gunjal et al., arXiv:2507.17746, 2025"
+  }
+ },
+ "rubrics_figure": {
+  "kind": "page",
+  "path": "assets/pages/rubrics_figure.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "figure1": [
+    [
+     251,
+     280,
+     1516,
+     645
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains",
+   "creator": "Anisha Gunjal et al. (Scale AI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2507/2507.17746v2.pdf#page=2",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Gunjal et al., arXiv:2507.17746, 2025"
+  }
+ },
+ "searchr1_mask": {
+  "kind": "page",
+  "path": "assets/pages/searchr1_mask.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure1": [
+    [
+     300,
+     217,
+     1397,
+     683
+    ]
+   ],
+   "mask": [
+    [
+     900,
+     1463,
+     1403,
+     1493
+    ],
+    [
+     297,
+     1493,
+     1400,
+     1523
+    ]
+   ],
+   "objective": [
+    [
+     306,
+     1756,
+     1372,
+     1842
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+   "creator": "Bowen Jin et al.",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.09516v5.pdf#page=4",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Jin et al., arXiv:2503.09516, 2025"
+  }
+ },
+ "dapo_title": {
+  "kind": "page",
+  "path": "assets/pages/dapo_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     229,
+     288,
+     1471,
+     339
+    ],
+    [
+     653,
+     343,
+     1047,
+     394
+    ]
+   ],
+   "four": [
+    [
+     1045,
+     996,
+     1438,
+     1025
+    ],
+    [
+     262,
+     1029,
+     944,
+     1058
+    ]
+   ],
+   "figure1": [
+    [
+     256,
+     1428,
+     1442,
+     1906
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+   "creator": "ByteDance Seed, Tsinghua AIR",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.14476v2.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "ByteDance Seed, Tsinghua AIR, arXiv:2503.14476, 2025"
+  }
+ },
+ "dapo_table": {
+  "kind": "page",
+  "path": "assets/pages/dapo_table.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "table1": [
+    [
+     542,
+     331,
+     1144,
+     650
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+   "creator": "ByteDance Seed, Tsinghua AIR",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.14476v2.pdf#page=9",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "ByteDance Seed, Tsinghua AIR, arXiv:2503.14476, 2025"
+  }
+ },
+ "dapo_clip": {
+  "kind": "page",
+  "path": "assets/pages/dapo_clip.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "epsilons": [
+    [
+     1086,
+     1610,
+     1506,
+     1640
+    ],
+    [
+     193,
+     1643,
+     487,
+     1673
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+   "creator": "ByteDance Seed, Tsinghua AIR",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.14476v2.pdf#page=8",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "ByteDance Seed, Tsinghua AIR, arXiv:2503.14476, 2025"
+  }
+ },
+ "drgrpo_title": {
+  "kind": "page",
+  "path": "assets/pages/drgrpo_title.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "title": [
+    [
+     295,
+     224,
+     1404,
+     267
+    ]
+   ],
+   "grpo": [
+    [
+     297,
+     1169,
+     933,
+     1342
+    ]
+   ],
+   "drgrpo": [
+    [
+     297,
+     1344,
+     933,
+     1519
+    ]
+   ],
+   "graph": [
+    [
+     947,
+     1169,
+     1403,
+     1517
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+   "creator": "Zichen Liu et al. (Sea AI Lab)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.20783v2.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Liu et al., arXiv:2503.20783, 2025"
+  }
+ },
+ "drgrpo_bias": {
+  "kind": "page",
+  "path": "assets/pages/drgrpo_bias.png",
+  "size": [
+   1700,
+   2200
+  ],
+  "highlights": {
+   "figure4": [
+    [
+     294,
+     183,
+     1408,
+     336
+    ]
+   ],
+   "length": [
+    [
+     352,
+     686,
+     695,
+     715
+    ]
+   ],
+   "difficulty": [
+    [
+     352,
+     892,
+     720,
+     922
+    ]
+   ],
+   "longer": [
+    [
+     815,
+     818,
+     1403,
+     848
+    ],
+    [
+     352,
+     848,
+     621,
+     878
+    ]
+   ],
+   "code": [
+    [
+     294,
+     1578,
+     1414,
+     1872
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+   "creator": "Zichen Liu et al. (Sea AI Lab)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.20783v2.pdf#page=6",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Liu et al., arXiv:2503.20783, 2025"
+  }
+ },
+ "gspo_title": {
+  "kind": "page",
+  "path": "assets/pages/gspo_title.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "title": [
+    [
+     494,
+     199,
+     1206,
+     243
+    ]
+   ],
+   "qwen3": [
+    [
+     488,
+     834,
+     1399,
+     865
+    ],
+    [
+     301,
+     865,
+     650,
+     896
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Group Sequence Policy Optimization",
+   "creator": "Chujie Zheng et al. (Qwen Team, Alibaba)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2507/2507.18071v2.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Zheng et al., arXiv:2507.18071, 2025"
+  }
+ },
+ "gspo_ratio": {
+  "kind": "page",
+  "path": "assets/pages/gspo_ratio.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "principle": [
+    [
+     769,
+     415,
+     1501,
+     445
+    ],
+    [
+     199,
+     446,
+     330,
+     477
+    ]
+   ],
+   "objective": [
+    [
+     314,
+     1048,
+     1371,
+     1159
+    ]
+   ],
+   "ratio": [
+    [
+     434,
+     1359,
+     1262,
+     1482
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Group Sequence Policy Optimization",
+   "creator": "Chujie Zheng et al. (Qwen Team, Alibaba)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2507/2507.18071v2.pdf#page=3",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Zheng et al., arXiv:2507.18071, 2025"
+  }
+ },
+ "dsmath2": {
+  "kind": "page",
+  "path": "assets/pages/dsmath2.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "title": [
+    [
+     198,
+     329,
+     1502,
+     373
+    ]
+   ],
+   "reasoning": [
+    [
+     930,
+     1056,
+     1501,
+     1091
+    ],
+    [
+     199,
+     1098,
+     341,
+     1131
+    ]
+   ],
+   "putnam": [
+    [
+     741,
+     1589,
+     1279,
+     1623
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning",
+   "creator": "Zhihong Shao et al. (DeepSeek-AI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2511/2511.22570v1.pdf#page=1",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Shao et al., arXiv:2511.22570, 2025"
+  }
+ },
+ "dsmath2_meta": {
+  "kind": "page",
+  "path": "assets/pages/dsmath2_meta.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "hallucinating": [
+    [
+     513,
+     1865,
+     1501,
+     1898
+    ],
+    [
+     199,
+     1904,
+     656,
+     1937
+    ]
+   ],
+   "meta": [
+    [
+     600,
+     1961,
+     1501,
+     1995
+    ],
+    [
+     199,
+     2000,
+     1137,
+     2034
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning",
+   "creator": "Zhihong Shao et al. (DeepSeek-AI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2511/2511.22570v1.pdf#page=3",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Shao et al., arXiv:2511.22570, 2025"
+  }
+ },
+ "dsmath2_reward": {
+  "kind": "page",
+  "path": "assets/pages/dsmath2_reward.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "reward": [
+    [
+     614,
+     717,
+     1085,
+     814
+    ]
+   ],
+   "honest": [
+    [
+     277,
+     1004,
+     1367,
+     1037
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning",
+   "creator": "Zhihong Shao et al. (DeepSeek-AI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2511/2511.22570v1.pdf#page=5",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "Shao et al., arXiv:2511.22570, 2025"
+  }
+ },
+ "monitor_obfuscate": {
+  "kind": "page",
+  "path": "assets/pages/monitor_obfuscate.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "hide": [
+    [
+     1452,
+     1245,
+     1498,
+     1276
+    ],
+    [
+     202,
+     1279,
+     839,
+     1310
+    ]
+   ],
+   "recall": [
+    [
+     719,
+     1245,
+     1248,
+     1276
+    ]
+   ],
+   "figure4": [
+    [
+     200,
+     200,
+     1502,
+     525
+    ]
+   ],
+   "not_caught": [
+    [
+     1125,
+     200,
+     1502,
+     525
+    ]
+   ],
+   "caught": [
+    [
+     640,
+     200,
+     1068,
+     525
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+   "creator": "Bowen Baker et al. (OpenAI)",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2503/2503.11926v1.pdf#page=8",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "Baker et al., arXiv:2503.11926, 2025"
+  }
+ },
+ "r1_prm": {
+  "kind": "page",
+  "path": "assets/pages/r1_prm.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "heading": [
+    [
+     199,
+     1243,
+     617,
+     1276
+    ]
+   ],
+   "step": [
+    [
+     352,
+     1359,
+     1378,
+     1393
+    ]
+   ],
+   "correct": [
+    [
+     199,
+     1397,
+     1326,
+     1431
+    ]
+   ],
+   "hacking": [
+    [
+     576,
+     1475,
+     1501,
+     1508
+    ],
+    [
+     199,
+     1514,
+     315,
+     1547
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "creator": "DeepSeek-AI",
+   "year": "2025",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2501/2501.12948v1.pdf#page=15",
+   "licence": "arXiv non-exclusive licence; brief quotation",
+   "credit": "DeepSeek-AI, arXiv:2501.12948, 2025"
+  }
+ },
+ "dsv4_judge": {
+  "kind": "page",
+  "path": "assets/pages/dsv4_judge.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "judge": [
+    [
+     541,
+     365,
+     1238,
+     399
+    ]
+   ],
+   "rubric": [
+    [
+     483,
+     288,
+     1501,
+     322
+    ],
+    [
+     208,
+     327,
+     708,
+     360
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+   "creator": "DeepSeek-AI",
+   "year": "2026",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2606/2606.19348v1.pdf#page=30",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "DeepSeek-AI, arXiv:2606.19348, 2026"
+  }
+ },
+ "dsv4_distill": {
+  "kind": "page",
+  "path": "assets/pages/dsv4_distill.png",
+  "size": [
+   1700,
+   2404
+  ],
+  "highlights": {
+   "opd": [
+    [
+     1086,
+     1843,
+     1501,
+     1876
+    ],
+    [
+     199,
+     1881,
+     1245,
+     1915
+    ]
+   ],
+   "loss": [
+    [
+     620,
+     1971,
+     1088,
+     2085
+    ]
+   ]
+  },
+  "provenance": {
+   "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+   "creator": "DeepSeek-AI",
+   "year": "2026",
+   "source_url": "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2606/2606.19348v1.pdf#page=32",
+   "licence": "licence not checked (arxiv.org was not reachable); brief quotation with credit",
+   "credit": "DeepSeek-AI, arXiv:2606.19348, 2026"
+  }
  }
 }

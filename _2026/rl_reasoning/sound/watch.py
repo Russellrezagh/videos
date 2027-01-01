@@ -53,6 +53,30 @@ hook("page", lambda s, cam, key, *r, hl=None, a=1.0, **k: (vis(1, a) and note("P
 hook("card", lambda s, cam, x, y, w, h, *r, a=1.0, **k: note("card", ""))
 
 
+def spy_on_maths():
+    """The moving formulas of shots/mathkit.py: which Term is written when, when a line starts to change, when a box is drawn."""
+    import shots.mathkit as mk
+    eq, morph, box = mk.eq, mk.morph, mk.frame_box
+
+    def eq_(f, tex, x, y, size=60, p=1.0, a=1.0, parts=None, **k):
+        if a > 0.03:
+            for part in dict.fromkeys(g[2] for g in mk.raw(tex)):
+                if (parts or {}).get(part, p) > 0.03:
+                    note("eq", f"<{part}> of {tex[:46]}" if parts else tex[:60])
+        return eq(f, tex, x, y, size, p, a, parts, **k)
+
+    def morph_(f, A, B, u, *r, **k):
+        if 0.02 < u < 1:
+            note("MORPH", B[:60])
+        return morph(f, A, B, u, *r, **k)
+
+    def box_(f, b, col, p, *r, **k):
+        if p > 0.03:
+            note("BOX", "")
+        return box(f, b, col, p, *r, **k)
+    mk.eq, mk.morph, mk.frame_box = eq_, morph_, box_
+
+
 def place(ts, t):
     """-> '3 stamped+0.15' for a shot-local time."""
     best = None
@@ -65,6 +89,7 @@ def place(ts, t):
 
 
 def main():
+    spy_on_maths()
     reg = film.load_shots()
     for ts in film.timeline().shots:
         if not any(ts.shot.id.startswith(a) for a in sys.argv[1:]) or ts.shot.id not in reg:

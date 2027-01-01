@@ -5,7 +5,11 @@ The score: original, synthesised, quiet.  D minor leaning on D major, one five-n
            A D E F# D   "it is stamped in"        the same try, answered; only in reveal and end
 
 render([(start, end, mood), ...], total_seconds) -> stereo float32 bed at 48 kHz
-Moods: wonder history build tension night reveal reflect end silence.
+Moods: wonder history build tension night reveal reflect clock lift gather end silence.
+    lift      a few seconds of light that ends on the cue: it plays A D E F#, and the chime on the cue is the missing D
+    gather    one pedal note that gains a voice every bar, for a shot that collects everything
+The film is half an hour long, so every mood has several chord cycles, hands and versions of the theme, and the n-th time
+it comes back it takes the n-th one.
 A section stretches its bars a little so that its last bar ends exactly where the section does.
 
 The reel has no music at all, only silence and sound design. So this bed is sparse, sits ~18 dB under the voice, and
@@ -39,17 +43,26 @@ CHORDS = {
 ASK = ((0.0, 69), (1.0, 74), (1.5, 76), (2.0, 77), (3.5, 76))            # (beat, note)
 ANSWER = ((0.0, 69), (1.0, 74), (1.5, 76), (2.0, 78), (4.0, 74))
 
-#          bar s  chord cycle                       bed level dBFS
+ASKS = (ASK, ((0.0, 69), (1.0, 74), (1.5, 76), (2.0, 77), (3.5, 72)), ((0.0, 81), (1.0, 77), (1.5, 76), (2.0, 74), (3.5, 76)),
+        ((0.0, 69), (1.5, 74), (3.0, 76)))                               # the question: as it is, falling, upside down, unfinished
+
+#          bar s  chord cycles, one per return               bed level dBFS
 MOODS = {
-    "wonder":  (4.6, ("Dm9", "Bb7", "F9", "C69"), -31),
-    "history": (3.9, ("Dm9", "Gm9", "Bb7", "Asus"), -30),
-    "build":   (3.5, ("Bb7", "C69", "Dm9", "F9"), -29),
+    "wonder":  (4.6, ("Dm9 Bb7 F9 C69", "F9 C69 Gm9 Bb7", "Bb7 Dm9 C69 Gm9", "Gm9 F9 Bb7 Asus"), -31),
+    "history": (3.9, ("Dm9 Gm9 Bb7 Asus", "F9 C69 Dm9 Gm9", "Gm9 Dm9 Asus Bb7"), -30),
+    "build":   (3.5, ("Bb7 C69 Dm9 F9", "Gm9 Bb7 C69 Dm9", "F9 Gm9 Dm9 C69", "Dm9 C69 Bb7 Gm9", "Bb7 F9 C69 Gm9"), -29),
     "tension": (4.4, ("Dark",), -31),
-    "night":   (5.0, ("Dm9", "Bb7", "F9", "C69"), -26),
-    "reveal":  (4.6, ("D9", "G/D", "Bb7", "C69"), -26),
-    "reflect": (5.0, ("Bb7", "F9", "Gm9", "Asus"), -32),
-    "end":     (5.4, ("G/D", "D9"), -26),
+    "night":   (5.0, ("Dm9 Bb7 F9 C69", "Bb7 F9 Dm9 Gm9", "Gm9 Bb7 Dm9 C69"), -26),
+    "reveal":  (4.6, ("D9 G/D Bb7 C69",), -26),
+    "reflect": (5.0, ("Bb7 F9 Gm9 Asus", "Gm9 Dm9 Bb7 F9", "F9 Asus Bb7 C69"), -32),
+    "clock":   (3.8, ("Dm9 Dm9 Bb7 Bb7", "Gm9 Gm9 Dm9 C69", "F9 Dm9 Gm9 Bb7", "Bb7 Dm9 C69 C69"), -33),
+    "lift":    (99., ("D9",), -28),
+    "gather":  (4.5, ("D9 D9 G/D G/D Bb7 Bb7 C69 Asus",), -28),
+    "end":     (5.4, ("G/D D9",), -26),
 }
+# which note of the hand each pluck of a bar takes, one pattern per return; the third goes in threes
+PLUCKS = ((0, 2, 1, 3, 2, 4, 1, 3), (0, 1, 2, 4, 3, 2, 1, 2), (0, 2, 4, 1, 3, 2), (4, 2, 3, 1, 2, 0, 1, 3), (0, 3, 1, 4, 2, 3, 1, 4))
+TICKING = ((0, 3, 6), (0, 2, 3, 6), (0, 3, 5), (0, 1, 4, 6))               # eighths that sound in a bar of clock
 
 
 # -------------------------------------------------------------------------------------- instruments
@@ -156,8 +169,11 @@ class Bed:
                 self.piano(m + shift - 12, t + b * beat + 0.012, vel * 0.6, 2, 0.7)
 
 
-def compose(mood, dur, seed, last):
-    nominal, cycle, level = MOODS[mood]
+def compose(mood, dur, seed, last, turn=1):
+    """turn = how many times this mood has come round, which picks its chords, its hand and its version of the theme."""
+    nominal, cycles, level = MOODS[mood]
+    nth = lambda options: options[(turn - 1) % len(options)]
+    cycle = nth(cycles).split()
     bars = max(1, round(dur / nominal))
     bar, s = dur / bars, Bed(dur, seed)
     beat, rng = bar / 4, s.rng
@@ -174,36 +190,45 @@ def compose(mood, dur, seed, last):
         if mood == "wonder":
             s.pad(pad, t, hold, 0.040, 2.4, release, 1.1)
             for b in sorted(rng.choice([0, 1, 1.5, 2.5, 3], 2 + i % 2, replace=False)):
-                s.piano(rng.choice(hand) + 12, t + b * beat, rng.uniform(0.28, 0.46), 1, 0.9)
+                if turn % 3 == 0:                                               # far-off plucks
+                    s.play(muted(int(rng.choice(hand)) + 12), t + b * beat, rng.uniform(0.16, 0.26), 1.3)
+                else:                                                           # high drops, or pairs in the middle of the piano
+                    m = int(rng.choice(len(hand)))
+                    s.piano(hand[m] + (12 if turn % 3 == 1 else 0), t + b * beat, rng.uniform(0.28, 0.46), 1, 0.9)
+                    if turn % 3 == 2:
+                        s.piano(hand[(m + 2) % len(hand)], t + (b + 0.25) * beat, 0.26, 2, 0.9)
         elif mood == "history":
             s.pad(pad[:3], t, hold, 0.022, 2.0, release, 0.7)
             s.piano(bass + 12, t, 0.50, 3)
-            tune = i % 4 == 0 and bars > 1
+            tune = i % 4 == (0, 2, 1)[(turn - 1) % 3] and bars > 1
             for j, b in enumerate((0.5, 1, 1.5, 2, 3) if not tune else (0.5, 2.5)):
                 s.piano(hand[(j + i) % 5] - (12 if j == 0 else 0), t + b * beat, 0.30 + 0.05 * (j % 2), 2)
             if tune:
-                s.theme(ASK, t, beat, 0.55, 1)
+                s.theme(nth(ASKS), t, beat, 0.55, 1)
         elif mood == "build":
             s.pad(pad, t, hold, 0.020 + 0.016 * u, 1.6, release, 0.6 + 0.9 * u)
             s.piano(bass + 12, t, 0.42 + 0.2 * u, 2)
             s.play(thump(), t, 0.30 + 0.25 * u, 0.1)
-            for j in range(8):
-                m = hand[(0, 2, 1, 3, 2, 4, 1, 3)[j]]
-                s.play(muted(m), t + j * beat / 2 + rng.normal(0, 0.006), (0.13 + 0.14 * u) * (1.25 if j % 4 == 0 else rng.uniform(0.7, 1)), 0.45)
+            steps = nth(PLUCKS)
+            for j, k in enumerate(steps):
+                s.play(muted(hand[k] + 12 * (turn % 4 == 0)), t + j * bar / len(steps) + rng.normal(0, 0.006),
+                       (0.13 + 0.14 * u) * (1.25 if j % (len(steps) // 2) == 0 else rng.uniform(0.7, 1)), 0.45)
             if i % 4 == 2:
-                s.piano(76, t + 2 * beat, 0.42, 1), s.piano(77, t + 3 * beat, 0.42, 1)
+                a, b = nth(((76, 77), (74, 72), (69, 74), (77, 76)))
+                s.piano(a, t + 2 * beat, 0.42, 1), s.piano(b, t + 3 * beat, 0.42, 1)
         elif mood == "tension":
-            s.pad((38, 45), t, hold, 0.034, 2.5, release, 0.5, 20)
-            if i % 2:
-                s.pad((63, 69), t + beat, hold - beat, 0.011, 2.6, release, 1.3, 55)          # E flat against the D
-            s.play(thump(), t, 0.50, 0.15), s.play(thump(), t + 0.34, 0.26, 0.15)              # a heart
-            if i % 2 == 0:
-                s.piano(rng.choice((62, 63, 58)), t + 2.5 * beat, 0.36, 2, 0.9)
+            k = nth((0, 5, -4))
+            s.pad((38 + k, 45 + k), t, hold, 0.034, 2.5, release, 0.5, 20)
+            if i % 2 == turn % 2:
+                s.pad((63 + k, 69 + k), t + beat, hold - beat, 0.011, 2.6, release, 1.3, 55)  # E flat against the D
+            s.play(thump(), t, 0.50, 0.15), s.play(thump(), t + nth((0.34, 2 * beat)), 0.26, 0.15)   # a heart
+            if i % 2 != turn % 2:
+                s.piano(rng.choice((62, 63, 58)) + k, t + 2.5 * beat, 0.36, 2, 0.9)
         elif mood == "night":
             s.pad((*pad, bass + 12), t, hold, 0.060, 1.5, release, 1.5, 48)
             s.pad((bass,), t, hold, 0.045, 1.2, release, 0.5, 14)
             if i % 2 == 0:
-                s.theme(ASK, t + 0.02, beat, 0.62, 1, octave=True)
+                s.theme(ASKS[(turn - 1 + i // 2) % len(ASKS)], t + 0.02, beat, 0.62, 1, octave=turn % 2 == 1)
             else:
                 s.piano(rng.choice(hand) + 12, t + 1.5 * beat, 0.30, 1, 1.0)
         elif mood == "reveal":
@@ -222,6 +247,21 @@ def compose(mood, dur, seed, last):
                 s.theme(ASK[:3], t + beat, beat, 0.40, 1)
             else:
                 s.piano(hand[-1 - i % 2], t + 2.5 * beat, 0.32, 1, 0.8)
+        elif mood == "clock":
+            if i % 2 == 0:
+                s.pad((pad[0],), t, 2 * hold, 0.016, 2.5, release, 0.6)
+                s.piano(bass + 12, t, 0.34, 3)
+            for j, e in enumerate(nth(TICKING)):
+                s.play(muted(hand[(j * 2 + turn + (i % 4 == 3)) % 5]), t + e * beat / 2 + rng.normal(0, 0.006), 0.24 * rng.uniform(0.75, 1.05), 0.55)
+        elif mood == "lift":
+            b = min(0.75, dur * 0.23)
+            s.pad((*pad, bass + 12), 0, dur, 0.055, 0.7 * dur, release, 1.6, 44)
+            s.theme(((0, 69), (1, 74), (1.5, 76), (2, 78)), dur - 4 * b, b, 0.60, 0, octave=True)
+        elif mood == "gather":
+            s.pad((bass, 50), t, hold, 0.034, 1.8, release, 0.6, 20)
+            s.pad((57, 62, 64, 69, 74, 76)[:1 + i], t, hold, 0.030, 2.2, release, 0.8 + 0.9 * u)
+            if i % 2:
+                s.piano(bass + 12, t, 0.34, 2)
         elif mood == "end":
             s.pad((*pad, bass + 12), t, hold, 0.052, 1.8, release, 1.4, 44)
             s.piano(bass, t, 0.45, 3)
@@ -230,7 +270,7 @@ def compose(mood, dur, seed, last):
             elif i % 2 == 0:
                 s.theme(ASK[:3], t + beat, beat, 0.5, 1)
 
-    wet = reverb(s.hall, 4.2 if mood in ("night", "reveal", "end", "wonder") else 2.6, 3200, 0.42)
+    wet = reverb(s.hall, 4.2 if mood in ("night", "reveal", "end", "wonder", "lift", "gather") else 2.6, 3200, 0.42)
     x = tape(s.dry + wet, rng)
     body = x[:n(dur)]
     x *= db(level - rms_db(body))
@@ -257,9 +297,9 @@ def tape(x, rng, wow=0.0011, hiss_db=-63):
 
 def _one(job):
     """One section, cached on disk by everything that shapes it, so moving a section costs nothing."""
-    mood, dur, last, path = job
+    mood, dur, last, turn, path = job
     if not path.exists():
-        x = compose(mood, dur, seed=int(path.stem[:6], 16), last=last)
+        x = compose(mood, dur, seed=int(path.stem[:6], 16), last=last, turn=turn)
         np.save(path.with_suffix(".tmp.npy"), x)
         path.with_suffix(".tmp.npy").rename(path)
     return path
@@ -277,8 +317,8 @@ def render(sections, total, jobs=2) -> np.ndarray:
         last = (live[i + 1][0] if i + 1 < len(live) else 1e9) - z > 0.05
         turn = seen[mood] = seen.get(mood, 0) + 1                            # the same mood never plays the same notes twice
         k = hashlib.sha1(me + repr((mood, round(z - a, 1), last, turn)).encode()).hexdigest()[:14]
-        work.append((mood, round(z - a, 1), last, cache / f"{k}.npy"))
-    todo = [w for w in work if not w[3].exists()]
+        work.append((mood, round(z - a, 1), last, turn, cache / f"{k}.npy"))
+    todo = [w for w in work if not w[-1].exists()]
     if len(todo) > 1:
         with ProcessPoolExecutor(jobs) as pool:
             list(pool.map(_one, todo))
@@ -286,7 +326,7 @@ def render(sections, total, jobs=2) -> np.ndarray:
     for (a, _, _), w in zip(live, work):
         add(out, np.load(_one(w)), a)
     for old in cache.glob("*.npy"):
-        if old not in {w[3] for w in work}:
+        if old not in {w[-1] for w in work}:
             old.unlink()
     return out
 

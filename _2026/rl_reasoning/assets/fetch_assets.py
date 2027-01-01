@@ -29,6 +29,7 @@ WIDTH = 1700
 SHARP = 1.6        # stored pixels per page unit: sizes and highlights stay in WIDTH units, close-ups stay crisp
 MIRROR = "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf"
 QUOTE = "arXiv non-exclusive licence; brief quotation"
+UNSEEN = "licence not checked (arxiv.org was not reachable); brief quotation with credit"
 GOOGLE = ("arXiv non-exclusive licence; title page grants: 'Google hereby grants permission to reproduce the tables "
           "and figures in this paper solely for use in journalistic or scholarly works' (with attribution)")
 
@@ -72,6 +73,19 @@ P = {
     "thorndike": paper("animalintelligen00thoruoft", "Animal Intelligence: an experimental study of the associative processes in animals", "Edward L. Thorndike", "1898", "public domain; scan by the Internet Archive",
                        url="https://archive.org/download/animalintelligen00thoruoft/animalintelligen00thoruoft.pdf", credit="Edward L. Thorndike, Animal Intelligence, 1898"),
     "limit": paper("2504.13837v1", "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?", "Yang Yue et al. (Tsinghua)", "2025", who="Yue et al."),
+    # the extended cut
+    "trpo": paper("1502.05477v5", "Trust Region Policy Optimization", "John Schulman, Sergey Levine, Philipp Moritz, Michael Jordan, Pieter Abbeel (Berkeley)", "2015", UNSEEN, who="Schulman et al."),
+    "gae": paper("1506.02438v6", "High-Dimensional Continuous Control Using Generalized Advantage Estimation", "John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, Pieter Abbeel (Berkeley)", "2015", UNSEEN, who="Schulman et al."),
+    "shepherd": paper("2312.08935v3", "Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations", "Peiyi Wang et al. (Peking University, DeepSeek-AI)", "2023", UNSEEN, who="Wang et al."),
+    "genrm": paper("2408.15240v3", "Generative Verifiers: Reward Modeling as Next-Token Prediction", "Lunjun Zhang et al. (Google DeepMind)", "2024", "\u00a9 2025 Google DeepMind, all rights reserved; brief quotation with credit", who="Zhang et al."),
+    "tulu": paper("2411.15124v1", "T\u00fclu 3: Pushing Frontiers in Open Language Model Post-Training", "Nathan Lambert et al. (Allen Institute for AI)", "2024", UNSEEN, who="Lambert et al."),
+    "searchr1": paper("2503.09516v5", "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning", "Bowen Jin et al.", "2025", UNSEEN, who="Jin et al."),
+    "dapo": paper("2503.14476v2", "DAPO: An Open-Source LLM Reinforcement Learning System at Scale", "ByteDance Seed, Tsinghua AIR", "2025", UNSEEN),
+    "drgrpo": paper("2503.20783v2", "Understanding R1-Zero-Like Training: A Critical Perspective", "Zichen Liu et al. (Sea AI Lab)", "2025", UNSEEN, who="Liu et al."),
+    "gspo": paper("2507.18071v2", "Group Sequence Policy Optimization", "Chujie Zheng et al. (Qwen Team, Alibaba)", "2025", UNSEEN, who="Zheng et al."),
+    "rubrics": paper("2507.17746v2", "Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains", "Anisha Gunjal et al. (Scale AI)", "2025", UNSEEN, who="Gunjal et al."),
+    "dsmath2": paper("2511.22570v1", "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning", "Zhihong Shao et al. (DeepSeek-AI)", "2025", UNSEEN, who="Shao et al."),
+    "dsv4": paper("2606.19348v1", "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence", "DeepSeek-AI", "2026", UNSEEN),
 }
 
 
@@ -178,6 +192,52 @@ PAGES = {
     "limit": ("limit", 0, {"title": P["limit"]["title"],
                            "finding": "RLVR training does not, in fact, elicit fundamentally new reasoning patterns.",
                            "biasing": "RL training boosts the performance by biasing the model's output distribution toward paths that are more likely to yield rewards"}),
+    # ---- the extended cut
+    "gao_law": ("gao", 1, {"law_rl": rect(238, 221, 373, 241), "law_bon": rect(242, 174, 369, 193),
+                           "kl_penalty": "this does not correspond to a measurable improvement in the gold RM score"}),
+    "trpo_bound": ("trpo", 2, {"theorem": rect(93, 259, 253, 306), "bound": rect(104, 458, 241, 501),
+                               "monotonic": "guaranteed to generate a monotonically improving sequence of policies"}),
+    "trpo_title": ("trpo", 0, {"title": "Trust Region Policy Optimization", "monotonic": "with guaranteed monotonic improvement"}),
+    "ppo_full": ("ppo", 4, {"objective": rect(146, 187, 438, 208), "gae": rect(184, 364, 410, 397), "algorithm": rect(69, 464, 527, 590),
+                            "entropy": "adding an entropy bonus to ensure sufficient exploration"}),
+    "gae_title": ("gae", 0, {"title": P["gae"]["title"]}),
+    "gae_formula": ("gae", 4, {"definition": rect(138, 110, 475, 243), "sum": rect(183, 209, 253, 243), "lambda0": rect(185, 323, 429, 340), "lambda1": rect(185, 340, 411, 372),
+                               "high_variance": "it has high variance due to the sum of terms", "compromise": "makes a compromise between bias and variance"}),
+    "dpo_secret": ("dpo", 0, {"title": P["dpo"]["title"], "secretly": "Your Language Model is Secretly a Reward Model"}),
+    "dpo_cancel": ("dpo", 3, {"optimal": rect(212, 353, 403, 383), "reward": rect(222, 463, 391, 493), "preference": rect(178, 565, 433, 602), "loss": rect(131, 667, 476, 699),
+                              "cancels": "the partition function cancels"}),
+    "prm_result": ("verify", 6, {"table": rect(169, 123, 443, 150), "figure3": rect(163, 155, 443, 342),
+                                 "finding": "Not only does the PRM reach higher performance for all values of N, but the performance gap widens as N increases."}),
+    "prm_labels": ("verify", 3, {"screen": rect(130, 118, 480, 264), "labels": "contains 800K step-level labels across 75K solutions to 12K problems"}),
+    "mathshepherd": ("shepherd", 4, {"figure2": rect(109, 84, 501, 256), "rollouts": rect(110, 138, 501, 234), "hard": rect(241, 388, 372, 418), "soft": rect(252, 437, 361, 467)}),
+    "mathshepherd_title": ("shepherd", 0, {"title": P["shepherd"]["title"]}),
+    "genverifier": ("genrm", 0, {"title": P["genrm"]["title"]}),
+    "genverifier_figure": ("genrm", 2, {"figure3": rect(78, 75, 538, 230), "one_token": rect(78, 75, 538, 141), "thinks": rect(78, 146, 538, 230),
+                                        "question": "Is the answer correct (Yes/No)?"}),
+    "tulu_rlvr": ("tulu", 0, {"rlvr": "a novel method we call Reinforcement Learning with Verifiable Rewards (RLVR)"}),
+    "rubrics": ("rubrics", 0, {"title": P["rubrics"]["title"], "beyond": "extends RLVR beyond verifiable domains by using rubric-based feedback"}),
+    "rubrics_figure": ("rubrics", 1, {"figure1": rect(88, 98, 531, 226)}),
+    "searchr1_mask": ("searchr1", 3, {"figure1": rect(108, 78, 503, 246), "mask": "we introduce loss masking for retrieved tokens, ensuring the policy gradient objective is computed only over LLM-generated tokens",
+                                      "objective": rect(110, 632, 494, 663)}),
+    "dapo_title": ("dapo", 0, {"title": P["dapo"]["title"], "four": "we introduce four key techniques of our algorithm that make large-scale LLM RL a success", "figure1": rect(92, 514, 519, 686)}),
+    "dapo_table": ("dapo", 8, {"table1": rect(195, 119, 412, 234)}),
+    "dapo_clip": ("dapo", 7, {"epsilons": "we set the clipping parameter \u03b5low to 0.2 and \u03b5high to 0.28"}),
+    "drgrpo_title": ("drgrpo", 0, {"title": P["drgrpo"]["title"], "grpo": rect(107, 421, 336, 483), "drgrpo": rect(107, 484, 336, 547), "graph": rect(341, 421, 505, 546)}),
+    "drgrpo_bias": ("drgrpo", 5, {"figure4": rect(106, 66, 507, 121), "length": "Response-level length bias", "difficulty": "Question-level difficulty bias",
+                                  "longer": "causing the policy to prefer lengthier responses among incorrect ones", "code": rect(106, 568, 509, 674)}),
+    "gspo_title": ("gspo", 0, {"title": P["gspo"]["title"], "qwen3": "These merits of GSPO have contributed to the remarkable improvements in the latest Qwen3 models."}),
+    "gspo_ratio": ("gspo", 2, {"principle": "the unit of optimization objective should match the unit of reward", "objective": rect(110, 367, 480, 406), "ratio": rect(152, 476, 442, 519)}),
+    "dsmath2": ("dsmath2", 0, {"title": P["dsmath2"]["title"], "reasoning": "correct answers don't guarantee correct reasoning", "putnam": "a near-perfect 118/120 on Putnam 2024"}),
+    "dsmath2_meta": ("dsmath2", 2, {"hallucinating": "the verifier can receive full reward by predicting the correct scores while hallucinating non-existent issues",
+                                    "meta": "we introduce meta-verification: a secondary evaluation process that assesses whether issues identified by the verifier indeed exist"}),
+    "dsmath2_reward": ("dsmath2", 4, {"reward": rect(215, 251, 380, 285), "honest": "Faithful acknowledgment of errors is rewarded over false claims of correctness."}),
+    "monitor_obfuscate": ("monitor", 7, {"hide": "the agent has learned to hide its intent within its CoT", "recall": "the CoT monitor's recall falls to near zero",
+                                         "figure4": rect(70, 70, 526, 184), "not_caught": rect(394, 70, 526, 184), "caught": rect(224, 70, 374, 184)}),
+    "r1_prm": ("r1", 14, {"heading": "Process Reward Model (PRM)", "step": "it is challenging to explicitly define a fine-grain step in general reasoning",
+                          "correct": "determining whether the current intermediate step is correct is a challenging task",
+                          "hacking": "once a model-based PRM is introduced, it inevitably leads to reward hacking"}),
+    "dsv4_judge": ("dsv4", 29, {"judge": "the actor network natively functions as the GRM", "rubric": "we curate rubric-guided RL data and employ a Generative Reward Model (GRM) to evaluate policy trajectories"}),
+    "dsv4_distill": ("dsv4", 31, {"opd": "having the student learn from the output distributions of teacher models on its own generated trajectories", "loss": rect(217, 690, 381, 730)}),
 }
 
 
