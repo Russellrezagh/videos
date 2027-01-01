@@ -160,7 +160,7 @@ def a3_zero(f):
             for i, v in enumerate(pr): f.fill(P_rect(x + 3, y - 40, x + 800 * v - 3, y + 22), (BLUE, (96, 130, 222), (160, 180, 232))[i], a); f.text(f"{v:.2f}", x + 400 * v, y + 8, 42, WHITE, a=a * ss(.08, .14, v)); x += 800 * v
             f.ink(P_poly([(-400, y - 66), (-400, y - 56), (400, y - 56), (400, y - 66)], 10), GREEN, 4, f.p(one, .7)); f.text("always 1", 290, y - 78, 48, GREEN, p=f.p(one + .1, .5), halo=1)
     f.dof(200, 1440, 4, 5)
-    drift(f, [c_("R", "R"), "-\\," + c_("b", "b"), c_("E", r"\mathbb{E}"), c_("g", r"\nabla\log") + c_("pi", r"\pi"), "-\\," + c_("b", "b"), r"\class{S}{\sum}"], t[1], (W / 2, 400), 9, cols={"S": INK})
+    drift(f, [c_("R", "R"), "-\\," + c_("b", "b"), c_("E", r"\mathbb{E}"), c_("g", r"\nabla\log") + c_("pi", r"\pi"), "-\\," + c_("b", "b"), r"\class{S}{\sum}"], t[1] - .35, (W / 2, 400), 9, cols={"S": INK})
     big(f, "is that allowed?", 420, f.cue("allowed") - .2, t[1] - .25, 112, RED)
 
 
