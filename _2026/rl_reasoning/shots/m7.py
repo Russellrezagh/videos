@@ -68,4 +68,5 @@ def a7_map(f):
             if q <= 0: continue
             hot = 1 - f.p(T0[i + 1] if i < 6 else 1e9, .5); f.fill(P_rect(-460, y - 62, -460 + 920 * q, y + 30), c, .10 * hot); f.text(n, -445, y + 6, 66, c, align="l", p=f.p(T0[i] + .5, .6), a=lerp(.75, 1, max(hot, fin))); w = raw(tx); s = fit(tx, 58, 520); w = (max(v[4].right() for v in w) - min(v[4].left() for v in w)) * s / 1000; eq(f, tx, lerp(-40, 448 - w / 2, q), lerp(YE, y + 2, q), lerp(78, s, q), a=clamp(q * 2) * lerp(.75, 1, max(hot, fin)), cols=K); f.ink(P_line(-450, y + 36, 450, y + 36), GREY, 2, q, .4, wob=.2)
     f.dof(170, 1440, 4, 5)
+    drift(f, ["~REINFORCE", "~baseline", "~GAE", "~PPO", "~KL", "~DPO", "~GRPO", "~copying", "~verifier"], dr - .9, (W / 2, 540), 4, cols={"~REINFORCE": ORANGE, "~baseline": ORANGE, "~GAE": GREEN, "~copying": RED, "~KL": RED, "~verifier": GREEN})
     big(f, "everything, on one page", 330, -.2, dr - 1.1, 88, INK)

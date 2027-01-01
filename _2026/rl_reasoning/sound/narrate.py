@@ -54,6 +54,8 @@ MASTER = 4                     # bump to redo mastering (not synthesis) for ever
 LEXICON: dict[str, str] = {
     "Erdős": "ˈɛːdɪʃ",
     "Sedol": "sˈAdɒl",
+    "Qwen": "kwˈɛn",
+    "Qwen3": "kwˈɛnθɹˈiː",
 }
 
 # caption -> how it is performed, with the marks described above. Ignored where the Beat has its own `say`.

@@ -20,6 +20,7 @@ def a3_sum(f):
             for i in range(10):
                 if i < k: x = -405 + i * 90; f.ink(P_rect(x - 36, 120, x + 36, 180), BLUE, 3.5, f.p(f.cue("ten", 5) + i * .26 - .1, .3), wob=.5, seed=i)
     f.dof(200, 1420, 4, 5)
+    drift(f, [c_("J", "J"), r"\class{S}{\sum}", r"\nabla", c_("pi", r"\pi"), c_("R", "R"), c_("g", r"\log"), c_("E", r"\mathbb{E}"), c_("pi", r"\theta"), "y"], t1 + .1, (W / 2, 420), 3, cols={"S": INK})
     big(f, "where does it come from?", 420, -.2, t1 - .3, 88, INK); big(f, "let's prove it", 560, f.cue("prove") - .1, t1 - .3, 112, GREEN)
     big(f, "stuck", 1300, f.cue("stuck.", 4) - .1, t5 - .3, 120, RED)
 
@@ -87,7 +88,7 @@ def a3_goal(f):
         for i, x in enumerate(X3):
             f.text(NAMES3[i], x, 200, 74, INK, p=f.p(t[1] + i * .15, .5)); r = f.p(w + .1 + i * .12, .5, overshoot)
             if r > .02: f.dot(x, 272, 42 * r, ORANGE if i == 2 else (190, 192, 196)); f.math("01"[i == 2], x, 290, 50, WHITE, a=clamp(r))
-    sc = [f.p(t[1] + .1 + i * .15, .8, overshoot) for i in range(3)]; columns(f, cam, X3, [max(1, P[i] * HT * sc[i]) for i in range(3)], [BLUE if i == 2 else PALE for i in range(3)])
+    sc = [f.p(t[1] + .1 + i * .15, .8, overshoot) for i in range(3)]; columns(f, cam, X3, [max(1, P[i] * HT * sc[i] + (64 + 48 * math.sin(f.t * 2.6 + i * 1.5)) * f.p(-.1, .6) * (1 - clamp(sc[i]))) for i in range(3)], [BLUE if i == 2 else PALE for i in range(3)])
     for i, x in enumerate(X3):
         if sc[i] > .6: px, py, _ = cam.pt(x, -30, P[i] * HT); f.text(f"{P[i]:.2f}", px, py - 22, 52, BLUE, a=ss(.6, 1, sc[i]))
     f.dof(430, 1440, 4, 5)
@@ -107,7 +108,7 @@ DS = r"\frac{\partial\log\pi_a}{\partial z_j}\;=\;" + c_("o", r"\mathbf{1}_{[j=a
 @shot
 def a3_slope(f):
     t = [f.at(i) for i in range(6)]; sp, mn, nd, one, oth, sec, end = f.cue("splits", 1), f.cue("minus", 1), f.cue("Nudge", 2), f.cue("first", 3), f.cue("Otherwise,", 3), f.cue("second", 4), f.cue("one,", 5) - .2; K = {"o": ORANGE, "minus": INK}
-    cam = f.cam((0, Cam(0, -260, 1.16, tilt=16, roll=-3)), (t[1], Cam(0, -260, 1.08, tilt=12, roll=-1)), (t[2], Cam(0, -230, 1.05, tilt=9, roll=0)), (one, Cam(-50, -130, 1.1, tilt=8, roll=1)), (sec + .3, Cam(40, -130, 1.1, tilt=8, roll=-1)), (end, Cam(0, -90, 1.0, tilt=8, roll=0)), (f.dur, Cam(0, -90, 1.05, tilt=6, roll=1)))
+    cam = f.cam((0, Cam(0, -260, 1.16, tilt=16, roll=-3)), (t[1], Cam(0, -260, 1.08, tilt=12, roll=-1)), (t[2], Cam(0, -230, 1.05, tilt=9, roll=0)), (one, Cam(-50, -130, 1.1, tilt=8, roll=1)), (sec + .3, Cam(40, -130, 1.1, tilt=8, roll=-1)), (end, Cam(0, -25, 1.0, tilt=8, roll=0)), (f.dur, Cam(0, -20, 1.03, tilt=6, roll=1)))
     zs = MA.Z0.copy(); wig = f.between(nd, sec) * math.sin((f.t - nd) * 4.2) * .22; zs[1] += wig; pr = MA.softmax(zs)
     with f.sheet(cam):
         g = 1 - f.p(t[1] - .2, .5) * .0; yy = lerp(-420, -690, f.p(t[1] - .3, .9, ease_io))
@@ -121,7 +122,7 @@ def a3_slope(f):
         if f.t > sec - .2:
             a = 1 - f.p(end, .5) * .65; f.arrow(xb + 60, -195, xb + 40, -62, BLUE, 4, f.p(sec, .5), 16, a); q = f.p(sec + .35, .8); morph(f, r"\frac{e^{\,z_j}}{\sum_k e^{\,z_k}}", r"\frac{e^{\,z_j}}{\sum_k e^{\,z_k}}\;=\;" + c_("pi", r"\pi_j"), clamp((f.t - f.cue("odds.", 4) + .3) / .6), xb - 40, 56, 66, xb - 40, 56, 66, a) if q >= 1 else f.math(r"\frac{e^{\,z_j}}{\sum_k e^{\,z_k}}", xb - 40, 56, 66, INK, p=q, a=a); f.text("that word's odds", xb - 40, 170, 40, BLUE, p=f.on("odds.", .5, 4), a=a)
         if f.t > end - .6:
-            eq(f, DS, 0, 340, 84, f.p(end - .5, 1.0), cols=K); b = (-400, 272, 400, 382); frame_box(f, b, BLUE, f.p(end + .7, .8), 26, 5)
+            eq(f, DS, 0, 330, 78, f.p(end - .5, 1.0), cols=K); e = extent(DS, fit(DS, 78)); b = (-(e[1] - e[0]) / 2, 238, (e[1] - e[0]) / 2, 392); frame_box(f, b, BLUE, f.p(end + .7, .8), 18, 5)
     f.dof(200, 1440, 4, 5)
 
 
@@ -141,6 +142,7 @@ def a3_copy(f):
             b = part_box((F1, F2)[k], "psi", 0, y + 170, 58); frame_box(f, b, ORANGE, f.p(one - .25 + k * .2, .5), 20, 5)
         if f.t > t[3]: f.pulse((part_box(F1, "psi", 0, -390, 58)[0]), -410, one, 40, 600, 1.3, ORANGE)
     f.dof(200, 1440, 4, 5)
+    drift(f, ["~the", "~cat", "~pulled", "~the", r"\class{A}{\uparrow}", "~loop", r"\class{A}{\uparrow}"], t[1], (W / 2, 560), 6, (830, 1260), cols={"~the": INK, "~cat": INK, "~pulled": INK, "~loop": BLUE})
     big(f, "you've met this", 560, .0, t[1] - .25, 110, INK); big(f, "push before", 690, .35, t[1] - .25, 110, ORANGE)
 
 
@@ -158,6 +160,7 @@ def a3_zero(f):
             for i, v in enumerate(pr): f.fill(P_rect(x + 3, y - 40, x + 800 * v - 3, y + 22), (BLUE, (96, 130, 222), (160, 180, 232))[i], a); f.text(f"{v:.2f}", x + 400 * v, y + 8, 42, WHITE, a=a * ss(.08, .14, v)); x += 800 * v
             f.ink(P_poly([(-400, y - 66), (-400, y - 56), (400, y - 56), (400, y - 66)], 10), GREEN, 4, f.p(one, .7)); f.text("always 1", 290, y - 78, 48, GREEN, p=f.p(one + .1, .5), halo=1)
     f.dof(200, 1440, 4, 5)
+    drift(f, [c_("R", "R"), "-\\," + c_("b", "b"), c_("E", r"\mathbb{E}"), c_("g", r"\nabla\log") + c_("pi", r"\pi"), "-\\," + c_("b", "b"), r"\class{S}{\sum}"], t[1], (W / 2, 400), 9, cols={"S": INK})
     big(f, "is that allowed?", 420, f.cue("allowed") - .2, t[1] - .25, 112, RED)
 
 
@@ -251,7 +254,7 @@ def a3_gae(f):
     with f.sheet(cam):
         f.ink(P_line(-460, base, 460, base), INK, 4, f.p(-.2, .7))
         for i, x in enumerate(X):
-            p = f.p(.0 + i * .07, .4); c = ORANGE if D[i] > 0 else RED; h = max(abs(D[i]), .02) * K * (1 if D[i] > 0 else -1) * p; on = w[i] if f.t > t[1] else 1
+            p = f.p(.0 + i * .07, .4); c = ORANGE if D[i] > 0 else RED; h = max(abs(D[i]), .02) * K * (1 if D[i] > 0 else -1) * p; on = lerp(1, w[i], f.p(t[1] - .1, .8, ease_io))
             f.fill(P_rect(x - 32, base - h, x + 32, base), c, .18); f.fill(P_rect(x - 32, base - h * on, x + 32, base), c, 1); f.math(r"\delta_{t%s}" % (f"+{i}" if i else ""), x, base + (54 if h > 0 else 54 - h), 40, c, a=p * lerp(.35, 1, on))
     f.dof(330, 1440, 4, 5)
     TEL = [r"A_t\;=\;" + c_("d", r"\delta_t"), r"A_t\;=\;" + c_("d", r"\delta_t") + "+" + c_("d1", r"\delta_{t+1}") + "+" + c_("d2", r"\delta_{t+2}") + r"+\cdots"]

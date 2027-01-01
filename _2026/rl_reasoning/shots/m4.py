@@ -18,7 +18,8 @@ def a4_rmmath(f):
     with f.sheet(cam):
         if f.t > t[2] - .3:
             for i, (s, c, v) in enumerate((("the one people picked", ORANGE, "r_w"), ("the one they didn't", GREY, "r_l"))):
-                p = f.p(t[2] + .1 + i * .25, .5); y = 330 + i * 120; o = 1 - f.p(sq - .1, .4); scrawl(f, -420, y, 340, 31 + i, p, INK, 3, .55 * o); f.math(v, -10, y + 12, 84, c, p=p, a=o); f.text(s, 420, y + 10, 38, c, align="r", p=p, a=o)
+                p = f.p(t[2] + .1 + i * .25, .5); y = 330 + i * 120; o = 1 - f.p(sq - .1, .4); scrawl(f, -420, y, 340, 31 + i, p, INK, 3, .55 * o); f.math(v, -10, y + 12, 84, c, p=p, a=o); f.text(s, 420, y + 10, 38, c, align="r", p=p, a=o); v = (2.4, 1.4)[i] * f.p(t[2] + .5 + i * .3, .9) + .05 * math.sin(f.t * 2.6 + i * 2); f.fill(P_rect(-420, y + 36, -420 + max(v, 0) * 170, y + 56), c, o)
+            if f.t > sub_ + .2: u = f.p(sub_ + .3, .7); f.fill(P_rect(-420 + 1.4 * 170, 486, -420 + 1.4 * 170 + 170 * u, 506), ORANGE, .45 * (1 - f.p(sq - .1, .4))); f.text("the gap", -420 + 1.4 * 170 + 190, 508, 44, ORANGE, align="l", p=f.p(sub_ + .7, .5), a=1 - f.p(sq - .1, .4))
             f.ink(P_line(210, 380, 400, 380), INK, 3, 0)
         if f.t > sq - .3:
             A.frame(f, f.p(sq - .2, .8), "", "chance a person agrees", ycol=GREEN); f.text("gap in score", 0, 1210, 46, ORANGE, p=f.p(sq + .2, .5)); f.ink(P_line(*A.pt(-4, .5), *A.pt(4, .5)), GREY, 2, f.p(sq, .6), .4, dash=(10, 12)); f.ink(P_line(*A.pt(0, 0), *A.pt(0, 1)), GREY, 2, f.p(sq, .6), .4, dash=(10, 12)); A.plot(f, sg, GREEN, 9, f.p(sq + .1, 1.2))
@@ -78,6 +79,7 @@ def a4_clip(f):
     FULL = r"\class{L}{L}\;-\;c_1\,\class{V}{(V-R)^2}\;+\;c_2\,\class{H}{H[\pi]}"
     if f.t < full: fo = {"min": f.between(mi - .5, gd - .1)} if mi - .5 < f.t < gd else None; eq(f, CL, W / 2, 330, 84, parts={"L": f.p(t[1] - .2, .4), "": f.p(t[1] - .2, .4), "E": f.p(t[1], .5), "r": f.p(rat - .1, .4), "A": f.p(ad - .2, .4), "clip": f.p(be + .3, .9), "A2": f.p(be + .9, .4), "min": f.p(mi - .5, .5)}, cols=K, focus=fo)
     else: morph(f, CL, FULL, clamp((f.t - full) / .9), W / 2, 330, 84, W / 2, 330, 88, cols=K); f.text("the critic's error", 500, 405, 42, GREEN, p=f.on("critic,", .6, 7)); f.text("stay curious", 880, 405, 42, BLUE, p=f.on("curious,", .6, 7, lead=.5))
+    drift(f, [c_("r", "r"), c_("A", "A"), c_("clip", r"\mathrm{clip}"), c_("min", r"\min"), c_("clip", "1.2"), c_("V", "V"), c_("beta", r"\varepsilon"), c_("clip", "0.8"), c_("H", "H")], t[1] - .1, (W / 2, 330), 5)
     big(f, "PPO, piece by piece", 340, -.1, t[1] - .3, 96, BLUE); s = f.between(be - .1, mi - .5); f.text("between 0.8 and 1.2, never outside", W / 2, 430, 46, BLUE, p=f.p(be + .9, .7), a=s); big(f, "whichever is smaller", 430, mi - .1, gd - .1, 62, RED); big(f, "a pessimist", 412, f.cue("pessimist.", 6) - .2, full - .1, 66, RED)
     if f.t < gd:                                        # the ratio on its rail, between the fences
         a = 1 - f.p(gd - .3, .3); v = 1 + .33 * math.sin((f.t - t[1]) * 1.25); u = lambda r: lerp(170, 910, (r - .5) / 1.1); p = f.p(t[1] + .2, .7); f.ink(P_line(170, 860, 910, 860), INK, 4, p, a); cl = v if f.t < be + .6 else clamp(v, .8, 1.2)
@@ -123,6 +125,8 @@ def a4_tilt(f):
         if k1 > 0 and i % 1 == 0: r0 = ref[i] * sc; f.ink3(cam, [(X[i] - 15, 72, r0), (X[i] + 15, 72, r0)], WHITE, 2.4, 1, .55 * k1, wob=0)
     with f.sheet(cam):
         P = np.c_[X, 320 - 130 * rew]; f.ink(P, L_ORANGE, 6, f.p(mu - .2, 1.0), wob=.2); f.text("the score", 440, 385, 54, L_ORANGE, align="r", p=f.p(mu, .6)); f.text("every possible answer", -460, 385, 44, WHITE, align="l", p=f.p(old, .7), a=.8)
+    if f.t < old + 1.2:                                 # where it should end up, before we know how to get there
+        G = ref * np.exp(rew / .55); G = G / G.sum() * sc; q = f.p(.0, 2.6, smooth); g3 = [(x, 40, h) for x, h in zip(X, G)]; f.ink3(cam, g3, L_GREEN, 7, q, 1 - f.p(old, .9), wob=.3); e = g3[min(n - 1, int(q * (n - 1)))]; px, py, _ = cam.pt(*e); f.dot(px, py, 13, L_GREEN, 1 - f.p(old, .9)); f.pulse(px, py, 2.4, 20, 420, 1.3, L_GREEN)
     f.dof(430, 1440, 4, 5)
     T1 = c_("ref", r"\pi_{\mathrm{ref}}(y)"); T2 = T1 + r"\;" + c_("R", r"e^{\,r(y)/\beta}"); T3 = c_("pi", r"\pi^{*}(y)") + r"\;=\;\frac{" + c_("one", "1") + "}{" + c_("Z", "Z") + r"}\," + T2
     flow(f, [(old, T1), (mu, T2), (sh + .1, T3)], W / 2, 350, 104, d=.9, cols={"ref": WHITE}, focus={"Z": f.between(cant - .3, f.dur + 2)} if f.t > cant - .2 else None)
@@ -153,4 +157,5 @@ def a4_dpomath(f):
         if f.t > pu: morph(f, DF, LD, clamp((f.t - pu - .1) / 1.1), 0, -80, 80, 0, 170, 80, cols=K); b = (-448, 92, 448, 248); frame_box(f, b, BLUE, f.p(end, .9), 22, 6); f.pulse(0, 170, end + .2, 200, 1100, 1.7, BLUE)
         f.text("direct preference optimisation", 0, 332, 54, BLUE, p=f.p(end + .4, .9))
     f.dof(200, 1440, 4, 5)
+    drift(f, [c_("pi", r"\pi^{*}"), c_("R", "r"), c_("ref", r"\pi_{\mathrm{ref}}"), c_("beta", r"\beta"), r"\log", c_("Z", "Z")], t[1], (W / 2, 560), 8, cols=K)
     big(f, "a lovely trick", 480, -.1, t[1] - .25, 120, ORANGE); big(f, "every policy is secretly a reward model", 940, se - .5, im - .3, 60, ORANGE)

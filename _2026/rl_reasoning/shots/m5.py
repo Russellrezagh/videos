@@ -15,14 +15,14 @@ def a5_verifier(f):
     t = [f.at(i) for i in range(6)]; Y = (-560, 0, 560); half, pt5, code, tests, lean, every, ver, trick, still = f.cue("half,", 1), f.cue("zero", 1), t[2], f.cue("tests.", 2), t[3], f.cue("every", 3), f.cue("RL", 4), f.cue("tricked.", 5), f.cue("still", 5)
     cam = f.cam((0, Cam(0, 0, .8, tilt=20, roll=-3)), (t[1] - .1, Cam(0, -500, 1.06, tilt=13, roll=-2, cy=-180)), (t[2] - .2, Cam(0, -490, 1.1, tilt=10, roll=-1, cy=-180)), (t[2] + .6, Cam(0, 60, 1.08, tilt=10, roll=1, cy=-180)), (t[3] - .1, Cam(0, 65, 1.1, tilt=10, roll=1, cy=-180)), (t[3] + .6, Cam(0, 620, 1.08, tilt=10, roll=-1, cy=-180)), (t[4] - .1, Cam(0, 625, 1.1, tilt=10, roll=-1, cy=-180)), (t[4] + .9, Cam(0, 90, .63, tilt=10, roll=0)), (trick - .5, Cam(0, 90, .64, tilt=9)), (trick + .4, Cam(20, 60, 1.06, tilt=8, roll=1, cy=-120)), (f.dur, Cam(20, 60, 1.12, tilt=6, roll=-1, cy=-120)))
     with f.sheet(cam):
-        on = [f.p(-.2, .6), f.p(t[2] - .2, .5), f.p(t[3] - .2, .5) * (1 - f.p(trick - .5, .4))]
+        on = [f.p(-.2, .6) * (1 - f.p(trick - .5, .4)), f.p(t[2] - .2, .5), f.p(t[3] - .2, .5) * (1 - f.p(trick - .5, .4))]
         for i, (nm, y) in enumerate(zip(("maths", "code", "proof"), Y)): o = on[i] if i < 2 else min(1, on[i]); f.text(nm, -430, y - 190, 78, GREEN, align="l", p=f.p(-.1 + i * .2, .6), a=max(o, 0) if f.t > t[1] - .3 else 1); f.ink(P_line(-430, y - 160, 430, y - 160), GREEN, 4, f.p(.1 + i * .2, .8), max(o, 0) if f.t > t[1] - .3 else 1)
     for i, y in enumerate(Y):
         if on[i] > 0:
             with f.card(cam, -70, y + 40, 700, 340, 6, (-1.2, .9, -.6)[i], (252, 252, 249), on[i]) as c: pass
     with f.sheet(cam, 6):
         y = Y[0]                                          # maths: the same number, however it is written
-        scrawl(f, -380, y - 60, 560, 11, f.p(t[1], 1.0), INK, 3, .3); scrawl(f, -380, y - 10, 480, 12, f.p(t[1] + .3, 1.0), INK, 3, .3); f.math(r"\frac{1}{2}", -240, y + 120, 92, BLUE, p=f.p(half - .1, .5)); f.ink(P_rect(-310, y + 34, -170, y + 190), BLUE, 5, f.p(half - .9, .7)); f.math("=", -70, y + 124, 84, GREEN, p=f.p(pt5 - .1, .4)); f.math("0.5", 90, y + 124, 92, INK, p=f.p(pt5, .5)); gate(f, 370, y + 40, 1, f.p(pt5 + .7, .45))
+        scrawl(f, -380, y - 60, 560, 11, f.p(t[1], 1.0), INK, 3, .3 * on[0]); scrawl(f, -380, y - 10, 480, 12, f.p(t[1] + .3, 1.0), INK, 3, .3 * on[0]); f.math(r"\frac{1}{2}", -240, y + 120, 92, BLUE, p=f.p(half - .1, .5), a=on[0]); f.ink(P_rect(-310, y + 34, -170, y + 190), BLUE, 5, f.p(half - .9, .7), on[0]); f.math("=", -70, y + 124, 84, GREEN, p=f.p(pt5 - .1, .4), a=on[0]); f.math("0.5", 90, y + 124, 92, INK, p=f.p(pt5, .5), a=on[0]); gate(f, 370, y + 40, 1, f.p(pt5 + .7, .45) * on[0])
         y = Y[1]                                          # code: three tests, or the same test quietly emptied
         bad = f.p(trick - .1, .5); L = ["def solve(a, b):", "    return a * b", "", "assert solve(17, 24) == 408"]
         for i, s in enumerate(L): f.typed(s, -385, y - 70 + i * 50, 34, INK if i < 3 else BLUE, n=len(s) * f.p(code + i * .3, .5, clamp), a=1 if i < 3 or bad < .2 else 1 - bad)
@@ -85,7 +85,7 @@ def a5_prm(f):
         if f.t > t[3] - .2:
             for i, (v, nm, c) in enumerate(((72.4, "marking the end", PALE), (78.2, "marking every step", GREEN))):
                 x = -210 + i * 420; h = (v - 60) * 30 * f.p(t[3] + .5 + i * .35, .9); f.fill(P_rect(x - 110, 4190 - h, x + 110, 4190), c); f.text(f"{v:.1f}%", x, 4190 - h - 34, 92, c if i else INK, p=f.p((f.cue("72.", 3), n78)[i] - .2, .5)); f.text(nm, x, 4252, 48, INK, p=f.p(t[3] + .6 + i * .3, .6))
-            f.ink(P_line(-400, 4190, 400, 4190), INK, 4.5, f.p(t[3] + .2, .7)); f.text("axis starts at 60%", 400, 3585, 34, GREY, align="r", p=f.p(t[3] + 1, .6)); f.text("maths problems solved, best of 1,860 tries", 0, 3520, 44, GREY, p=f.p(t[3] + .7, .8))
+            f.ink(P_line(-400, 4190, 400, 4190), INK, 4.5, f.p(t[3] + .2, .7)); f.text("axis starts at 60%", 400, 3478, 34, GREY, align="r", p=f.p(t[3] + 1, .6)); f.text("maths problems solved, best of 1,860 tries", 0, 3420, 44, GREY, p=f.p(t[3] + .7, .8))
     f.dof(260, 1440, 5, 5)
     big(f, "process reward model", 330, prm - .1, pg - .2, 84, ORANGE)
     if f.t > t[3]: f.credit(f.manifest["prm_result"]["provenance"]["credit"])
@@ -140,7 +140,7 @@ def a5_edge(f):
         A.frame(f, f.p(-.2, .8), "", "how much it learns", ycol=ORANGE); f.text("always wrong", A.x0, 98, 44, RED, align="l", p=f.p(.3, .5)); f.text("always right", 400, 98, 44, GREEN, align="r", p=f.p(.4, .5)); C = A.curve(fn); f.fill(np.vstack([C, [A.pt(1, 0), A.pt(0, 0)]]), ORANGE, .10 * f.p(.4, .8)); f.ink(C, ORANGE, 9, f.p(.1, 1.2), wob=.3)
         x, y = A.pt(v, fn(v)); f.ink(P_line(x, A.y0, x, y), ORANGE, 4, 1, .7, dash=(10, 10), wob=.1); f.dot(x, y, 22, INK); g = fn(v) * 4; f.pulse(x, y, t[3] + 1.5, 30, 500, 1.3, GREEN)
         for i in range(8):                             # the group of eight, and its pushes
-            q = clamp(n - i + .0) if v > .05 else 0; q = 1 if q > .5 else 0; px = -350 + i * 100; c = GREEN if q else RED; sd = max(math.sqrt(max(v * (1 - v), 0)), .05); L = clamp(abs(q - v) / sd * 1.0, 0, 1.3) * 62 * min(1, g * 3.5); f.dot(px, 215, 25, c, f.p(.3 + i * .05, .3))
+            q = clamp(n - i + .0) if v > .05 else 0; q = 1 if q > .5 else 0; px = -350 + i * 100; c = GREEN if q else RED; sd = max(math.sqrt(max(v * (1 - v), 0)), .05); L = clamp(abs(q - v) / sd * 1.0, 0, 1.3) * f.p(.7 + i * .05, .5) * 48 * min(1, g * 3.5); f.dot(px, 215, 25, c, f.p(.3 + i * .05, .3))
             if L > 9: f.arrow(px, 215 - 32 if q else 215 + 32, px, 215 - 34 - L if q else 215 + 34 + L, ORANGE if q else RED, 7, 1, 18)
     f.dof(260, 1440, 4, 5)
     eq(f, r"\class{sd}{\mathrm{spread}^2}\;=\;\class{pi}{p}\,(1-\class{pi}{p})", W / 2, 350, 88, f.p(.3, 1.0), 1 - f.p(t[4] - .2, .3)); s = f.between(t[1] + .9, t[3] - .1); f.text("no push at all", W / 2, 450, 62, RED, a=s); big(f, "just hard enough", 350, f.cue("only", 4) - .2, 1e9, 108, GREEN)

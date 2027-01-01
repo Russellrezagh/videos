@@ -190,6 +190,18 @@ def big(f, s, y, t0, t1=1e9, size=104, col=None, d=.7, a=1.0, x=W / 2):
     if o > 0: f.text(s, x, y, size, col, p=f.p(t0, d), a=o)
 
 
+def drift(f, items, t1, to=(W / 2, 340), seed=1, y=(640, 1230), size=110, cols=None):
+    """Loose symbols (or "~words") hanging in the air; at t1 they fly to where the formula is about to be written."""
+    r = np.random.default_rng(seed); n = len(items); rows = math.ceil(n / 3); u = f.p(t1 - .35, .75, ease_in)
+    if u >= 1: return
+    for i, s in enumerate(items):
+        k = r.uniform(.62, 1.2); w = 3 if i // 3 < rows - 1 or n % 3 == 0 else n % 3; x0 = lerp(0, W, (i % 3 + .5) / w) + r.normal() * 30; y0 = lerp(*y, (i // 3 + .5) / rows) + r.normal() * 26
+        hw = text_w("it", size * .62 * k, s[1:]) / 2 if s[0] == "~" else (extent(s, size * k)[1] - extent(s, size * k)[0]) / 2
+        x0 += (34 * math.sin(f.t * .9 + i * 2.1) - 12 * (f.t - .6)) * k; y0 += 22 * math.sin(f.t * 1.2 + i * 1.3) * k; x0 = clamp(x0, 64 + hw, W - 64 - hw); v = ease_io(clamp(u * 1.25 - .25 * (i % 3) / 3)); x, yy, a = lerp(x0, to[0], v), lerp(y0, to[1], v), lerp(.35, 1, (k - .62) / .58) * (1 - ss(.7, 1, v)) * f.p(-.25 + i * .07, .5)
+        if s[0] == "~": f.text(s[1:], x, yy, size * .62 * k * (1 - .5 * v), (cols or {}).get(s, BLUE), a=a)
+        else: eq(f, s, x, yy, size * k * (1 - .5 * v), a=a, cols=cols)
+
+
 def frame_box(f, b, col, p, pad=16, w=4.5, a=1.0):
     """A hand-drawn box around a Term's box."""
     f.ink(P_rect(b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad), col, w, p, a, wob=1.0, seed=int(b[0]) % 97)

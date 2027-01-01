@@ -311,15 +311,15 @@ def pop(rng, note=74.0, **_):
 def glide(rng, dur=0.9, **_):
     """A line of maths becomes the next one: symbols slide over paper, then settle one by one, like small wooden letters."""
     u = np.linspace(0, 1, n(dur))
-    x = _sweep_noise(dur, lambda p: 800 + 2200 * np.sin(np.pi * p), rng, 1.9)
+    x = _sweep_noise(dur, lambda p: 1900 + 3000 * np.sin(np.pi * p), rng, 1.7)           # above the voice, like the pencil
     y = 0.5 * x / x.std() * np.sin(np.pi * u ** 0.8) ** 2
     for at in np.sort(rng.uniform(0.62, 0.97, 4)):
         d = 0.06
         f = rng.choice((880, 988, 1175, 1319))
-        knock = (_mode(f, 0.05, d) + 0.5 * _mode(2.7 * f, 0.02, d)) * rng.uniform(1.2, 2.4)
+        knock = (_mode(f, 0.05, d) + 0.8 * _mode(2.7 * f, 0.025, d) + 0.5 * _mode(5.2 * f, 0.012, d)) * rng.uniform(1.2, 2.4)
         i = min(n(at * dur), len(y) - len(knock))
         y[i:i + len(knock)] += knock
-    return _norm(fade(pan(y, np.linspace(-0.25, 0.25, len(u))), 0.01, 0.05), -22), 0.0
+    return _norm(fade(pan(y, np.linspace(-0.25, 0.25, len(u))), 0.01, 0.05), -19), 0.0
 
 
 def scribble(rng, dur=2.4, **_):

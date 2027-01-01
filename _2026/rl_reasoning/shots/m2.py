@@ -45,7 +45,7 @@ def a2_chain(f):
         if f.t > four - .2 and f.t < t[4] + .1:          # the product, as a bar that keeps shrinking
             v = 1.0
             for i, pv in enumerate(AP): v *= lerp(1, pv, f.p(four + .2 + i * .42, .4, ease_io))
-            n = 4 + 996 * f.p(t[3] + .1, max(.8, small - t[3]), ease_in) if f.t > t[3] else 4; lgv = v if n <= 4 else .3456 ** (n / 4); L = 800 * max(lgv, 0); a = 1 - f.p(t[4] - .2, .3)
+            n = 4 + 996 * f.p(t[3] + .1, max(.8, small - t[3]), ease_in) if f.t > t[3] else 4; lgv = v if n <= 4 else .3456 ** (n / 4); L = 800 * max(lgv, 0); a = f.p(four - .2, .5) * (1 - f.p(t[4] - .2, .3))
             f.fill(P_rect(-400, -60, 400, 10), (214, 218, 228), .8 * a); f.fill(P_rect(-400, -60, -400 + max(L, 1.5), 10), RED if f.t > small - .4 else BLUE, a)
             e = math.log10(max(lgv, 1e-300)) if n < 600 else n / 4 * math.log10(.3456); s = f"{lgv:.2f}" if n <= 4 else r"10^{%d}" % round(e); f.math(s, 0, 120, 92, RED if f.t > t[3] else BLUE, a=a); f.text(f"{int(n)} words", 0, 190, 46, GREY, a=a)
         if f.t > sm:                                    # logs laid head to tail

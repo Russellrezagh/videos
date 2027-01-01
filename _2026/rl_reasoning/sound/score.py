@@ -56,7 +56,7 @@ MOODS = {
     "reveal":  (4.6, ("D9 G/D Bb7 C69",), -26),
     "reflect": (5.0, ("Bb7 F9 Gm9 Asus", "Gm9 Dm9 Bb7 F9", "F9 Asus Bb7 C69"), -32),
     "clock":   (3.8, ("Dm9 Dm9 Bb7 Bb7", "Gm9 Gm9 Dm9 C69", "F9 Dm9 Gm9 Bb7", "Bb7 Dm9 C69 C69"), -33),
-    "lift":    (99., ("D9",), -28),
+    "lift":    (99., ("D9",), -25),
     "gather":  (4.5, ("D9 D9 G/D G/D Bb7 Bb7 C69 Asus",), -28),
     "end":     (5.4, ("G/D D9",), -26),
 }

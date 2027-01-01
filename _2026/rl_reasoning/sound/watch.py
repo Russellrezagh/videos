@@ -49,7 +49,7 @@ hook("tick", lambda s, x, y, r, p, *q, **k: vis(p) and note("TICK", ""))
 hook("pulse", lambda s, x, y, t0, *r, **k: s.t >= t0 and note("PULSE", f"t0={t0:.2f}"))
 hook("arrow", lambda s, x0, y0, x1, y1, col=None, w=4.0, p=1.0, *r, **k: vis(p) and note("arrow", ""))
 hook("brace", lambda s, x0, x1, y, col, label="", p=1.0, *r, **k: vis(p) and note("brace", str(label)))
-hook("page", lambda s, cam, key, *r, hl=None, a=1.0, **k: (vis(1, a) and note("PAGE", key), [note("HIGHLIGHT", h) for h, p in (hl or {}).items() if p > 0.02]))
+hook("page", lambda s, cam, key, *r, hl=None, a=1.0, **k: (vis(1, a) and note("PAGE", key), [note("HIGHLIGHT", h) for h, p in (hl or next((q for q in r if isinstance(q, dict)), {})).items() if p > 0.02]))
 hook("card", lambda s, cam, x, y, w, h, *r, a=1.0, **k: note("card", ""))
 
 

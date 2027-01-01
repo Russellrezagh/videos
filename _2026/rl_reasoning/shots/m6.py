@@ -15,7 +15,7 @@ def a6_code(f):
     with f.card(cam, 0, -192, 990, 860, 8, 0, (252, 252, 249), f.p(-.3, .7)): pass
     with f.sheet(cam, 8):
         for k, s in enumerate(CODE):
-            lit = k in cur[1]; u = f.p(.1 + k * .07, .45, clamp); a = 1 if (lit or f.t < t[1] - .2) else .3
+            lit = k in cur[1]; u = f.p(.1 + k * .07, .45, clamp); pr = [w for w in when if f.t >= w[0]]; was = k in pr[-2][1] if len(pr) > 1 else True; a = lerp(1 if was else .3, 1 if lit or not pr else .3, f.p(cur[0], .4) if pr else 1)
             if lit and f.t < t[6]: q = f.p(cur[0], .35); f.fill(P_rect(-478, yy(k) - 40, -478 + 956 * q, yy(k) + 18), cur[2], .13)
             lead = len(s) - len(s.lstrip()); f.typed(s.strip(), -460 + lead * 11, yy(k), 36, cur[2] if lit else INK, n=len(s) * u, a=a)
             if f.t > t[6]: f.tick(462, yy(k) - 12, 12, f.p(t[6] + .3 + k * .09, .25), 5)
@@ -174,9 +174,9 @@ def a6_genver(f):
         f.credit(f.manifest["dsmath2"]["provenance"]["credit"]) if f.t > t[5] else None
     if f.t > t[6] - .3:
         f.ball(cam, 3880, -360, 64, 64, BLUE)
-        with f.card(cam, 4230, -40, 700, 620, 6, -.8, a=f.p(t[6] - .2, .5)):
+        with f.card(cam, 4230, -80, 700, 620, 6, -.8, a=f.p(t[6] - .2, .5)):
             for i in range(8): y = -230 + i * 62; bad = i == 4; scrawl(f, -300, y, 600 - 120 * (i % 3 == 2), 300 + i, f.p(t[6] + i * .09, .6), RED if bad and f.t > own - .2 else INK, 3.6, 1 if bad else .6)
-            f.strike(-310, 24, 250, 12, f.p(own, .5), 8); f.text("no: x could be zero", -290, 306, 54, BLUE, align="l", p=f.p(own + .5, .7))
+            f.strike(-310, 24, 250, 12, f.p(own, .5), 8); f.text("no: x could be zero", -290, 284, 54, BLUE, align="l", p=f.p(own + .5, .7))
     f.dof(330, 1440, 5, 5)
     big(f, "no program can mark this", 330, no, t[1] - .1, 84, RED); big(f, "a judge that thinks", 330, t[1], gv - .2, 92, GREEN); big(f, "a generative verifier", 330, gv - .1, t[3] - .2, 92, GREEN); eq(f, r"\class{R}{r}\;=\;\class{S}{\sum_k}\;\class{w}{w_k}\cdot\class{b}{[\,\text{box }k\text{ ticked}\,]}", W / 2, 320, 84, f.p(each - .5, .9), 1 - f.p(who - .2, .3), cols={"S": INK, "w": BLUE, "b": GREEN}); big(f, "who checks the checker?", 340, who + .1, t[5] - .1, 88, RED); big(f, "train all three", 340, t[5], t[6] - .2, 96, INK); big(f, "finds its own mistakes", 330, own - .2, 1e9, 88, BLUE)
 
