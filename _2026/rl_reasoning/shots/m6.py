@@ -188,9 +188,12 @@ OW, OT, OS = ("340", "plus", "78", "is", "418"), np.array([.6, .9, .05, .8, .9])
 def a6_opd(f):
     t = [f.at(i) for i in range(5)]; big1, ev, tl, mn, les, one, op, ds = f.cue("big", 1), f.cue("every", 1), f.cue("teacher's", 2), f.cue("minus", 2), t[3], f.cue("one", 3), f.cue("on-policy", 4), f.cue("DeepSeek's", 4); X = np.linspace(-360, 360, 5); G = np.log(OT / OS); HT = 330
     cam = f.cam((0, Cam(0, 40, 1.12, tilt=18, roll=-3)), (t[1], Cam(0, -30, 1.03, tilt=13, roll=-1)), (t[2], Cam(0, -60, 1.0, tilt=11, roll=1)), (op - .2, Cam(0, -60, 1.03, tilt=9, roll=0)), (op + .8, Cam(*f.page_xy("dsv4_distill", 850, 1850, 0, 2300, 1180), 1.12, tilt=12, roll=-1, cy=-120)), (f.dur, Cam(*f.page_xy("dsv4_distill", 850, 1920, 0, 2300, 1180), 1.2, tilt=9, roll=-.5, cy=-120)))
+    if f.t < t[1] + .5:                                 # the two ideas: a big teacher, and learning by doing
+        o = 1 - f.p(t[1] - .45, .8, ease_io); u = f.p(.1, max(1.0, t[1] - .3), ease_io)
+        if o > 0: bx, sx = lerp(330, 130, u), lerp(-360, -130, u); f.ball(cam, bx, -40, 150, 150 * o, ORANGE, 1, .3 * o); f.ball(cam, sx, -40, 62 + 46 * abs(math.sin(f.t * 3.6)) * (1 - u), 62 * o, BLUE, 1, .3 * o); px, py, _ = cam.pt(bx, -40, 320); f.text("a teacher", px, py - 130, 52, ORANGE, p=f.p(.3, .6), a=o); px, py, _ = cam.pt(sx, -40, 130); f.text("practice", px, py - 130, 52, BLUE, p=f.p(.6, .6), a=o)
     if f.t < op + .7:
         with f.sheet(cam):
-            f.text("the student", -440, 290, 46, BLUE, align="l", p=f.p(.0, .5)); base = 70; f.ink(P_line(-450, base, 450, base), INK, 4, f.p(t[1] - .1, .6))
+            f.text("the student", -440, 290, 46, BLUE, align="l", p=f.p(t[1] - .1, .5)); base = 70; f.ink(P_line(-450, base, 450, base), INK, 4, f.p(t[1] - .1, .6))
             for i, x in enumerate(X):
                 f.text(OW[i], x, 186, 72, RED if i == 2 and f.t > mn + .5 else BLUE, "cap", p=f.p(t[1] - .3 + i * .22, .35)); s, q = f.p(t[1] + .1 + i * .22, .5), f.p(ev - .5 + i * .15, .5); f.fill(P_rect(x - 58, base - OS[i] * HT * s, x - 4, base - 2), BLUE, 1 if s > 0 else 0); f.fill(P_rect(x + 4, base - OT[i] * HT * q, x + 58, base - 2), ORANGE, 1 if q > 0 else 0)
                 w = f.p(mn - .1 + i * .14, .5); L = np.clip(G[i], -1.3, 1.3) * 130; y = -325
