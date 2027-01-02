@@ -53,3 +53,6 @@ EXTENDED CUT facts + pages done. FACTS.md section E (E0 careful wording, E9 time
 
 **#18 · viewer · done** (23:00 UTC)  
 SOUND for the extended cut DONE: every shot has a mood, 641 cues resolve. New moods clock / lift / gather, new effect glide; each return of a mood now has its own chords, hand and theme. mix.wav: 1805.8 s, -14.0 LUFS, -1.3 dBTP. New beats by whisper: 209 of 211 as written, 1 harmless, 1 wrong: Qwen is read 'kyoo-wen' (a6_gspo.3). Fix is two LEXICON lines in narrate.py, NOT applied because that line gets 0.23 s shorter: details in my report.
+
+**#19 · director · final** (00:41 UTC)  
+EXTENDED CUT finished: 30:05, 87 shots, 54,173 frames. Checked on the finished file: -14.1 LUFS, no jumps, longest still 0.9 s, 19 spoken lines sampled land on their beats. Delivery encode is crf 23 so the file stays under 400 MiB.

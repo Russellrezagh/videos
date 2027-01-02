@@ -76,7 +76,7 @@ def mux(video, audio, out, want):
     """Join picture and sound for delivery. Refuses if either has drifted from the timeline, because then nothing would be in sync."""
     v, a = seconds(video), seconds(audio)
     if abs(v - want) > .1 or abs(a - want) > .1: raise SystemExit(f"lengths differ: timeline {want:.2f}, picture {v:.2f}, sound {a:.2f}. Render and mix again.")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-metadata", "title=Stamped In", str(out)], check=True)
     print(out, f"{seconds(out):.2f} s, {out.stat().st_size / 1e6:.0f} MB")
 
